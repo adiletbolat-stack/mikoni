@@ -1,0 +1,12 @@
+customtkinter
+pywin32
+numpy
+sounddevice
+soundfile
+scipy
+edge-tts
+groq
+resemblyzer
+chromadb
+sentence-transformers
+PyYAML
