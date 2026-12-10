@@ -287,7 +287,6 @@ class MikoniApp(ctk.CTk):
         self.controller = controller
         self.log_collector = LogCollector()
         self.log_window: LiveLogWindow | None = None
-        self.rag_window: ctk.CTkToplevel | None = None
         self.title("Mikoni Control Panel")
         self.geometry("420x510")
         self.resizable(False, False)
@@ -318,13 +317,6 @@ class MikoniApp(ctk.CTk):
             hover_color="#585b70",
         )
         self.logs_btn.pack(pady=(0, 12))
-
-        self.rag_btn = ctk.CTkButton(
-            self, text="Open Knowledge Assistant", command=self.controller.open_rag_demo,
-            height=34, font=("Arial", 12, "bold"), fg_color="#2f6f5e",
-            hover_color="#3b8973",
-        )
-        self.rag_btn.pack(pady=(0, 8))
 
         voice_frame = ctk.CTkFrame(self)
         voice_frame.pack(fill="x", padx=20, pady=10)
@@ -394,70 +386,6 @@ class MikoniApp(ctk.CTk):
         if self.log_window is not None and self.log_window.winfo_exists():
             self.log_window.append(text)
 
-    def open_rag_window(self) -> None:
-        if self.rag_window is not None and self.rag_window.winfo_exists():
-            self.rag_window.deiconify()
-            self.rag_window.focus_set()
-            return
-        window = ctk.CTkToplevel(self)
-        self.rag_window = window
-        window.title("Mikoni Knowledge Assistant — Local Hybrid RAG")
-        window.geometry("760x700")
-        window.minsize(600, 500)
-        window.transient(self)
-        ctk.CTkLabel(window, text="Ask the local cybersecurity and networking knowledge base",
-                     font=("Arial", 16, "bold")).pack(anchor="w", padx=16, pady=(16, 8))
-        question = ctk.CTkEntry(window, placeholder_text="Type a question…")
-        question.pack(fill="x", padx=16, pady=6)
-        status = ctk.CTkLabel(window, text="Ready", anchor="w", text_color="gray")
-        status.pack(fill="x", padx=16, pady=4)
-        answer = ctk.CTkTextbox(window, height=150, wrap="word")
-        answer.pack(fill="both", expand=True, padx=16, pady=6)
-        sources = ctk.CTkTextbox(window, height=230, wrap="word")
-        sources.pack(fill="both", expand=True, padx=16, pady=(6, 12))
-        submit = ctk.CTkButton(window, text="Search and answer")
-        submit.pack(anchor="e", padx=16, pady=(0, 12))
-
-        def complete(result, error) -> None:
-            submit.configure(state="normal")
-            if error:
-                status.configure(text=f"Error: {error}", text_color="#e06c75")
-                return
-            status.configure(text="Answered from retrieved context" if result.based_on_context
-                             else "Insufficient local context; no LLM answer requested",
-                             text_color="#7fc8a9" if result.based_on_context else "orange")
-            answer.configure(state="normal")
-            answer.delete("1.0", "end")
-            answer.insert("1.0", result.answer)
-            answer.configure(state="disabled")
-            sources.configure(state="normal")
-            sources.delete("1.0", "end")
-            if result.sources:
-                blocks = []
-                for source in result.sources:
-                    distance = source.get("distance")
-                    metric = f" | cosine distance: {distance:.4f} (lower is closer)" if isinstance(distance, (int, float)) else ""
-                    blocks.append(f"[{source['id']}] {source['title']}\n{source.get('path') or ''} — {source.get('section') or ''}{metric}\n{source.get('excerpt') or ''}")
-                sources.insert("1.0", "\n\n".join(blocks))
-            else:
-                sources.insert("1.0", "No relevant sources passed the retrieval filter.")
-            sources.configure(state="disabled")
-
-        def submit_question() -> None:
-            query = question.get().strip()
-            if not query:
-                status.configure(text="Enter a question", text_color="orange")
-                return
-            submit.configure(state="disabled")
-            status.configure(text="Searching, embedding, and generating…", text_color="cyan")
-            answer.configure(state="normal")
-            answer.delete("1.0", "end")
-            answer.configure(state="disabled")
-            self.controller.answer_rag(query, complete)
-
-        submit.configure(command=submit_question)
-        question.bind("<Return>", lambda _event: submit_question())
-        window.protocol("WM_DELETE_WINDOW", window.withdraw)
         question.focus_set()
 
     def on_close(self) -> None:

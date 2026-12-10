@@ -88,6 +88,33 @@ class MemoryRepositoryTests(unittest.TestCase):
         self.assertEqual(self.repo.initialize(), self.database_path)
         self.assertEqual(self.repo.get_document("doc-1").title, "Topic")
 
+    def test_reinitialization_does_not_duplicate_migration_objects(self) -> None:
+        self.create_document()
+        self.create_fact()
+        self.assertEqual(self.repo.initialize(), self.database_path)
+        self.assertEqual(self.repo.initialize(), self.database_path)
+        self.assertEqual(self.repo.schema_version(), SCHEMA_VERSION)
+        self.assertEqual(self.repo.get_document("doc-1").title, "Topic")
+        self.assertEqual(self.repo.get_memory_fact("fact-1").value, "local assistant")
+
+    def test_v3_to_v4_migration_rolls_back_on_failure(self) -> None:
+        with opened_sqlite(self.database_path) as connection:
+            connection.execute("DROP TABLE memory_write_ops")
+            connection.execute("PRAGMA user_version = 3")
+        invalid_v4 = (
+            "CREATE TABLE rollback_marker (id INTEGER PRIMARY KEY);\n"
+            "INSERT INTO missing_table VALUES (1);"
+        )
+        with patch("mikoni_sqlite._SCHEMA_V4", invalid_v4):
+            with self.assertRaises(RepositoryError):
+                self.repo.initialize()
+        with opened_sqlite(self.database_path) as connection:
+            self.assertEqual(connection.execute("PRAGMA user_version").fetchone()[0], 3)
+            marker = connection.execute(
+                "SELECT name FROM sqlite_master WHERE name='rollback_marker'"
+            ).fetchone()
+        self.assertIsNone(marker)
+
     def test_unknown_unversioned_database_is_not_overwritten(self) -> None:
         path = self.root / "unknown" / "mikoni_knowledge.sqlite3"
         path.parent.mkdir()

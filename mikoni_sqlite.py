@@ -510,41 +510,178 @@ class MemoryRepository:
                 raise SchemaError(
                     "Refusing to apply Mikoni migrations to an unknown database"
                 )
-            migration = (
-                "BEGIN IMMEDIATE;\n"
-                + _SCHEMA_V1
-                + f"\nPRAGMA application_id = {APPLICATION_ID};"
-                + "\nPRAGMA user_version = 1;"
-                + "\nCOMMIT;"
+            self._run_migration(
+                connection,
+                from_version=0,
+                to_version=1,
+                sql=_SCHEMA_V1
+                + f"\nPRAGMA application_id = {APPLICATION_ID};",
             )
-            connection.executescript(migration)
             version = 1
         if version == 1:
-            connection.executescript(
-                "BEGIN IMMEDIATE;\n"
-                + _SCHEMA_V2
-                + "\nPRAGMA user_version = 2;"
-                + "\nCOMMIT;"
+            self._ensure_migration_tables(
+                connection,
+                tables={
+                    "legacy_import_batches",
+                    "legacy_import_records",
+                    "legacy_import_conflicts",
+                },
+                migration_sql=_SCHEMA_V2,
+            )
+            self._run_migration(
+                connection,
+                from_version=1,
+                to_version=2,
+                sql="",
             )
             version = 2
         if version == 2:
-            connection.executescript(
-                "BEGIN IMMEDIATE;\n"
-                + _SCHEMA_V3
-                + "\nPRAGMA user_version = 3;"
-                + "\nCOMMIT;"
-            )
+            chunk_fts_exists = self._table_exists(connection, "chunk_fts")
+            if chunk_fts_exists:
+                self._verify_fts_schema(connection)
+                missing_triggers = self._missing_fts_triggers(connection)
+                if missing_triggers:
+                    self._run_migration(
+                        connection,
+                        from_version=2,
+                        to_version=3,
+                        sql=_SCHEMA_V3_REPAIR,
+                    )
+                else:
+                    self._run_migration(
+                        connection,
+                        from_version=2,
+                        to_version=3,
+                        sql="",
+                    )
+            else:
+                self._run_migration(
+                    connection,
+                    from_version=2,
+                    to_version=3,
+                    sql=_SCHEMA_V3,
+                )
             version = 3
         if version == 3:
-            connection.executescript(
-                "BEGIN IMMEDIATE;\n"
-                + _SCHEMA_V4
-                + f"\nPRAGMA user_version = {SCHEMA_VERSION};"
-                + "\nCOMMIT;"
-            )
+            if self._table_exists(connection, "memory_write_ops"):
+                self._verify_memory_write_ops(connection)
+                self._run_migration(
+                    connection,
+                    from_version=3,
+                    to_version=4,
+                    sql="",
+                )
+            else:
+                self._run_migration(
+                    connection,
+                    from_version=3,
+                    to_version=4,
+                    sql=_SCHEMA_V4,
+                )
             version = SCHEMA_VERSION
         if version != SCHEMA_VERSION:
             raise SchemaError(f"No migration path from schema version {version}")
+
+    @staticmethod
+    def _table_exists(connection: sqlite3.Connection, table_name: str) -> bool:
+        row = connection.execute(
+            "SELECT 1 FROM sqlite_master WHERE type IN ('table', 'view') "
+            "AND name = ?",
+            (table_name,),
+        ).fetchone()
+        return row is not None
+
+    @staticmethod
+    def _missing_fts_triggers(connection: sqlite3.Connection) -> set[str]:
+        required = {
+            "chunks_fts_after_insert",
+            "chunks_fts_after_update",
+            "chunks_fts_after_delete",
+            "documents_fts_after_title_update",
+            "documents_vector_metadata_after_update",
+        }
+        existing = {
+            row[0]
+            for row in connection.execute(
+                "SELECT name FROM sqlite_master WHERE type = 'trigger'"
+            )
+        }
+        return required - existing
+
+    @staticmethod
+    def _verify_fts_schema(connection: sqlite3.Connection) -> None:
+        row = connection.execute(
+            "SELECT sql FROM sqlite_master WHERE type = 'table' AND name = 'chunk_fts'"
+        ).fetchone()
+        if row is None or not str(row[0] or "").upper().startswith("CREATE VIRTUAL TABLE"):
+            raise SchemaError("Mikoni database has an inconsistent chunk_fts schema")
+        if not fts5_runtime_available():
+            raise SchemaError("Mikoni database requires SQLite FTS5 support")
+
+    @staticmethod
+    def _verify_memory_write_ops(connection: sqlite3.Connection) -> None:
+        columns = {
+            row["name"]
+            for row in connection.execute("PRAGMA table_info(memory_write_ops)")
+        }
+        required = {
+            "idempotency_key", "request_hash", "memory_id", "markdown_status",
+            "markdown_path", "last_error", "updated_at",
+        }
+        if not required.issubset(columns):
+            raise SchemaError(
+                "Mikoni database has an inconsistent memory_write_ops schema"
+            )
+
+    def _ensure_migration_tables(
+        self,
+        connection: sqlite3.Connection,
+        *,
+        tables: set[str],
+        migration_sql: str,
+    ) -> None:
+        present = {table for table in tables if self._table_exists(connection, table)}
+        if not present:
+            self._run_migration(
+                connection,
+                from_version=1,
+                to_version=2,
+                sql=migration_sql,
+                skip_user_version=True,
+            )
+            return
+        missing = tables - present
+        if missing:
+            raise SchemaError(
+                "Mikoni database has an incomplete v2 schema: missing "
+                + ", ".join(sorted(missing))
+            )
+
+    def _run_migration(
+        self,
+        connection: sqlite3.Connection,
+        *,
+        from_version: int,
+        to_version: int,
+        sql: str,
+        skip_user_version: bool = False,
+    ) -> None:
+        actual = int(connection.execute("PRAGMA user_version").fetchone()[0])
+        if actual != from_version:
+            raise SchemaError(
+                f"Migration requires schema version {from_version}, found {actual}"
+            )
+        script = (
+            "BEGIN IMMEDIATE;\n"
+            + sql
+            + ("" if skip_user_version else f"\nPRAGMA user_version = {to_version};")
+            + "\nCOMMIT;"
+        )
+        try:
+            connection.executescript(script)
+        except sqlite3.Error:
+            connection.rollback()
+            raise
 
     def _verify_schema(
         self,
@@ -2354,6 +2491,110 @@ BEGIN
 END;
 
 CREATE TRIGGER documents_vector_metadata_after_update
+AFTER UPDATE OF title, relative_path, source_type, status, metadata_json ON documents
+WHEN OLD.title IS NOT NEW.title
+  OR OLD.relative_path IS NOT NEW.relative_path
+  OR OLD.source_type IS NOT NEW.source_type
+  OR OLD.status IS NOT NEW.status
+  OR OLD.metadata_json IS NOT NEW.metadata_json
+BEGIN
+    INSERT INTO index_jobs (
+        job_id, object_type, object_id, operation, payload_json,
+        status, attempts, max_attempts, created_at, updated_at
+    )
+    SELECT lower(hex(randomblob(16))), 'chunk', c.chunk_id, 'update', '{}',
+           'queued', 0, 5, strftime('%Y-%m-%dT%H:%M:%fZ', 'now'),
+           strftime('%Y-%m-%dT%H:%M:%fZ', 'now')
+    FROM chunks AS c
+    WHERE c.document_id = NEW.document_id;
+END;
+
+INSERT INTO index_jobs (
+    job_id, object_type, object_id, operation, payload_json,
+    status, attempts, max_attempts, created_at, updated_at
+)
+SELECT lower(hex(randomblob(16))), 'chunk', c.chunk_id, 'add', '{}',
+       'queued', 0, 5, strftime('%Y-%m-%dT%H:%M:%fZ', 'now'),
+       strftime('%Y-%m-%dT%H:%M:%fZ', 'now')
+FROM chunks AS c
+JOIN documents AS d ON d.document_id = c.document_id
+WHERE d.status = 'indexed';
+"""
+
+_SCHEMA_V3_REPAIR = """
+DELETE FROM chunk_fts;
+INSERT INTO chunk_fts (rowid, chunk_id, document_id, text, section_path, title)
+SELECT c.rowid, c.chunk_id, c.document_id, c.text,
+       COALESCE(c.section_path, ''), d.title
+FROM chunks AS c
+JOIN documents AS d ON d.document_id = c.document_id
+WHERE d.status = 'indexed';
+
+CREATE TRIGGER IF NOT EXISTS chunks_fts_after_insert
+AFTER INSERT ON chunks
+BEGIN
+    INSERT INTO chunk_fts (rowid, chunk_id, document_id, text, section_path, title)
+    SELECT NEW.rowid, NEW.chunk_id, NEW.document_id, NEW.text,
+           COALESCE(NEW.section_path, ''), d.title
+    FROM documents AS d
+    WHERE d.document_id = NEW.document_id AND d.status = 'indexed';
+    INSERT INTO index_jobs (
+        job_id, object_type, object_id, operation, payload_json,
+        status, attempts, max_attempts, created_at, updated_at
+    ) VALUES (
+        lower(hex(randomblob(16))), 'chunk', NEW.chunk_id, 'add', '{}',
+        'queued', 0, 5, strftime('%Y-%m-%dT%H:%M:%fZ', 'now'),
+        strftime('%Y-%m-%dT%H:%M:%fZ', 'now')
+    );
+END;
+
+CREATE TRIGGER IF NOT EXISTS chunks_fts_after_update
+AFTER UPDATE ON chunks
+BEGIN
+    DELETE FROM chunk_fts WHERE rowid = OLD.rowid;
+    INSERT INTO chunk_fts (rowid, chunk_id, document_id, text, section_path, title)
+    SELECT NEW.rowid, NEW.chunk_id, NEW.document_id, NEW.text,
+           COALESCE(NEW.section_path, ''), d.title
+    FROM documents AS d
+    WHERE d.document_id = NEW.document_id AND d.status = 'indexed';
+    INSERT INTO index_jobs (
+        job_id, object_type, object_id, operation, payload_json,
+        status, attempts, max_attempts, created_at, updated_at
+    ) VALUES (
+        lower(hex(randomblob(16))), 'chunk', NEW.chunk_id, 'update', '{}',
+        'queued', 0, 5, strftime('%Y-%m-%dT%H:%M:%fZ', 'now'),
+        strftime('%Y-%m-%dT%H:%M:%fZ', 'now')
+    );
+END;
+
+CREATE TRIGGER IF NOT EXISTS chunks_fts_after_delete
+AFTER DELETE ON chunks
+BEGIN
+    DELETE FROM chunk_fts WHERE rowid = OLD.rowid;
+    INSERT INTO index_jobs (
+        job_id, object_type, object_id, operation, payload_json,
+        status, attempts, max_attempts, created_at, updated_at
+    ) VALUES (
+        lower(hex(randomblob(16))), 'chunk', OLD.chunk_id, 'delete', '{}',
+        'queued', 0, 5, strftime('%Y-%m-%dT%H:%M:%fZ', 'now'),
+        strftime('%Y-%m-%dT%H:%M:%fZ', 'now')
+    );
+END;
+
+CREATE TRIGGER IF NOT EXISTS documents_fts_after_title_update
+AFTER UPDATE OF title, status ON documents
+WHEN OLD.title IS NOT NEW.title OR OLD.status IS NOT NEW.status
+BEGIN
+    DELETE FROM chunk_fts
+    WHERE rowid IN (SELECT rowid FROM chunks WHERE document_id = NEW.document_id);
+    INSERT INTO chunk_fts (rowid, chunk_id, document_id, text, section_path, title)
+    SELECT c.rowid, c.chunk_id, c.document_id, c.text,
+           COALESCE(c.section_path, ''), NEW.title
+    FROM chunks AS c
+    WHERE c.document_id = NEW.document_id AND NEW.status = 'indexed';
+END;
+
+CREATE TRIGGER IF NOT EXISTS documents_vector_metadata_after_update
 AFTER UPDATE OF title, relative_path, source_type, status, metadata_json ON documents
 WHEN OLD.title IS NOT NEW.title
   OR OLD.relative_path IS NOT NEW.relative_path

@@ -91,32 +91,12 @@ class MikoniAssistant:
         self.hotkey_listener: HotkeyListener | None = None
         self._busy = threading.Lock()
         self._state_lock = threading.Lock()
-        self._rag_service_lock = threading.Lock()
-        self._rag_service = None
         self._startup_cancel = threading.Event()
         self.is_running = False
 
     def bind_ui(self, ui: MikoniApp) -> None:
         self.ui = ui
         self.popup = PopupInput(ui, self.memory.player_names)
-
-    def open_rag_demo(self) -> None:
-        self._update_ui(self.ui.open_rag_window)
-
-    def answer_rag(self, question: str, callback: Callable) -> None:
-        def worker() -> None:
-            try:
-                if self._rag_service is None:
-                    with self._rag_service_lock:
-                        if self._rag_service is None:
-                            from mikoni_rag_demo import RAGDemoService
-                            self._rag_service = RAGDemoService.from_environment()
-                result = self._rag_service.answer(question)
-                self._update_ui(callback, result, None)
-            except Exception as error:
-                self._update_ui(callback, None, f"{type(error).__name__}: {error}")
-
-        threading.Thread(target=worker, daemon=True, name="MikoniRAGQuery").start()
 
     def _update_ui(self, callback: Callable, *args) -> None:
         if self.ui is None:

@@ -1,29 +1,5 @@
 # Mikoni
 
-## Local Hybrid RAG knowledge assistant
-
-Mikoni includes an optional text question panel for a local cybersecurity and networking knowledge base. It uses the existing Obsidian Markdown parser, SQLite/FTS5 catalog, Sentence Transformers embeddings, Chroma vector store, and hybrid retrieval engine. Retrieved excerpts are sent to Groq for answer generation and shown with source paths and excerpts. This is isolated from the voice-memory database and its vector collection.
-
-### Prepare the demo index
-
-Use Python 3.10+ with the dependencies in `requirements.txt`. In PowerShell, from the repository root:
-
-```powershell
-$env:GROQ_API_KEY = "your Groq API key"
-powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\build_rag_demo_dataset.ps1
-python .\mikoni_rag_demo.py --check
-python .\mikoni_rag_demo.py --index
-python .\mikoni_rag_demo.py --calibrate
-python .\mikoni_rag_eval.py --k 5
-python .\mikoni.py
-```
-
-The data set has 30 structured Markdown notes under `data/rag_demo/vault`. The SQLite catalog and Chroma collection default to a separate `rag_demo` directory beside Mikoni's configured data directory. Override the paths with absolute `MIKONI_RAG_DEMO_VAULT` and `MIKONI_RAG_DEMO_DATA` values when needed. The indexing command intentionally writes only to the demo directory; it does not migrate or clear production data. The first embedding run downloads/loads the configured model and can take time.
-
-Open **Open Knowledge Assistant** in the main window to ask questions. Search and generation run in a worker thread. The panel displays the answer, retrieval state, citations, source paths, excerpts, and cosine distances when present. If retrieval has no context, Mikoni skips the LLM call and reports that the local collection is insufficient. `GROQ_API_KEY` is required only for answer generation; indexing and retrieval are local.
-
-Project architecture, limitations, evaluation, and a short demo script are in [docs/RAG_PROJECT.md](docs/RAG_PROJECT.md), [docs/RAG_ARCHITECTURE.md](docs/RAG_ARCHITECTURE.md), and [docs/RAG_VIDEO_SCRIPT.md](docs/RAG_VIDEO_SCRIPT.md).
-
 Mikoni — голосовой AI-ассистент для Windows. Приложение захватывает звук из выбранного аудиоустройства, распознаёт речь, формирует ответ с помощью Groq и озвучивает его через Edge TTS. Для поиска долгосрочных воспоминаний используется локальная векторная база ChromaDB.
 
 ## Возможности

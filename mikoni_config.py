@@ -7,6 +7,8 @@ BASE_DIR = os.path.dirname(
 )
 VOICE_PROFILES_FILE = os.path.join(BASE_DIR, "voice_profiles.pkl")
 
+GROQ_API_KEY = os.environ.get("GROQ_API_KEY", "")
+
 
 INPUT_DEVICE_NAME = "Voicemeeter Out B2"
 OUTPUT_DEVICE_NAME = "CABLE Input"

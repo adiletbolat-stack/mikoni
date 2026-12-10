@@ -268,7 +268,7 @@ class SearchIndexTests(unittest.TestCase):
             connection.close()
         old_repository = MemoryRepository(self.data_dir, database_name=path.name)
         old_repository.initialize()
-        self.assertEqual(old_repository.schema_version(), 3)
+        self.assertEqual(old_repository.schema_version(), SCHEMA_VERSION)
         self.assertEqual(
             [item.chunk_id for item in old_repository.search_fts5("migration")],
             ["old-chunk"],
