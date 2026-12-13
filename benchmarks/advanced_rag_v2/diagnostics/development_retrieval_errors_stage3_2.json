@@ -1,0 +1,4453 @@
+{
+  "baseline": {
+    "config": {
+      "allow_uncalibrated_vectors": true,
+      "description": "Unmodified hybrid retrieval defaults; vectors are enabled only for this isolated evaluation.",
+      "max_cosine_distance": null,
+      "name": "v2-baseline",
+      "query_expansion_enabled": false,
+      "rerank_coverage_weight": 0.02,
+      "rrf_k": 60,
+      "rrf_weights": {
+        "fts5": 1.0,
+        "structured": 1.5,
+        "vector": 0.8
+      }
+    },
+    "metrics": {
+      "answerable_query_count": 21,
+      "k": 5,
+      "mrr_at_5": 0.9047619047619048,
+      "no_relevant_query_count": 3,
+      "precision_at_5": 0.30833333333333335,
+      "precision_denominator": 120,
+      "query_count": 24,
+      "recall_at_5": 0.753968253968254,
+      "relevant_pair_count": 49,
+      "retrieved_relevant_count": 37
+    },
+    "model": "paraphrase-multilingual-MiniLM-L12-v2",
+    "model_revision": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42",
+    "result_path": "benchmarks/advanced_rag_v2/results/baseline_development_stage3_2_pre.json"
+  },
+  "benchmark": "advanced_rag_v2",
+  "category_metrics": {
+    "ambiguous": {
+      "answerable_query_count": 3,
+      "k": 5,
+      "mrr_at_5": 0.3333333333333333,
+      "no_relevant_query_count": 0,
+      "precision_at_5": 0.13333333333333333,
+      "precision_denominator": 15,
+      "query_count": 3,
+      "recall_at_5": 0.3333333333333333,
+      "relevant_pair_count": 6,
+      "retrieved_relevant_count": 2
+    },
+    "exact_match": {
+      "answerable_query_count": 3,
+      "k": 5,
+      "mrr_at_5": 1.0,
+      "no_relevant_query_count": 0,
+      "precision_at_5": 0.39999999999999997,
+      "precision_denominator": 15,
+      "query_count": 3,
+      "recall_at_5": 0.8333333333333334,
+      "relevant_pair_count": 7,
+      "retrieved_relevant_count": 6
+    },
+    "multi_document": {
+      "answerable_query_count": 3,
+      "k": 5,
+      "mrr_at_5": 1.0,
+      "no_relevant_query_count": 0,
+      "precision_at_5": 0.4666666666666666,
+      "precision_denominator": 15,
+      "query_count": 3,
+      "recall_at_5": 0.7777777777777778,
+      "relevant_pair_count": 9,
+      "retrieved_relevant_count": 7
+    },
+    "paraphrase": {
+      "answerable_query_count": 3,
+      "k": 5,
+      "mrr_at_5": 1.0,
+      "no_relevant_query_count": 0,
+      "precision_at_5": 0.4000000000000001,
+      "precision_denominator": 15,
+      "query_count": 3,
+      "recall_at_5": 1.0,
+      "relevant_pair_count": 6,
+      "retrieved_relevant_count": 6
+    },
+    "semantic_match": {
+      "answerable_query_count": 3,
+      "k": 5,
+      "mrr_at_5": 1.0,
+      "no_relevant_query_count": 0,
+      "precision_at_5": 0.20000000000000004,
+      "precision_denominator": 15,
+      "query_count": 3,
+      "recall_at_5": 0.4444444444444444,
+      "relevant_pair_count": 7,
+      "retrieved_relevant_count": 3
+    },
+    "specific_detail": {
+      "answerable_query_count": 3,
+      "k": 5,
+      "mrr_at_5": 1.0,
+      "no_relevant_query_count": 0,
+      "precision_at_5": 0.4000000000000001,
+      "precision_denominator": 15,
+      "query_count": 3,
+      "recall_at_5": 0.8888888888888888,
+      "relevant_pair_count": 7,
+      "retrieved_relevant_count": 6
+    },
+    "technical_terminology": {
+      "answerable_query_count": 3,
+      "k": 5,
+      "mrr_at_5": 1.0,
+      "no_relevant_query_count": 0,
+      "precision_at_5": 0.4666666666666666,
+      "precision_denominator": 15,
+      "query_count": 3,
+      "recall_at_5": 1.0,
+      "relevant_pair_count": 7,
+      "retrieved_relevant_count": 7
+    },
+    "unanswerable": {
+      "answerable_query_count": 0,
+      "k": 5,
+      "mrr_at_5": null,
+      "no_relevant_query_count": 3,
+      "precision_at_5": 0.0,
+      "precision_denominator": 15,
+      "query_count": 3,
+      "recall_at_5": null,
+      "relevant_pair_count": 0,
+      "retrieved_relevant_count": 0
+    }
+  },
+  "dataset": {
+    "corpus_sha256": "b2da458343752ca423551bc18177c190c56eec77ce342ad099a54f2bf511518d",
+    "development_document_count": 55,
+    "development_query_count": 24,
+    "judgments_sha256": "025d7cc2c8d6b145ff9b3a9968f5ac4cc4d122a7c6f85ee829123170348a1371"
+  },
+  "definitions": {
+    "complete": "all judged relevant documents appear in final top 5",
+    "failed": "no judged relevant document appears in final top 5",
+    "miss_type": "absent from final returned candidates vs present below rank 5",
+    "partial": "at least one but not all judged relevant documents appear in final top 5",
+    "unanswerable": "candidate and labeled hard-negative presence only; not a false-positive judgment because no abstention acceptance rule is defined"
+  },
+  "diagnostic_kind": "development_retrieval_error_analysis",
+  "generated_at": "2026-12-13T08:13:38.870349+00:00",
+  "output_path": "benchmarks/advanced_rag_v2/diagnostics/development_retrieval_errors_stage3_2.json",
+  "queries": [
+    {
+      "analysis_elapsed_ms": 134.2250999996395,
+      "category": "ambiguous",
+      "outcome": "complete",
+      "query": "Project context: In the Atlas project, what does the mirror show?",
+      "query_id": "dev-ambiguous-mirror",
+      "recall_at_5": 1.0,
+      "relevant_document_count": 2,
+      "relevant_documents": [
+        {
+          "channel_metrics": {
+            "fts5": -3.9820061015544472,
+            "vector": 0.4306669235229492
+          },
+          "channel_ranks": {
+            "fts5": 3,
+            "vector": 2
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-ambiguous-mirror-e1",
+          "final_rank": 3,
+          "miss_type": "retrieved_top5",
+          "top5_rank": 3
+        },
+        {
+          "channel_metrics": {
+            "fts5": -4.016501954201795,
+            "vector": 0.5290542840957642
+          },
+          "channel_ranks": {
+            "fts5": 2,
+            "vector": 3
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-ambiguous-mirror-e2",
+          "final_rank": 1,
+          "miss_type": "retrieved_top5",
+          "top5_rank": 1
+        }
+      ],
+      "retrieval_diagnostics": {
+        "channel_counts": {
+          "fts5": 10,
+          "structured": 0,
+          "vector": 30
+        },
+        "channel_errors": {},
+        "channels": [
+          "structured",
+          "fts5",
+          "vector"
+        ],
+        "distance_threshold": null,
+        "distance_uncalibrated": true,
+        "empty_reason": null,
+        "excluded": {},
+        "intent": "project",
+        "stage_ms": {
+          "context": 0.665,
+          "fts5": 33.28,
+          "ranking_deduplication": 2.429,
+          "structured": 4.57,
+          "total": 130.016,
+          "vector": 83.107
+        }
+      },
+      "top5": [
+        {
+          "channel_metrics": {
+            "fts5": -4.016501954201795,
+            "vector": 0.5290542840957642
+          },
+          "channel_ranks": {
+            "fts5": 2,
+            "vector": 3
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-ambiguous-mirror-e2",
+          "final_score": 0.0377163338453661,
+          "judgment": "relevant",
+          "rank": 1,
+          "rrf_score": 0.028827444956477214,
+          "title": "Atlas traffic mirror"
+        },
+        {
+          "channel_metrics": {
+            "fts5": -4.442377157627917,
+            "vector": 0.3999071717262268
+          },
+          "channel_ranks": {
+            "fts5": 1,
+            "vector": 1
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-decoy-cache-mirror",
+          "final_score": 0.036174863387978144,
+          "judgment": "unjudged_for_query",
+          "rank": 2,
+          "rrf_score": 0.029508196721311476,
+          "title": "Atlas cache mirror diagnostics"
+        },
+        {
+          "channel_metrics": {
+            "fts5": -3.9820061015544472,
+            "vector": 0.4306669235229492
+          },
+          "channel_ranks": {
+            "fts5": 3,
+            "vector": 2
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-ambiguous-mirror-e1",
+          "final_score": 0.03544290834613415,
+          "judgment": "relevant",
+          "rank": 3,
+          "rrf_score": 0.028776241679467483,
+          "title": "Atlas package registry mirror"
+        },
+        {
+          "channel_metrics": {
+            "fts5": -1.4334979702300408e-06,
+            "vector": 0.6755132675170898
+          },
+          "channel_ranks": {
+            "fts5": 6,
+            "vector": 6
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-decoy-token-log",
+          "final_score": 0.03393939393939394,
+          "judgment": "hard_negative",
+          "rank": 4,
+          "rrf_score": 0.027272727272727275,
+          "title": "Atlas token log redaction"
+        },
+        {
+          "channel_metrics": {
+            "fts5": -1.4215952360982977e-06,
+            "vector": 0.6924227476119995
+          },
+          "channel_ranks": {
+            "fts5": 9,
+            "vector": 9
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-multi-certificate-rotation-e3",
+          "final_score": 0.0327536231884058,
+          "judgment": "unjudged_for_query",
+          "rank": 5,
+          "rrf_score": 0.026086956521739132,
+          "title": "Atlas certificate verification checklist"
+        }
+      ],
+      "top5_relevant_count": 2,
+      "topic_id": "dev-ambiguous-mirror",
+      "unanswerable_diagnostic": null
+    },
+    {
+      "analysis_elapsed_ms": 115.35780000031082,
+      "category": "ambiguous",
+      "outcome": "failed",
+      "query": "Project context: When does the Atlas standby take over?",
+      "query_id": "dev-ambiguous-standby",
+      "recall_at_5": 0.0,
+      "relevant_document_count": 2,
+      "relevant_documents": [
+        {
+          "channel_metrics": {
+            "fts5": -3.1260404570328464,
+            "vector": 0.7335565090179443
+          },
+          "channel_ranks": {
+            "fts5": 3,
+            "vector": 22
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-ambiguous-standby-e1",
+          "final_rank": 11,
+          "miss_type": "ranked_below_top5",
+          "top5_rank": null
+        },
+        {
+          "channel_metrics": {
+            "fts5": -3.2325183532125306,
+            "vector": 0.7128279209136963
+          },
+          "channel_ranks": {
+            "fts5": 1,
+            "vector": 21
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-ambiguous-standby-e2",
+          "final_rank": 8,
+          "miss_type": "ranked_below_top5",
+          "top5_rank": null
+        }
+      ],
+      "retrieval_diagnostics": {
+        "channel_counts": {
+          "fts5": 21,
+          "structured": 0,
+          "vector": 30
+        },
+        "channel_errors": {},
+        "channels": [
+          "structured",
+          "fts5",
+          "vector"
+        ],
+        "distance_threshold": null,
+        "distance_uncalibrated": true,
+        "empty_reason": null,
+        "excluded": {},
+        "intent": "project",
+        "stage_ms": {
+          "context": 1.002,
+          "fts5": 47.021,
+          "ranking_deduplication": 4.283,
+          "structured": 4.323,
+          "total": 111.067,
+          "vector": 49.022
+        }
+      },
+      "top5": [
+        {
+          "channel_metrics": {
+            "fts5": -2.2125728790772783,
+            "vector": 0.5148864388465881
+          },
+          "channel_ranks": {
+            "fts5": 5,
+            "vector": 2
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-semantic-failover-e3",
+          "final_score": 0.034954507857733665,
+          "judgment": "unjudged_for_query",
+          "rank": 1,
+          "rrf_score": 0.028287841191066997,
+          "title": "Atlas ingest failover drill"
+        },
+        {
+          "channel_metrics": {
+            "fts5": -3.2325183532125306,
+            "vector": 0.6138232350349426
+          },
+          "channel_ranks": {
+            "fts5": 2,
+            "vector": 10
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-decoy-standby-snapshot",
+          "final_score": 0.03422427035330261,
+          "judgment": "hard_negative",
+          "rank": 2,
+          "rrf_score": 0.027557603686635943,
+          "title": "Atlas standby snapshot schedule"
+        },
+        {
+          "channel_metrics": {
+            "fts5": -2.2125728790772783,
+            "vector": 0.7784099578857422
+          },
+          "channel_ranks": {
+            "fts5": 4,
+            "vector": 28
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-semantic-failover-e1",
+          "final_score": 0.033604797979797985,
+          "judgment": "unjudged_for_query",
+          "rank": 3,
+          "rrf_score": 0.024715909090909094,
+          "title": "Atlas ingest regional failover"
+        },
+        {
+          "channel_metrics": {
+            "fts5": -1.4334979702300408e-06,
+            "vector": 0.5583685636520386
+          },
+          "channel_ranks": {
+            "fts5": 11,
+            "vector": 8
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-decoy-token-log",
+          "final_score": 0.03251587959127313,
+          "judgment": "unjudged_for_query",
+          "rank": 4,
+          "rrf_score": 0.025849212924606464,
+          "title": "Atlas token log redaction"
+        },
+        {
+          "channel_metrics": {
+            "fts5": -1.4831711585579281e-06,
+            "vector": 0.666074275970459
+          },
+          "channel_ranks": {
+            "fts5": 7,
+            "vector": 17
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-ambiguous-mirror-e2",
+          "final_score": 0.031981650190605414,
+          "judgment": "unjudged_for_query",
+          "rank": 5,
+          "rrf_score": 0.025314983523938746,
+          "title": "Atlas traffic mirror"
+        }
+      ],
+      "top5_relevant_count": 0,
+      "topic_id": "dev-ambiguous-standby",
+      "unanswerable_diagnostic": null
+    },
+    {
+      "analysis_elapsed_ms": 103.00350000034086,
+      "category": "ambiguous",
+      "outcome": "failed",
+      "query": "Project context: How long does an Atlas token last?",
+      "query_id": "dev-ambiguous-token-lifetime",
+      "recall_at_5": 0.0,
+      "relevant_document_count": 2,
+      "relevant_documents": [
+        {
+          "channel_metrics": {
+            "fts5": -3.324924616632967,
+            "vector": 0.5034148693084717
+          },
+          "channel_ranks": {
+            "fts5": 12,
+            "vector": 8
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-ambiguous-token-lifetime-e1",
+          "final_rank": 11,
+          "miss_type": "ranked_below_top5",
+          "top5_rank": null
+        },
+        {
+          "channel_metrics": {
+            "fts5": -3.8819844665610717,
+            "vector": 0.5732845067977905
+          },
+          "channel_ranks": {
+            "fts5": 11,
+            "vector": 15
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-ambiguous-token-lifetime-e2",
+          "final_rank": 9,
+          "miss_type": "ranked_below_top5",
+          "top5_rank": null
+        }
+      ],
+      "retrieval_diagnostics": {
+        "channel_counts": {
+          "fts5": 13,
+          "structured": 0,
+          "vector": 30
+        },
+        "channel_errors": {},
+        "channels": [
+          "structured",
+          "fts5",
+          "vector"
+        ],
+        "distance_threshold": null,
+        "distance_uncalibrated": true,
+        "empty_reason": null,
+        "excluded": {},
+        "intent": "project",
+        "stage_ms": {
+          "context": 0.68,
+          "fts5": 38.725,
+          "ranking_deduplication": 2.982,
+          "structured": 5.212,
+          "total": 99.248,
+          "vector": 46.892
+        }
+      },
+      "top5": [
+        {
+          "channel_metrics": {
+            "fts5": -1.4334979702300408e-06,
+            "vector": 0.32363736629486084
+          },
+          "channel_ranks": {
+            "fts5": 6,
+            "vector": 2
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-decoy-token-log",
+          "final_score": 0.036943629846855654,
+          "judgment": "hard_negative",
+          "rank": 1,
+          "rrf_score": 0.028054740957966763,
+          "title": "Atlas token log redaction"
+        },
+        {
+          "channel_metrics": {
+            "fts5": -1.4831711585579281e-06,
+            "vector": 0.5946943759918213
+          },
+          "channel_ranks": {
+            "fts5": 2,
+            "vector": 19
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-ambiguous-mirror-e2",
+          "final_score": 0.030700058980989972,
+          "judgment": "unjudged_for_query",
+          "rank": 2,
+          "rrf_score": 0.026255614536545527,
+          "title": "Atlas traffic mirror"
+        },
+        {
+          "channel_metrics": {
+            "fts5": -1.4215952360982977e-06,
+            "vector": 0.48787784576416016
+          },
+          "channel_ranks": {
+            "fts5": 10,
+            "vector": 7
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-semantic-failover-e3",
+          "final_score": 0.030670457237621417,
+          "judgment": "unjudged_for_query",
+          "rank": 3,
+          "rrf_score": 0.026226012793176972,
+          "title": "Atlas ingest failover drill"
+        },
+        {
+          "channel_metrics": {
+            "fts5": -1.4704328966773661e-06,
+            "vector": 0.46982288360595703
+          },
+          "channel_ranks": {
+            "fts5": 4,
+            "vector": 6
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-ambiguous-mirror-e1",
+          "final_score": 0.029968434343434346,
+          "judgment": "unjudged_for_query",
+          "rank": 4,
+          "rrf_score": 0.027746212121212123,
+          "title": "Atlas package registry mirror"
+        },
+        {
+          "channel_metrics": {
+            "fts5": -1.5983196110210698e-06,
+            "vector": 0.5692399740219116
+          },
+          "channel_ranks": {
+            "fts5": 1,
+            "vector": 12
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-multi-certificate-rotation-e1",
+          "final_score": 0.029726775956284153,
+          "judgment": "unjudged_for_query",
+          "rank": 5,
+          "rrf_score": 0.02750455373406193,
+          "title": "Atlas FareBridge certificate inventory"
+        }
+      ],
+      "top5_relevant_count": 0,
+      "topic_id": "dev-ambiguous-token-lifetime",
+      "unanswerable_diagnostic": null
+    },
+    {
+      "analysis_elapsed_ms": 158.45979999994597,
+      "category": "specific_detail",
+      "outcome": "complete",
+      "query": "Project context: How long must Atlas's FareBridge error rate stay elevated before the page fires?",
+      "query_id": "dev-detail-alert-window",
+      "recall_at_5": 1.0,
+      "relevant_document_count": 2,
+      "relevant_documents": [
+        {
+          "channel_metrics": {
+            "fts5": -0.360212271026528,
+            "vector": 0.3995382785797119
+          },
+          "channel_ranks": {
+            "fts5": 8,
+            "vector": 2
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-detail-alert-window-e1",
+          "final_rank": 1,
+          "miss_type": "retrieved_top5",
+          "top5_rank": 1
+        },
+        {
+          "channel_metrics": {
+            "fts5": -1.0913197890727302,
+            "vector": 0.44798171520233154
+          },
+          "channel_ranks": {
+            "fts5": 13,
+            "vector": 9
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-detail-alert-window-e2",
+          "final_rank": 3,
+          "miss_type": "retrieved_top5",
+          "top5_rank": 3
+        }
+      ],
+      "retrieval_diagnostics": {
+        "channel_counts": {
+          "fts5": 28,
+          "structured": 0,
+          "vector": 30
+        },
+        "channel_errors": {},
+        "channels": [
+          "structured",
+          "fts5",
+          "vector"
+        ],
+        "distance_threshold": null,
+        "distance_uncalibrated": true,
+        "empty_reason": null,
+        "excluded": {},
+        "intent": "mixed",
+        "stage_ms": {
+          "context": 0.995,
+          "fts5": 66.118,
+          "ranking_deduplication": 9.724,
+          "structured": 4.346,
+          "total": 152.321,
+          "vector": 66.216
+        }
+      },
+      "top5": [
+        {
+          "channel_metrics": {
+            "fts5": -0.360212271026528,
+            "vector": 0.3995382785797119
+          },
+          "channel_ranks": {
+            "fts5": 8,
+            "vector": 2
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-detail-alert-window-e1",
+          "final_score": 0.03385910815939279,
+          "judgment": "relevant",
+          "rank": 1,
+          "rrf_score": 0.02760910815939279,
+          "title": "Atlas FareBridge error alert"
+        },
+        {
+          "channel_metrics": {
+            "fts5": -0.44256390876564167,
+            "vector": 0.40114283561706543
+          },
+          "channel_ranks": {
+            "fts5": 7,
+            "vector": 3
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-exact-readiness-probe-e1",
+          "final_score": 0.03262378583274105,
+          "judgment": "unjudged_for_query",
+          "rank": 2,
+          "rrf_score": 0.027623785832741055,
+          "title": "FareBridge health endpoints"
+        },
+        {
+          "channel_metrics": {
+            "fts5": -1.0913197890727302,
+            "vector": 0.44798171520233154
+          },
+          "channel_ranks": {
+            "fts5": 13,
+            "vector": 9
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-detail-alert-window-e2",
+          "final_score": 0.030292833035537026,
+          "judgment": "relevant",
+          "rank": 3,
+          "rrf_score": 0.025292833035537025,
+          "title": "Atlas on-call paging guide"
+        },
+        {
+          "channel_metrics": {
+            "fts5": -0.4609375676467113,
+            "vector": 0.5678348541259766
+          },
+          "channel_ranks": {
+            "fts5": 4,
+            "vector": 26
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-multi-certificate-rotation-e1",
+          "final_score": 0.02992732558139535,
+          "judgment": "unjudged_for_query",
+          "rank": 4,
+          "rrf_score": 0.02492732558139535,
+          "title": "Atlas FareBridge certificate inventory"
+        },
+        {
+          "channel_metrics": {
+            "fts5": -0.4981652120242693,
+            "vector": 0.549576997756958
+          },
+          "channel_ranks": {
+            "fts5": 1,
+            "vector": 22
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-ambiguous-token-lifetime-e1",
+          "final_score": 0.02989954018392643,
+          "judgment": "unjudged_for_query",
+          "rank": 5,
+          "rrf_score": 0.02614954018392643,
+          "title": "Atlas FareBridge session token"
+        }
+      ],
+      "top5_relevant_count": 2,
+      "topic_id": "dev-detail-alert-window",
+      "unanswerable_diagnostic": null
+    },
+    {
+      "analysis_elapsed_ms": 112.12309999973513,
+      "category": "specific_detail",
+      "outcome": "complete",
+      "query": "Project context: For how many days does Atlas retain fare-validation decision logs before scheduled deletion?",
+      "query_id": "dev-detail-retention-period",
+      "recall_at_5": 1.0,
+      "relevant_document_count": 2,
+      "relevant_documents": [
+        {
+          "channel_metrics": {
+            "fts5": -3.539806653413427,
+            "vector": 0.30629509687423706
+          },
+          "channel_ranks": {
+            "fts5": 1,
+            "vector": 1
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-detail-retention-period-e1",
+          "final_rank": 1,
+          "miss_type": "retrieved_top5",
+          "top5_rank": 1
+        },
+        {
+          "channel_metrics": {
+            "fts5": -3.1374244303393812,
+            "vector": 0.3722694516181946
+          },
+          "channel_ranks": {
+            "fts5": 2,
+            "vector": 4
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-detail-retention-period-e2",
+          "final_rank": 3,
+          "miss_type": "retrieved_top5",
+          "top5_rank": 3
+        }
+      ],
+      "retrieval_diagnostics": {
+        "channel_counts": {
+          "fts5": 13,
+          "structured": 0,
+          "vector": 30
+        },
+        "channel_errors": {},
+        "channels": [
+          "structured",
+          "fts5",
+          "vector"
+        ],
+        "distance_threshold": null,
+        "distance_uncalibrated": true,
+        "empty_reason": null,
+        "excluded": {},
+        "intent": "mixed",
+        "stage_ms": {
+          "context": 0.818,
+          "fts5": 43.51,
+          "ranking_deduplication": 3.385,
+          "structured": 5.372,
+          "total": 109.191,
+          "vector": 51.978
+        }
+      },
+      "top5": [
+        {
+          "channel_metrics": {
+            "fts5": -3.539806653413427,
+            "vector": 0.30629509687423706
+          },
+          "channel_ranks": {
+            "fts5": 1,
+            "vector": 1
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-detail-retention-period-e1",
+          "final_score": 0.03884153005464481,
+          "judgment": "relevant",
+          "rank": 1,
+          "rrf_score": 0.029508196721311476,
+          "title": "Atlas fare decision-log retention"
+        },
+        {
+          "channel_metrics": {
+            "fts5": -3.631766572246199,
+            "vector": 0.31982696056365967
+          },
+          "channel_ranks": {
+            "fts5": 13,
+            "vector": 2
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-decoy-token-log",
+          "final_score": 0.03460185594343791,
+          "judgment": "hard_negative",
+          "rank": 2,
+          "rrf_score": 0.026601855943437912,
+          "title": "Atlas token log redaction"
+        },
+        {
+          "channel_metrics": {
+            "fts5": -3.1374244303393812,
+            "vector": 0.3722694516181946
+          },
+          "channel_ranks": {
+            "fts5": 2,
+            "vector": 4
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-detail-retention-period-e2",
+          "final_score": 0.03396236559139785,
+          "judgment": "relevant",
+          "rank": 3,
+          "rrf_score": 0.028629032258064516,
+          "title": "Atlas log lifecycle procedure"
+        },
+        {
+          "channel_metrics": {
+            "fts5": -1.0493383397871046,
+            "vector": 0.4031297564506531
+          },
+          "channel_ranks": {
+            "fts5": 12,
+            "vector": 10
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-semantic-failover-e3",
+          "final_score": 0.029317460317460315,
+          "judgment": "unjudged_for_query",
+          "rank": 4,
+          "rrf_score": 0.025317460317460315,
+          "title": "Atlas ingest failover drill"
+        },
+        {
+          "channel_metrics": {
+            "fts5": -1.1862366150521728,
+            "vector": 0.4554253816604614
+          },
+          "channel_ranks": {
+            "fts5": 4,
+            "vector": 14
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-ambiguous-token-lifetime-e1",
+          "final_score": 0.027769144144144144,
+          "judgment": "unjudged_for_query",
+          "rank": 5,
+          "rrf_score": 0.02643581081081081,
+          "title": "Atlas FareBridge session token"
+        }
+      ],
+      "top5_relevant_count": 2,
+      "topic_id": "dev-detail-retention-period",
+      "unanswerable_diagnostic": null
+    },
+    {
+      "analysis_elapsed_ms": 108.49200000029668,
+      "category": "specific_detail",
+      "outcome": "partial",
+      "query": "Project context: What exact retry delays does Atlas use for transient fare-provider failures, and how many retries are allowed?",
+      "query_id": "dev-detail-retry-curve",
+      "recall_at_5": 0.6666666666666666,
+      "relevant_document_count": 3,
+      "relevant_documents": [
+        {
+          "channel_metrics": {
+            "fts5": -3.944406427792182,
+            "vector": 0.36531615257263184
+          },
+          "channel_ranks": {
+            "fts5": 1,
+            "vector": 4
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-detail-retry-curve-e1",
+          "final_rank": 1,
+          "miss_type": "retrieved_top5",
+          "top5_rank": 1
+        },
+        {
+          "channel_metrics": {
+            "fts5": -2.7023679467103423,
+            "vector": 0.5216760635375977
+          },
+          "channel_ranks": {
+            "fts5": 4,
+            "vector": 23
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-detail-retry-curve-e2",
+          "final_rank": 3,
+          "miss_type": "retrieved_top5",
+          "top5_rank": 3
+        },
+        {
+          "channel_metrics": {},
+          "channel_ranks": {},
+          "channels": [],
+          "document_id": "dev-detail-retry-curve-e3",
+          "final_rank": null,
+          "miss_type": "absent_from_final_candidates",
+          "top5_rank": null
+        }
+      ],
+      "retrieval_diagnostics": {
+        "channel_counts": {
+          "fts5": 4,
+          "structured": 0,
+          "vector": 30
+        },
+        "channel_errors": {},
+        "channels": [
+          "structured",
+          "fts5",
+          "vector"
+        ],
+        "distance_threshold": null,
+        "distance_uncalibrated": true,
+        "empty_reason": null,
+        "excluded": {},
+        "intent": "project",
+        "stage_ms": {
+          "context": 0.245,
+          "fts5": 41.004,
+          "ranking_deduplication": 1.76,
+          "structured": 4.42,
+          "total": 103.875,
+          "vector": 50.724
+        }
+      },
+      "top5": [
+        {
+          "channel_metrics": {
+            "fts5": -3.944406427792182,
+            "vector": 0.36531615257263184
+          },
+          "channel_ranks": {
+            "fts5": 1,
+            "vector": 4
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-detail-retry-curve-e1",
+          "final_score": 0.03520923209663503,
+          "judgment": "relevant",
+          "rank": 1,
+          "rrf_score": 0.02889344262295082,
+          "title": "Atlas fare-provider retry profile"
+        },
+        {
+          "channel_metrics": {
+            "fts5": -3.585197019277211,
+            "vector": 0.456712543964386
+          },
+          "channel_ranks": {
+            "fts5": 2,
+            "vector": 12
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-decoy-network-window",
+          "final_score": 0.029345406527070364,
+          "judgment": "unjudged_for_query",
+          "rank": 2,
+          "rrf_score": 0.02724014336917563,
+          "title": "Atlas network maintenance window"
+        },
+        {
+          "channel_metrics": {
+            "fts5": -2.7023679467103423,
+            "vector": 0.5216760635375977
+          },
+          "channel_ranks": {
+            "fts5": 4,
+            "vector": 23
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-detail-retry-curve-e2",
+          "final_score": 0.028421448953709575,
+          "judgment": "relevant",
+          "rank": 3,
+          "rrf_score": 0.02526355421686747,
+          "title": "Atlas provider adapter behavior"
+        },
+        {
+          "channel_metrics": {
+            "fts5": -2.7023679467103423,
+            "vector": 0.5442808866500854
+          },
+          "channel_ranks": {
+            "fts5": 3,
+            "vector": 28
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-decoy-retry-batch",
+          "final_score": 0.028121819700767072,
+          "judgment": "hard_negative",
+          "rank": 4,
+          "rrf_score": 0.024963924963924966,
+          "title": "Atlas batch retry schedule"
+        },
+        {
+          "channel_metrics": {
+            "vector": 0.4551575779914856
+          },
+          "channel_ranks": {
+            "vector": 11
+          },
+          "channels": [
+            "vector"
+          ],
+          "document_id": "dev-decoy-token-log",
+          "final_score": 0.015478131949592291,
+          "judgment": "unjudged_for_query",
+          "rank": 5,
+          "rrf_score": 0.011267605633802818,
+          "title": "Atlas token log redaction"
+        }
+      ],
+      "top5_relevant_count": 2,
+      "topic_id": "dev-detail-retry-curve",
+      "unanswerable_diagnostic": null
+    },
+    {
+      "analysis_elapsed_ms": 126.27549999979237,
+      "category": "exact_match",
+      "outcome": "complete",
+      "query": "Project context: In the Atlas project, what is the exact Nimbus-17 drain threshold, and how is it enforced?",
+      "query_id": "dev-exact-nimbus-threshold",
+      "recall_at_5": 1.0,
+      "relevant_document_count": 3,
+      "relevant_documents": [
+        {
+          "channel_metrics": {
+            "fts5": -3.7259992152462145,
+            "vector": 0.35555458068847656
+          },
+          "channel_ranks": {
+            "fts5": 2,
+            "vector": 1
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-exact-nimbus-threshold-e1",
+          "final_rank": 1,
+          "miss_type": "retrieved_top5",
+          "top5_rank": 1
+        },
+        {
+          "channel_metrics": {
+            "fts5": -2.5705223824473147,
+            "vector": 0.47113001346588135
+          },
+          "channel_ranks": {
+            "fts5": 3,
+            "vector": 3
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-exact-nimbus-threshold-e2",
+          "final_rank": 2,
+          "miss_type": "retrieved_top5",
+          "top5_rank": 2
+        },
+        {
+          "channel_metrics": {
+            "fts5": -3.914761989988752,
+            "vector": 0.4679936170578003
+          },
+          "channel_ranks": {
+            "fts5": 1,
+            "vector": 2
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-exact-nimbus-threshold-e3",
+          "final_rank": 4,
+          "miss_type": "retrieved_top5",
+          "top5_rank": 4
+        }
+      ],
+      "retrieval_diagnostics": {
+        "channel_counts": {
+          "fts5": 19,
+          "structured": 0,
+          "vector": 30
+        },
+        "channel_errors": {},
+        "channels": [
+          "structured",
+          "fts5",
+          "vector"
+        ],
+        "distance_threshold": null,
+        "distance_uncalibrated": true,
+        "empty_reason": null,
+        "excluded": {},
+        "intent": "project",
+        "stage_ms": {
+          "context": 0.564,
+          "fts5": 43.586,
+          "ranking_deduplication": 4.556,
+          "structured": 4.575,
+          "total": 124.101,
+          "vector": 65.241
+        }
+      },
+      "top5": [
+        {
+          "channel_metrics": {
+            "fts5": -3.7259992152462145,
+            "vector": 0.35555458068847656
+          },
+          "channel_ranks": {
+            "fts5": 2,
+            "vector": 1
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-exact-nimbus-threshold-e1",
+          "final_score": 0.034577119689758504,
+          "judgment": "relevant",
+          "rank": 1,
+          "rrf_score": 0.02924378635642517,
+          "title": "Nimbus-17 request draining"
+        },
+        {
+          "channel_metrics": {
+            "fts5": -2.5705223824473147,
+            "vector": 0.47113001346588135
+          },
+          "channel_ranks": {
+            "fts5": 3,
+            "vector": 3
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-exact-nimbus-threshold-e2",
+          "final_score": 0.0339047619047619,
+          "judgment": "relevant",
+          "rank": 2,
+          "rrf_score": 0.02857142857142857,
+          "title": "Atlas workload termination policy"
+        },
+        {
+          "channel_metrics": {
+            "fts5": -2.0259106214219456,
+            "vector": 0.6191050410270691
+          },
+          "channel_ranks": {
+            "fts5": 7,
+            "vector": 6
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-semantic-failover-e3",
+          "final_score": 0.03237991858887381,
+          "judgment": "unjudged_for_query",
+          "rank": 3,
+          "rrf_score": 0.02704658525554048,
+          "title": "Atlas ingest failover drill"
+        },
+        {
+          "channel_metrics": {
+            "fts5": -3.914761989988752,
+            "vector": 0.4679936170578003
+          },
+          "channel_ranks": {
+            "fts5": 1,
+            "vector": 2
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-exact-nimbus-threshold-e3",
+          "final_score": 0.0319633350960691,
+          "judgment": "relevant",
+          "rank": 4,
+          "rrf_score": 0.029296668429402435,
+          "title": "Nimbus-17 release record"
+        },
+        {
+          "channel_metrics": {
+            "fts5": -1.4334979702300408e-06,
+            "vector": 0.6303403973579407
+          },
+          "channel_ranks": {
+            "fts5": 15,
+            "vector": 8
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-decoy-token-log",
+          "final_score": 0.03043137254901961,
+          "judgment": "unjudged_for_query",
+          "rank": 5,
+          "rrf_score": 0.025098039215686277,
+          "title": "Atlas token log redaction"
+        }
+      ],
+      "top5_relevant_count": 3,
+      "topic_id": "dev-exact-nimbus-threshold",
+      "unanswerable_diagnostic": null
+    },
+    {
+      "analysis_elapsed_ms": 143.86910000030184,
+      "category": "exact_match",
+      "outcome": "complete",
+      "query": "Project context: Which Atlas replay checkpoint is identified by marker ATLAS-CP-731, and which offset does it store?",
+      "query_id": "dev-exact-offset-marker",
+      "recall_at_5": 1.0,
+      "relevant_document_count": 2,
+      "relevant_documents": [
+        {
+          "channel_metrics": {
+            "fts5": -3.2663846628198394,
+            "vector": 0.2513505220413208
+          },
+          "channel_ranks": {
+            "fts5": 1,
+            "vector": 1
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-exact-offset-marker-e1",
+          "final_rank": 1,
+          "miss_type": "retrieved_top5",
+          "top5_rank": 1
+        },
+        {
+          "channel_metrics": {
+            "fts5": -3.096671173988536,
+            "vector": 0.3172253966331482
+          },
+          "channel_ranks": {
+            "fts5": 2,
+            "vector": 2
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-exact-offset-marker-e2",
+          "final_rank": 2,
+          "miss_type": "retrieved_top5",
+          "top5_rank": 2
+        }
+      ],
+      "retrieval_diagnostics": {
+        "channel_counts": {
+          "fts5": 5,
+          "structured": 0,
+          "vector": 30
+        },
+        "channel_errors": {},
+        "channels": [
+          "structured",
+          "fts5",
+          "vector"
+        ],
+        "distance_threshold": null,
+        "distance_uncalibrated": true,
+        "empty_reason": null,
+        "excluded": {},
+        "intent": "project",
+        "stage_ms": {
+          "context": 0.798,
+          "fts5": 52.113,
+          "ranking_deduplication": 4.354,
+          "structured": 7.537,
+          "total": 138.619,
+          "vector": 69.467
+        }
+      },
+      "top5": [
+        {
+          "channel_metrics": {
+            "fts5": -3.2663846628198394,
+            "vector": 0.2513505220413208
+          },
+          "channel_ranks": {
+            "fts5": 1,
+            "vector": 1
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-exact-offset-marker-e1",
+          "final_score": 0.037008196721311476,
+          "judgment": "relevant",
+          "rank": 1,
+          "rrf_score": 0.029508196721311476,
+          "title": "Atlas replay checkpoint register"
+        },
+        {
+          "channel_metrics": {
+            "fts5": -3.096671173988536,
+            "vector": 0.3172253966331482
+          },
+          "channel_ranks": {
+            "fts5": 2,
+            "vector": 2
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-exact-offset-marker-e2",
+          "final_score": 0.034032258064516124,
+          "judgment": "relevant",
+          "rank": 2,
+          "rrf_score": 0.029032258064516127,
+          "title": "Atlas replay procedure"
+        },
+        {
+          "channel_metrics": {
+            "fts5": -2.4964120095827558,
+            "vector": 0.5686807036399841
+          },
+          "channel_ranks": {
+            "fts5": 4,
+            "vector": 18
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-term-wal-checkpoint-e2",
+          "final_score": 0.030881410256410256,
+          "judgment": "unjudged_for_query",
+          "rank": 3,
+          "rrf_score": 0.025881410256410255,
+          "title": "Atlas audit storage maintenance"
+        },
+        {
+          "channel_metrics": {
+            "fts5": -3.2887079458675097,
+            "vector": 0.5942422747612
+          },
+          "channel_ranks": {
+            "fts5": 3,
+            "vector": 20
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-term-wal-checkpoint-e1",
+          "final_score": 0.028373015873015873,
+          "judgment": "unjudged_for_query",
+          "rank": 4,
+          "rrf_score": 0.025873015873015874,
+          "title": "Atlas fare audit database settings"
+        },
+        {
+          "channel_metrics": {
+            "vector": 0.4533514976501465
+          },
+          "channel_ranks": {
+            "vector": 7
+          },
+          "channels": [
+            "vector"
+          ],
+          "document_id": "dev-decoy-token-log",
+          "final_score": 0.016940298507462686,
+          "judgment": "unjudged_for_query",
+          "rank": 5,
+          "rrf_score": 0.011940298507462687,
+          "title": "Atlas token log redaction"
+        }
+      ],
+      "top5_relevant_count": 2,
+      "topic_id": "dev-exact-offset-marker",
+      "unanswerable_diagnostic": null
+    },
+    {
+      "analysis_elapsed_ms": 112.14130000007572,
+      "category": "exact_match",
+      "outcome": "partial",
+      "query": "Project context: For Atlas's FareBridge service, what exact readiness path and success status does the probe require?",
+      "query_id": "dev-exact-readiness-probe",
+      "recall_at_5": 0.5,
+      "relevant_document_count": 2,
+      "relevant_documents": [
+        {
+          "channel_metrics": {
+            "fts5": -0.44256390876564167,
+            "vector": 0.41645729541778564
+          },
+          "channel_ranks": {
+            "fts5": 7,
+            "vector": 1
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-exact-readiness-probe-e1",
+          "final_rank": 1,
+          "miss_type": "retrieved_top5",
+          "top5_rank": 1
+        },
+        {
+          "channel_metrics": {
+            "fts5": -0.4687214174031334
+          },
+          "channel_ranks": {
+            "fts5": 3
+          },
+          "channels": [
+            "fts5"
+          ],
+          "document_id": "dev-exact-readiness-probe-e2",
+          "final_rank": 12,
+          "miss_type": "ranked_below_top5",
+          "top5_rank": null
+        }
+      ],
+      "retrieval_diagnostics": {
+        "channel_counts": {
+          "fts5": 16,
+          "structured": 0,
+          "vector": 30
+        },
+        "channel_errors": {},
+        "channels": [
+          "structured",
+          "fts5",
+          "vector"
+        ],
+        "distance_threshold": null,
+        "distance_uncalibrated": true,
+        "empty_reason": null,
+        "excluded": {},
+        "intent": "project",
+        "stage_ms": {
+          "context": 0.303,
+          "fts5": 47.658,
+          "ranking_deduplication": 2.653,
+          "structured": 5.184,
+          "total": 106.528,
+          "vector": 46.223
+        }
+      },
+      "top5": [
+        {
+          "channel_metrics": {
+            "fts5": -0.44256390876564167,
+            "vector": 0.41645729541778564
+          },
+          "channel_ranks": {
+            "fts5": 7,
+            "vector": 1
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-exact-readiness-probe-e1",
+          "final_score": 0.03359568278824457,
+          "judgment": "relevant",
+          "rank": 1,
+          "rrf_score": 0.028040127232689012,
+          "title": "FareBridge health endpoints"
+        },
+        {
+          "channel_metrics": {
+            "fts5": -0.4534080207121309,
+            "vector": 0.4777027368545532
+          },
+          "channel_ranks": {
+            "fts5": 6,
+            "vector": 3
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-term-slo-e1",
+          "final_score": 0.03229437229437229,
+          "judgment": "unjudged_for_query",
+          "rank": 2,
+          "rrf_score": 0.02784992784992785,
+          "title": "Atlas FareBridge service-level objective"
+        },
+        {
+          "channel_metrics": {
+            "fts5": -0.4727127661320952,
+            "vector": 0.5246086716651917
+          },
+          "channel_ranks": {
+            "fts5": 2,
+            "vector": 11
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-multi-network-diagnostic-e2",
+          "final_score": 0.03184108233631178,
+          "judgment": "unjudged_for_query",
+          "rank": 3,
+          "rrf_score": 0.02739663789186733,
+          "title": "FareBridge endpoint latency"
+        },
+        {
+          "channel_metrics": {
+            "fts5": -0.4609375676467113,
+            "vector": 0.4814079999923706
+          },
+          "channel_ranks": {
+            "fts5": 4,
+            "vector": 4
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-multi-certificate-rotation-e1",
+          "final_score": 0.03145833333333333,
+          "judgment": "unjudged_for_query",
+          "rank": 4,
+          "rrf_score": 0.028125,
+          "title": "Atlas FareBridge certificate inventory"
+        },
+        {
+          "channel_metrics": {
+            "fts5": -2.9078171918871245,
+            "vector": 0.5081905126571655
+          },
+          "channel_ranks": {
+            "fts5": 11,
+            "vector": 9
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-exact-nimbus-threshold-e2",
+          "final_score": 0.031234265496359805,
+          "judgment": "unjudged_for_query",
+          "rank": 5,
+          "rrf_score": 0.025678709940804248,
+          "title": "Atlas workload termination policy"
+        }
+      ],
+      "top5_relevant_count": 1,
+      "topic_id": "dev-exact-readiness-probe",
+      "unanswerable_diagnostic": null
+    },
+    {
+      "analysis_elapsed_ms": 112.40160000033939,
+      "category": "multi_document",
+      "outcome": "complete",
+      "query": "Project context: How does Atlas rotate the FareBridge TLS certificate without a trust gap, and how is the new chain verified?",
+      "query_id": "dev-multi-certificate-rotation",
+      "recall_at_5": 1.0,
+      "relevant_document_count": 3,
+      "relevant_documents": [
+        {
+          "channel_metrics": {
+            "fts5": -3.8959111018813077,
+            "vector": 0.29445040225982666
+          },
+          "channel_ranks": {
+            "fts5": 1,
+            "vector": 1
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-multi-certificate-rotation-e1",
+          "final_rank": 2,
+          "miss_type": "retrieved_top5",
+          "top5_rank": 2
+        },
+        {
+          "channel_metrics": {
+            "fts5": -3.8959111018813077,
+            "vector": 0.5570336580276489
+          },
+          "channel_ranks": {
+            "fts5": 2,
+            "vector": 12
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-multi-certificate-rotation-e2",
+          "final_rank": 5,
+          "miss_type": "retrieved_top5",
+          "top5_rank": 5
+        },
+        {
+          "channel_metrics": {
+            "fts5": -3.465144658494668,
+            "vector": 0.34994494915008545
+          },
+          "channel_ranks": {
+            "fts5": 3,
+            "vector": 2
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-multi-certificate-rotation-e3",
+          "final_rank": 1,
+          "miss_type": "retrieved_top5",
+          "top5_rank": 1
+        }
+      ],
+      "retrieval_diagnostics": {
+        "channel_counts": {
+          "fts5": 20,
+          "structured": 0,
+          "vector": 30
+        },
+        "channel_errors": {},
+        "channels": [
+          "structured",
+          "fts5",
+          "vector"
+        ],
+        "distance_threshold": null,
+        "distance_uncalibrated": true,
+        "empty_reason": null,
+        "excluded": {},
+        "intent": "project",
+        "stage_ms": {
+          "context": 2.746,
+          "fts5": 48.271,
+          "ranking_deduplication": 2.005,
+          "structured": 4.42,
+          "total": 110.381,
+          "vector": 48.567
+        }
+      },
+      "top5": [
+        {
+          "channel_metrics": {
+            "fts5": -3.465144658494668,
+            "vector": 0.34994494915008545
+          },
+          "channel_ranks": {
+            "fts5": 3,
+            "vector": 2
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-multi-certificate-rotation-e3",
+          "final_score": 0.03719729431104643,
+          "judgment": "relevant",
+          "rank": 1,
+          "rrf_score": 0.028776241679467483,
+          "title": "Atlas certificate verification checklist"
+        },
+        {
+          "channel_metrics": {
+            "fts5": -3.8959111018813077,
+            "vector": 0.29445040225982666
+          },
+          "channel_ranks": {
+            "fts5": 1,
+            "vector": 1
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-multi-certificate-rotation-e1",
+          "final_score": 0.036876617773943056,
+          "judgment": "relevant",
+          "rank": 2,
+          "rrf_score": 0.029508196721311476,
+          "title": "Atlas FareBridge certificate inventory"
+        },
+        {
+          "channel_metrics": {
+            "fts5": -0.44256390876564167,
+            "vector": 0.5248668193817139
+          },
+          "channel_ranks": {
+            "fts5": 10,
+            "vector": 10
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-exact-readiness-probe-e1",
+          "final_score": 0.03203007518796992,
+          "judgment": "unjudged_for_query",
+          "rank": 3,
+          "rrf_score": 0.025714285714285714,
+          "title": "FareBridge health endpoints"
+        },
+        {
+          "channel_metrics": {
+            "fts5": -0.34105235774908826,
+            "vector": 0.47050440311431885
+          },
+          "channel_ranks": {
+            "fts5": 13,
+            "vector": 4
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-decoy-cache-mirror",
+          "final_score": 0.03146178803172314,
+          "judgment": "hard_negative",
+          "rank": 4,
+          "rrf_score": 0.0261986301369863,
+          "title": "Atlas cache mirror diagnostics"
+        },
+        {
+          "channel_metrics": {
+            "fts5": -3.8959111018813077,
+            "vector": 0.5570336580276489
+          },
+          "channel_ranks": {
+            "fts5": 2,
+            "vector": 12
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-multi-certificate-rotation-e2",
+          "final_score": 0.0314506696849651,
+          "judgment": "relevant",
+          "rank": 5,
+          "rrf_score": 0.02724014336917563,
+          "title": "Atlas TLS certificate rollout"
+        }
+      ],
+      "top5_relevant_count": 3,
+      "topic_id": "dev-multi-certificate-rotation",
+      "unanswerable_diagnostic": null
+    },
+    {
+      "analysis_elapsed_ms": 106.92689999996219,
+      "category": "multi_document",
+      "outcome": "partial",
+      "query": "Project context: How should an Atlas operator distinguish a blocked route from a slow FareBridge endpoint?",
+      "query_id": "dev-multi-network-diagnostic",
+      "recall_at_5": 0.3333333333333333,
+      "relevant_document_count": 3,
+      "relevant_documents": [
+        {
+          "channel_metrics": {
+            "vector": 0.3540119528770447
+          },
+          "channel_ranks": {
+            "vector": 1
+          },
+          "channels": [
+            "vector"
+          ],
+          "document_id": "dev-multi-network-diagnostic-e1",
+          "final_rank": 9,
+          "miss_type": "ranked_below_top5",
+          "top5_rank": null
+        },
+        {
+          "channel_metrics": {
+            "fts5": -0.4727127661320952,
+            "vector": 0.4495707154273987
+          },
+          "channel_ranks": {
+            "fts5": 2,
+            "vector": 2
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-multi-network-diagnostic-e2",
+          "final_rank": 1,
+          "miss_type": "retrieved_top5",
+          "top5_rank": 1
+        },
+        {
+          "channel_metrics": {
+            "vector": 0.45815473794937134
+          },
+          "channel_ranks": {
+            "vector": 3
+          },
+          "channels": [
+            "vector"
+          ],
+          "document_id": "dev-multi-network-diagnostic-e3",
+          "final_rank": 12,
+          "miss_type": "ranked_below_top5",
+          "top5_rank": null
+        }
+      ],
+      "retrieval_diagnostics": {
+        "channel_counts": {
+          "fts5": 12,
+          "structured": 0,
+          "vector": 30
+        },
+        "channel_errors": {},
+        "channels": [
+          "structured",
+          "fts5",
+          "vector"
+        ],
+        "distance_threshold": null,
+        "distance_uncalibrated": true,
+        "empty_reason": null,
+        "excluded": {},
+        "intent": "project",
+        "stage_ms": {
+          "context": 0.321,
+          "fts5": 46.986,
+          "ranking_deduplication": 1.786,
+          "structured": 6.345,
+          "total": 104.134,
+          "vector": 45.205
+        }
+      },
+      "top5": [
+        {
+          "channel_metrics": {
+            "fts5": -0.4727127661320952,
+            "vector": 0.4495707154273987
+          },
+          "channel_ranks": {
+            "fts5": 2,
+            "vector": 2
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-multi-network-diagnostic-e2",
+          "final_score": 0.035698924731182795,
+          "judgment": "relevant",
+          "rank": 1,
+          "rrf_score": 0.029032258064516127,
+          "title": "FareBridge endpoint latency"
+        },
+        {
+          "channel_metrics": {
+            "fts5": -0.4609375676467113,
+            "vector": 0.5791950821876526
+          },
+          "channel_ranks": {
+            "fts5": 4,
+            "vector": 15
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-multi-certificate-rotation-e1",
+          "final_score": 0.031625,
+          "judgment": "unjudged_for_query",
+          "rank": 2,
+          "rrf_score": 0.026291666666666668,
+          "title": "Atlas FareBridge certificate inventory"
+        },
+        {
+          "channel_metrics": {
+            "fts5": -0.44256390876564167,
+            "vector": 0.5203073024749756
+          },
+          "channel_ranks": {
+            "fts5": 7,
+            "vector": 8
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-exact-readiness-probe-e1",
+          "final_score": 0.0306900790166813,
+          "judgment": "unjudged_for_query",
+          "rank": 3,
+          "rrf_score": 0.0266900790166813,
+          "title": "FareBridge health endpoints"
+        },
+        {
+          "channel_metrics": {
+            "fts5": -0.45714179163631163,
+            "vector": 0.5946245193481445
+          },
+          "channel_ranks": {
+            "fts5": 5,
+            "vector": 18
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-semantic-latency-budget-e1",
+          "final_score": 0.02964102564102564,
+          "judgment": "unjudged_for_query",
+          "rank": 4,
+          "rrf_score": 0.02564102564102564,
+          "title": "Atlas FareBridge latency dashboard"
+        },
+        {
+          "channel_metrics": {
+            "fts5": -0.34105235774908826,
+            "vector": 0.6347766518592834
+          },
+          "channel_ranks": {
+            "fts5": 10,
+            "vector": 25
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-decoy-cache-mirror",
+          "final_score": 0.02769747899159664,
+          "judgment": "unjudged_for_query",
+          "rank": 5,
+          "rrf_score": 0.02369747899159664,
+          "title": "Atlas cache mirror diagnostics"
+        }
+      ],
+      "top5_relevant_count": 1,
+      "topic_id": "dev-multi-network-diagnostic",
+      "unanswerable_diagnostic": null
+    },
+    {
+      "analysis_elapsed_ms": 107.14090000055876,
+      "category": "multi_document",
+      "outcome": "complete",
+      "query": "Project context: What are Atlas's fare-audit recovery objectives, and what must the restore drill verify before reopening writes?",
+      "query_id": "dev-multi-restore-drill",
+      "recall_at_5": 1.0,
+      "relevant_document_count": 3,
+      "relevant_documents": [
+        {
+          "channel_metrics": {
+            "fts5": -2.904824499738513,
+            "vector": 0.31989938020706177
+          },
+          "channel_ranks": {
+            "fts5": 1,
+            "vector": 1
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-multi-restore-drill-e1",
+          "final_rank": 2,
+          "miss_type": "retrieved_top5",
+          "top5_rank": 2
+        },
+        {
+          "channel_metrics": {
+            "fts5": -2.8104830499180817,
+            "vector": 0.619703471660614
+          },
+          "channel_ranks": {
+            "fts5": 3,
+            "vector": 17
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-multi-restore-drill-e2",
+          "final_rank": 3,
+          "miss_type": "retrieved_top5",
+          "top5_rank": 3
+        },
+        {
+          "channel_metrics": {
+            "fts5": -4.354901941061501,
+            "vector": 0.39650338888168335
+          },
+          "channel_ranks": {
+            "fts5": 6,
+            "vector": 2
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-multi-restore-drill-e3",
+          "final_rank": 1,
+          "miss_type": "retrieved_top5",
+          "top5_rank": 1
+        }
+      ],
+      "retrieval_diagnostics": {
+        "channel_counts": {
+          "fts5": 14,
+          "structured": 0,
+          "vector": 30
+        },
+        "channel_errors": {},
+        "channels": [
+          "structured",
+          "fts5",
+          "vector"
+        ],
+        "distance_threshold": null,
+        "distance_uncalibrated": true,
+        "empty_reason": null,
+        "excluded": {},
+        "intent": "mixed",
+        "stage_ms": {
+          "context": 0.616,
+          "fts5": 42.746,
+          "ranking_deduplication": 4.404,
+          "structured": 4.3,
+          "total": 103.565,
+          "vector": 47.01
+        }
+      },
+      "top5": [
+        {
+          "channel_metrics": {
+            "fts5": -4.354901941061501,
+            "vector": 0.39650338888168335
+          },
+          "channel_ranks": {
+            "fts5": 6,
+            "vector": 2
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-multi-restore-drill-e3",
+          "final_score": 0.03583251873574454,
+          "judgment": "relevant",
+          "rank": 1,
+          "rrf_score": 0.028054740957966763,
+          "title": "Atlas restore drill checklist"
+        },
+        {
+          "channel_metrics": {
+            "fts5": -2.904824499738513,
+            "vector": 0.31989938020706177
+          },
+          "channel_ranks": {
+            "fts5": 1,
+            "vector": 1
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-multi-restore-drill-e1",
+          "final_score": 0.03506375227686703,
+          "judgment": "relevant",
+          "rank": 2,
+          "rrf_score": 0.029508196721311476,
+          "title": "Atlas fare audit recovery objectives"
+        },
+        {
+          "channel_metrics": {
+            "fts5": -2.8104830499180817,
+            "vector": 0.619703471660614
+          },
+          "channel_ranks": {
+            "fts5": 3,
+            "vector": 17
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-multi-restore-drill-e2",
+          "final_score": 0.03404040404040404,
+          "judgment": "relevant",
+          "rank": 3,
+          "rrf_score": 0.026262626262626262,
+          "title": "Atlas immutable backup procedure"
+        },
+        {
+          "channel_metrics": {
+            "fts5": -1.0493383397871046,
+            "vector": 0.45754146575927734
+          },
+          "channel_ranks": {
+            "fts5": 14,
+            "vector": 3
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-semantic-failover-e3",
+          "final_score": 0.030656370656370658,
+          "judgment": "unjudged_for_query",
+          "rank": 4,
+          "rrf_score": 0.026211926211926213,
+          "title": "Atlas ingest failover drill"
+        },
+        {
+          "channel_metrics": {
+            "fts5": -2.6681546331489936,
+            "vector": 0.6556490063667297
+          },
+          "channel_ranks": {
+            "fts5": 5,
+            "vector": 24
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-ambiguous-standby-e1",
+          "final_score": 0.028241758241758244,
+          "judgment": "unjudged_for_query",
+          "rank": 5,
+          "rrf_score": 0.02490842490842491,
+          "title": "Atlas audit standby promotion"
+        }
+      ],
+      "top5_relevant_count": 3,
+      "topic_id": "dev-multi-restore-drill",
+      "unanswerable_diagnostic": null
+    },
+    {
+      "analysis_elapsed_ms": 107.0809000002555,
+      "category": "paraphrase",
+      "outcome": "complete",
+      "query": "Project context: If a new Atlas fare-rule configuration behaves badly, how do operators return to the last known-good version?",
+      "query_id": "dev-paraphrase-config-rollback",
+      "recall_at_5": 1.0,
+      "relevant_document_count": 2,
+      "relevant_documents": [
+        {
+          "channel_metrics": {
+            "fts5": -3.410279194124589,
+            "vector": 0.487618088722229
+          },
+          "channel_ranks": {
+            "fts5": 2,
+            "vector": 4
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-paraphrase-config-rollback-e1",
+          "final_rank": 1,
+          "miss_type": "retrieved_top5",
+          "top5_rank": 1
+        },
+        {
+          "channel_metrics": {
+            "fts5": -3.944406427792182,
+            "vector": 0.5025395750999451
+          },
+          "channel_ranks": {
+            "fts5": 1,
+            "vector": 7
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-paraphrase-config-rollback-e2",
+          "final_rank": 2,
+          "miss_type": "retrieved_top5",
+          "top5_rank": 2
+        }
+      ],
+      "retrieval_diagnostics": {
+        "channel_counts": {
+          "fts5": 9,
+          "structured": 0,
+          "vector": 30
+        },
+        "channel_errors": {},
+        "channels": [
+          "structured",
+          "fts5",
+          "vector"
+        ],
+        "distance_threshold": null,
+        "distance_uncalibrated": true,
+        "empty_reason": null,
+        "excluded": {},
+        "intent": "project",
+        "stage_ms": {
+          "context": 0.453,
+          "fts5": 47.674,
+          "ranking_deduplication": 2.73,
+          "structured": 3.782,
+          "total": 104.444,
+          "vector": 46.436
+        }
+      },
+      "top5": [
+        {
+          "channel_metrics": {
+            "fts5": -3.410279194124589,
+            "vector": 0.487618088722229
+          },
+          "channel_ranks": {
+            "fts5": 2,
+            "vector": 4
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-paraphrase-config-rollback-e1",
+          "final_score": 0.034944821731748725,
+          "judgment": "relevant",
+          "rank": 1,
+          "rrf_score": 0.028629032258064516,
+          "title": "Atlas fare-rule rollback"
+        },
+        {
+          "channel_metrics": {
+            "fts5": -3.944406427792182,
+            "vector": 0.5025395750999451
+          },
+          "channel_ranks": {
+            "fts5": 1,
+            "vector": 7
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-paraphrase-config-rollback-e2",
+          "final_score": 0.03254426744620298,
+          "judgment": "relevant",
+          "rank": 2,
+          "rrf_score": 0.02833374113041351,
+          "title": "Atlas configuration version policy"
+        },
+        {
+          "channel_metrics": {
+            "fts5": -2.5395469557149655,
+            "vector": 0.4941685199737549
+          },
+          "channel_ranks": {
+            "fts5": 3,
+            "vector": 5
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-exact-readiness-probe-e1",
+          "final_score": 0.03239123449649765,
+          "judgment": "unjudged_for_query",
+          "rank": 3,
+          "rrf_score": 0.02818070818070818,
+          "title": "FareBridge health endpoints"
+        },
+        {
+          "channel_metrics": {
+            "fts5": -2.1845606131009303,
+            "vector": 0.5234436988830566
+          },
+          "channel_ranks": {
+            "fts5": 7,
+            "vector": 10
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-detail-retry-curve-e3",
+          "final_score": 0.03056447087868926,
+          "judgment": "unjudged_for_query",
+          "rank": 4,
+          "rrf_score": 0.026353944562899786,
+          "title": "Atlas retry operations note"
+        },
+        {
+          "channel_metrics": {
+            "fts5": -2.2708093172844546,
+            "vector": 0.5915193557739258
+          },
+          "channel_ranks": {
+            "fts5": 5,
+            "vector": 15
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-exact-nimbus-threshold-e3",
+          "final_score": 0.028156545209176792,
+          "judgment": "unjudged_for_query",
+          "rank": 5,
+          "rrf_score": 0.026051282051282054,
+          "title": "Nimbus-17 release record"
+        }
+      ],
+      "top5_relevant_count": 2,
+      "topic_id": "dev-paraphrase-config-rollback",
+      "unanswerable_diagnostic": null
+    },
+    {
+      "analysis_elapsed_ms": 118.9009999998234,
+      "category": "paraphrase",
+      "outcome": "complete",
+      "query": "Project context: How can Atlas replace a service credential without restarting every FareBridge instance?",
+      "query_id": "dev-paraphrase-secret-refresh",
+      "recall_at_5": 1.0,
+      "relevant_document_count": 2,
+      "relevant_documents": [
+        {
+          "channel_metrics": {
+            "fts5": -3.4941576254424835,
+            "vector": 0.536792516708374
+          },
+          "channel_ranks": {
+            "fts5": 3,
+            "vector": 13
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-paraphrase-secret-refresh-e1",
+          "final_rank": 1,
+          "miss_type": "retrieved_top5",
+          "top5_rank": 1
+        },
+        {
+          "channel_metrics": {
+            "fts5": -3.9210771725511657,
+            "vector": 0.6606372594833374
+          },
+          "channel_ranks": {
+            "fts5": 2,
+            "vector": 22
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-paraphrase-secret-refresh-e2",
+          "final_rank": 4,
+          "miss_type": "retrieved_top5",
+          "top5_rank": 4
+        }
+      ],
+      "retrieval_diagnostics": {
+        "channel_counts": {
+          "fts5": 18,
+          "structured": 0,
+          "vector": 30
+        },
+        "channel_errors": {},
+        "channels": [
+          "structured",
+          "fts5",
+          "vector"
+        ],
+        "distance_threshold": null,
+        "distance_uncalibrated": true,
+        "empty_reason": null,
+        "excluded": {},
+        "intent": "project",
+        "stage_ms": {
+          "context": 0.558,
+          "fts5": 46.953,
+          "ranking_deduplication": 4.331,
+          "structured": 7.273,
+          "total": 116.279,
+          "vector": 51.478
+        }
+      },
+      "top5": [
+        {
+          "channel_metrics": {
+            "fts5": -3.4941576254424835,
+            "vector": 0.536792516708374
+          },
+          "channel_ranks": {
+            "fts5": 3,
+            "vector": 13
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-paraphrase-secret-refresh-e1",
+          "final_score": 0.03254620569689063,
+          "judgment": "relevant",
+          "rank": 1,
+          "rrf_score": 0.026831919982604913,
+          "title": "Atlas live credential delivery"
+        },
+        {
+          "channel_metrics": {
+            "fts5": -4.025078951541806,
+            "vector": 0.5871454477310181
+          },
+          "channel_ranks": {
+            "fts5": 1,
+            "vector": 17
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-decoy-credential-reset",
+          "final_score": 0.032497338726846924,
+          "judgment": "hard_negative",
+          "rank": 2,
+          "rrf_score": 0.02678305301256121,
+          "title": "Atlas manual credential reset"
+        },
+        {
+          "channel_metrics": {
+            "fts5": -0.4609375676467113,
+            "vector": 0.4315761923789978
+          },
+          "channel_ranks": {
+            "fts5": 8,
+            "vector": 4
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-multi-certificate-rotation-e1",
+          "final_score": 0.031491596638655465,
+          "judgment": "unjudged_for_query",
+          "rank": 3,
+          "rrf_score": 0.027205882352941177,
+          "title": "Atlas FareBridge certificate inventory"
+        },
+        {
+          "channel_metrics": {
+            "fts5": -3.9210771725511657,
+            "vector": 0.6606372594833374
+          },
+          "channel_ranks": {
+            "fts5": 2,
+            "vector": 22
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-paraphrase-secret-refresh-e2",
+          "final_score": 0.030170844104754412,
+          "judgment": "relevant",
+          "rank": 4,
+          "rrf_score": 0.025885129819040127,
+          "title": "Atlas service credential rotation"
+        },
+        {
+          "channel_metrics": {
+            "fts5": -0.34105235774908826,
+            "vector": 0.47427207231521606
+          },
+          "channel_ranks": {
+            "fts5": 13,
+            "vector": 6
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-decoy-cache-mirror",
+          "final_score": 0.03010555654391271,
+          "judgment": "unjudged_for_query",
+          "rank": 5,
+          "rrf_score": 0.025819842258198424,
+          "title": "Atlas cache mirror diagnostics"
+        }
+      ],
+      "top5_relevant_count": 2,
+      "topic_id": "dev-paraphrase-secret-refresh",
+      "unanswerable_diagnostic": null
+    },
+    {
+      "analysis_elapsed_ms": 151.42049999940355,
+      "category": "paraphrase",
+      "outcome": "complete",
+      "query": "Project context: How does Atlas let queued fare jobs finish before replacing a worker?",
+      "query_id": "dev-paraphrase-worker-drain",
+      "recall_at_5": 1.0,
+      "relevant_document_count": 2,
+      "relevant_documents": [
+        {
+          "channel_metrics": {
+            "fts5": -1.3945779329971462,
+            "vector": 0.419516921043396
+          },
+          "channel_ranks": {
+            "fts5": 1,
+            "vector": 1
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-paraphrase-worker-drain-e1",
+          "final_rank": 1,
+          "miss_type": "retrieved_top5",
+          "top5_rank": 1
+        },
+        {
+          "channel_metrics": {
+            "fts5": -2.6347968036486082,
+            "vector": 0.4758032560348511
+          },
+          "channel_ranks": {
+            "fts5": 13,
+            "vector": 4
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-paraphrase-worker-drain-e2",
+          "final_rank": 2,
+          "miss_type": "retrieved_top5",
+          "top5_rank": 2
+        }
+      ],
+      "retrieval_diagnostics": {
+        "channel_counts": {
+          "fts5": 21,
+          "structured": 0,
+          "vector": 30
+        },
+        "channel_errors": {},
+        "channels": [
+          "structured",
+          "fts5",
+          "vector"
+        ],
+        "distance_threshold": null,
+        "distance_uncalibrated": true,
+        "empty_reason": null,
+        "excluded": {},
+        "intent": "mixed",
+        "stage_ms": {
+          "context": 1.054,
+          "fts5": 50.329,
+          "ranking_deduplication": 5.477,
+          "structured": 5.485,
+          "total": 145.976,
+          "vector": 78.695
+        }
+      },
+      "top5": [
+        {
+          "channel_metrics": {
+            "fts5": -1.3945779329971462,
+            "vector": 0.419516921043396
+          },
+          "channel_ranks": {
+            "fts5": 1,
+            "vector": 1
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-paraphrase-worker-drain-e1",
+          "final_score": 0.03665105386416862,
+          "judgment": "relevant",
+          "rank": 1,
+          "rrf_score": 0.029508196721311476,
+          "title": "Atlas fare worker replacement"
+        },
+        {
+          "channel_metrics": {
+            "fts5": -2.6347968036486082,
+            "vector": 0.4758032560348511
+          },
+          "channel_ranks": {
+            "fts5": 13,
+            "vector": 4
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-paraphrase-worker-drain-e2",
+          "final_score": 0.030484344422700586,
+          "judgment": "relevant",
+          "rank": 2,
+          "rrf_score": 0.0261986301369863,
+          "title": "Atlas queue lease recovery"
+        },
+        {
+          "channel_metrics": {
+            "fts5": -1.076957645782086,
+            "vector": 0.6602580547332764
+          },
+          "channel_ranks": {
+            "fts5": 6,
+            "vector": 28
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-exact-readiness-probe-e2",
+          "final_score": 0.02995670995670996,
+          "judgment": "unjudged_for_query",
+          "rank": 3,
+          "rrf_score": 0.024242424242424246,
+          "title": "Atlas FareBridge rollout checklist"
+        },
+        {
+          "channel_metrics": {
+            "fts5": -1.0493383397871046,
+            "vector": 0.4674551486968994
+          },
+          "channel_ranks": {
+            "fts5": 10,
+            "vector": 3
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-semantic-failover-e3",
+          "final_score": 0.029841269841269842,
+          "judgment": "unjudged_for_query",
+          "rank": 4,
+          "rrf_score": 0.026984126984126985,
+          "title": "Atlas ingest failover drill"
+        },
+        {
+          "channel_metrics": {
+            "fts5": -1.0493383397871046,
+            "vector": 0.6259861588478088
+          },
+          "channel_ranks": {
+            "fts5": 8,
+            "vector": 20
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-multi-certificate-rotation-e1",
+          "final_score": 0.02899159663865546,
+          "judgment": "unjudged_for_query",
+          "rank": 5,
+          "rrf_score": 0.024705882352941175,
+          "title": "Atlas FareBridge certificate inventory"
+        }
+      ],
+      "top5_relevant_count": 2,
+      "topic_id": "dev-paraphrase-worker-drain",
+      "unanswerable_diagnostic": null
+    },
+    {
+      "analysis_elapsed_ms": 147.68120000007912,
+      "category": "semantic_match",
+      "outcome": "partial",
+      "query": "Project context: How does Atlas decide that the backup event-ingest region should take over?",
+      "query_id": "dev-semantic-failover",
+      "recall_at_5": 0.3333333333333333,
+      "relevant_document_count": 3,
+      "relevant_documents": [
+        {
+          "channel_metrics": {
+            "fts5": -2.7023679467103423,
+            "vector": 0.6829083561897278
+          },
+          "channel_ranks": {
+            "fts5": 4,
+            "vector": 27
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-semantic-failover-e1",
+          "final_rank": 6,
+          "miss_type": "ranked_below_top5",
+          "top5_rank": null
+        },
+        {
+          "channel_metrics": {
+            "vector": 0.551960825920105
+          },
+          "channel_ranks": {
+            "vector": 8
+          },
+          "channels": [
+            "vector"
+          ],
+          "document_id": "dev-semantic-failover-e2",
+          "final_rank": 23,
+          "miss_type": "ranked_below_top5",
+          "top5_rank": null
+        },
+        {
+          "channel_metrics": {
+            "fts5": -2.7023679467103423,
+            "vector": 0.5230568647384644
+          },
+          "channel_ranks": {
+            "fts5": 5,
+            "vector": 6
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-semantic-failover-e3",
+          "final_rank": 1,
+          "miss_type": "retrieved_top5",
+          "top5_rank": 1
+        }
+      ],
+      "retrieval_diagnostics": {
+        "channel_counts": {
+          "fts5": 15,
+          "structured": 0,
+          "vector": 30
+        },
+        "channel_errors": {},
+        "channels": [
+          "structured",
+          "fts5",
+          "vector"
+        ],
+        "distance_threshold": null,
+        "distance_uncalibrated": true,
+        "empty_reason": null,
+        "excluded": {},
+        "intent": "project",
+        "stage_ms": {
+          "context": 0.596,
+          "fts5": 56.605,
+          "ranking_deduplication": 3.883,
+          "structured": 5.858,
+          "total": 141.24,
+          "vector": 67.223
+        }
+      },
+      "top5": [
+        {
+          "channel_metrics": {
+            "fts5": -2.7023679467103423,
+            "vector": 0.5230568647384644
+          },
+          "channel_ranks": {
+            "fts5": 5,
+            "vector": 6
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-semantic-failover-e3",
+          "final_score": 0.0317915417915418,
+          "judgment": "relevant",
+          "rank": 1,
+          "rrf_score": 0.02750582750582751,
+          "title": "Atlas ingest failover drill"
+        },
+        {
+          "channel_metrics": {
+            "fts5": -3.7286319450174625,
+            "vector": 0.5945026874542236
+          },
+          "channel_ranks": {
+            "fts5": 1,
+            "vector": 14
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-decoy-standby-snapshot",
+          "final_score": 0.03148996771947592,
+          "judgment": "hard_negative",
+          "rank": 2,
+          "rrf_score": 0.027204253433761632,
+          "title": "Atlas standby snapshot schedule"
+        },
+        {
+          "channel_metrics": {
+            "fts5": -1.4831711585579281e-06,
+            "vector": 0.5215899348258972
+          },
+          "channel_ranks": {
+            "fts5": 8,
+            "vector": 5
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-ambiguous-mirror-e2",
+          "final_score": 0.03129928894634777,
+          "judgment": "unjudged_for_query",
+          "rank": 3,
+          "rrf_score": 0.027013574660633484,
+          "title": "Atlas traffic mirror"
+        },
+        {
+          "channel_metrics": {
+            "fts5": -1.4704328966773661e-06,
+            "vector": 0.49987900257110596
+          },
+          "channel_ranks": {
+            "fts5": 10,
+            "vector": 3
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-ambiguous-mirror-e1",
+          "final_score": 0.029841269841269842,
+          "judgment": "unjudged_for_query",
+          "rank": 4,
+          "rrf_score": 0.026984126984126985,
+          "title": "Atlas package registry mirror"
+        },
+        {
+          "channel_metrics": {
+            "fts5": -1.4334979702300408e-06,
+            "vector": 0.5773106813430786
+          },
+          "channel_ranks": {
+            "fts5": 12,
+            "vector": 13
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-decoy-token-log",
+          "final_score": 0.029133507284192214,
+          "judgment": "unjudged_for_query",
+          "rank": 5,
+          "rrf_score": 0.02484779299847793,
+          "title": "Atlas token log redaction"
+        }
+      ],
+      "top5_relevant_count": 1,
+      "topic_id": "dev-semantic-failover",
+      "unanswerable_diagnostic": null
+    },
+    {
+      "analysis_elapsed_ms": 122.02410000008967,
+      "category": "semantic_match",
+      "outcome": "partial",
+      "query": "Project context: Which Atlas signal shows that fare requests are getting slower even though the service is still responding?",
+      "query_id": "dev-semantic-latency-budget",
+      "recall_at_5": 0.5,
+      "relevant_document_count": 2,
+      "relevant_documents": [
+        {
+          "channel_metrics": {
+            "fts5": -1.8391607362792977,
+            "vector": 0.4636577367782593
+          },
+          "channel_ranks": {
+            "fts5": 4,
+            "vector": 8
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-semantic-latency-budget-e1",
+          "final_rank": 1,
+          "miss_type": "retrieved_top5",
+          "top5_rank": 1
+        },
+        {
+          "channel_metrics": {
+            "vector": 0.5124499797821045
+          },
+          "channel_ranks": {
+            "vector": 13
+          },
+          "channels": [
+            "vector"
+          ],
+          "document_id": "dev-semantic-latency-budget-e2",
+          "final_rank": 21,
+          "miss_type": "ranked_below_top5",
+          "top5_rank": null
+        }
+      ],
+      "retrieval_diagnostics": {
+        "channel_counts": {
+          "fts5": 15,
+          "structured": 0,
+          "vector": 30
+        },
+        "channel_errors": {},
+        "channels": [
+          "structured",
+          "fts5",
+          "vector"
+        ],
+        "distance_threshold": null,
+        "distance_uncalibrated": true,
+        "empty_reason": null,
+        "excluded": {},
+        "intent": "project",
+        "stage_ms": {
+          "context": 0.354,
+          "fts5": 49.63,
+          "ranking_deduplication": 4.095,
+          "structured": 6.823,
+          "total": 115.654,
+          "vector": 45.76
+        }
+      },
+      "top5": [
+        {
+          "channel_metrics": {
+            "fts5": -1.8391607362792977,
+            "vector": 0.4636577367782593
+          },
+          "channel_ranks": {
+            "fts5": 4,
+            "vector": 8
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-semantic-latency-budget-e1",
+          "final_score": 0.03160023219814241,
+          "judgment": "relevant",
+          "rank": 1,
+          "rrf_score": 0.02738970588235294,
+          "title": "Atlas FareBridge latency dashboard"
+        },
+        {
+          "channel_metrics": {
+            "fts5": -1.963452105699915,
+            "vector": 0.46342313289642334
+          },
+          "channel_ranks": {
+            "fts5": 1,
+            "vector": 7
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-term-slo-e3",
+          "final_score": 0.03149163586725561,
+          "judgment": "unjudged_for_query",
+          "rank": 2,
+          "rrf_score": 0.02833374113041351,
+          "title": "Atlas reliability review"
+        },
+        {
+          "channel_metrics": {
+            "fts5": -1.911772697393135,
+            "vector": 0.49270397424697876
+          },
+          "channel_ranks": {
+            "fts5": 2,
+            "vector": 12
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-exact-readiness-probe-e2",
+          "final_score": 0.0314506696849651,
+          "judgment": "unjudged_for_query",
+          "rank": 3,
+          "rrf_score": 0.02724014336917563,
+          "title": "Atlas FareBridge rollout checklist"
+        },
+        {
+          "channel_metrics": {
+            "fts5": -1.1279528835586938,
+            "vector": 0.39575648307800293
+          },
+          "channel_ranks": {
+            "fts5": 11,
+            "vector": 2
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-semantic-resolver-expiry-e2",
+          "final_score": 0.03014562758554724,
+          "judgment": "unjudged_for_query",
+          "rank": 4,
+          "rrf_score": 0.026987732848705134,
+          "title": "Atlas service address changes"
+        },
+        {
+          "channel_metrics": {
+            "fts5": -1.7718627619211986,
+            "vector": 0.5218287706375122
+          },
+          "channel_ranks": {
+            "fts5": 7,
+            "vector": 15
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-exact-nimbus-threshold-e1",
+          "final_score": 0.029802566116784498,
+          "judgment": "unjudged_for_query",
+          "rank": 5,
+          "rrf_score": 0.025592039800995024,
+          "title": "Nimbus-17 request draining"
+        }
+      ],
+      "top5_relevant_count": 1,
+      "topic_id": "dev-semantic-latency-budget",
+      "unanswerable_diagnostic": null
+    },
+    {
+      "analysis_elapsed_ms": 117.78330000015558,
+      "category": "semantic_match",
+      "outcome": "partial",
+      "query": "Project context: In the Atlas project, how long can a client still use a previous service address after it changes?",
+      "query_id": "dev-semantic-resolver-expiry",
+      "recall_at_5": 0.5,
+      "relevant_document_count": 2,
+      "relevant_documents": [
+        {
+          "channel_metrics": {
+            "vector": 0.41254961490631104
+          },
+          "channel_ranks": {
+            "vector": 2
+          },
+          "channels": [
+            "vector"
+          ],
+          "document_id": "dev-semantic-resolver-expiry-e1",
+          "final_rank": 21,
+          "miss_type": "ranked_below_top5",
+          "top5_rank": null
+        },
+        {
+          "channel_metrics": {
+            "fts5": -5.669563511649569,
+            "vector": 0.2978975176811218
+          },
+          "channel_ranks": {
+            "fts5": 2,
+            "vector": 1
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-semantic-resolver-expiry-e2",
+          "final_rank": 1,
+          "miss_type": "retrieved_top5",
+          "top5_rank": 1
+        }
+      ],
+      "retrieval_diagnostics": {
+        "channel_counts": {
+          "fts5": 21,
+          "structured": 0,
+          "vector": 30
+        },
+        "channel_errors": {},
+        "channels": [
+          "structured",
+          "fts5",
+          "vector"
+        ],
+        "distance_threshold": null,
+        "distance_uncalibrated": true,
+        "empty_reason": null,
+        "excluded": {},
+        "intent": "mixed",
+        "stage_ms": {
+          "context": 0.841,
+          "fts5": 44.114,
+          "ranking_deduplication": 4.905,
+          "structured": 4.674,
+          "total": 109.638,
+          "vector": 51.375
+        }
+      },
+      "top5": [
+        {
+          "channel_metrics": {
+            "fts5": -5.669563511649569,
+            "vector": 0.2978975176811218
+          },
+          "channel_ranks": {
+            "fts5": 2,
+            "vector": 1
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-semantic-resolver-expiry-e2",
+          "final_score": 0.035910453023091836,
+          "judgment": "relevant",
+          "rank": 1,
+          "rrf_score": 0.02924378635642517,
+          "title": "Atlas service address changes"
+        },
+        {
+          "channel_metrics": {
+            "fts5": -1.1060701725910382,
+            "vector": 0.5833251476287842
+          },
+          "channel_ranks": {
+            "fts5": 10,
+            "vector": 8
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-ambiguous-mirror-e1",
+          "final_score": 0.03049486461251167,
+          "judgment": "unjudged_for_query",
+          "rank": 2,
+          "rrf_score": 0.026050420168067225,
+          "title": "Atlas package registry mirror"
+        },
+        {
+          "channel_metrics": {
+            "fts5": -1.0913197890727302,
+            "vector": 0.6477915048599243
+          },
+          "channel_ranks": {
+            "fts5": 11,
+            "vector": 16
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-multi-network-diagnostic-e2",
+          "final_score": 0.030166378387282762,
+          "judgment": "unjudged_for_query",
+          "rank": 3,
+          "rrf_score": 0.024610822831727205,
+          "title": "FareBridge endpoint latency"
+        },
+        {
+          "channel_metrics": {
+            "fts5": -2.8484698098697363,
+            "vector": 0.679428219795227
+          },
+          "channel_ranks": {
+            "fts5": 3,
+            "vector": 27
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-decoy-cache-mirror",
+          "final_score": 0.029512862616310892,
+          "judgment": "unjudged_for_query",
+          "rank": 4,
+          "rrf_score": 0.025068418171866447,
+          "title": "Atlas cache mirror diagnostics"
+        },
+        {
+          "channel_metrics": {
+            "fts5": -1.1862366150521728,
+            "vector": 0.4922260642051697
+          },
+          "channel_ranks": {
+            "fts5": 6,
+            "vector": 6
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-ambiguous-token-lifetime-e1",
+          "final_score": 0.029494949494949498,
+          "judgment": "unjudged_for_query",
+          "rank": 5,
+          "rrf_score": 0.027272727272727275,
+          "title": "Atlas FareBridge session token"
+        }
+      ],
+      "top5_relevant_count": 1,
+      "topic_id": "dev-semantic-resolver-expiry",
+      "unanswerable_diagnostic": null
+    },
+    {
+      "analysis_elapsed_ms": 119.86889999934647,
+      "category": "technical_terminology",
+      "outcome": "complete",
+      "query": "Project context: What does Atlas's Bloom filter do for the fare-card lookup cache, and what is its false-positive rate?",
+      "query_id": "dev-term-bloom-filter",
+      "recall_at_5": 1.0,
+      "relevant_document_count": 2,
+      "relevant_documents": [
+        {
+          "channel_metrics": {
+            "fts5": -3.4523887581111095,
+            "vector": 0.17712336778640747
+          },
+          "channel_ranks": {
+            "fts5": 1,
+            "vector": 1
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-term-bloom-filter-e1",
+          "final_rank": 1,
+          "miss_type": "retrieved_top5",
+          "top5_rank": 1
+        },
+        {
+          "channel_metrics": {
+            "fts5": -3.1075166582845326,
+            "vector": 0.42305314540863037
+          },
+          "channel_ranks": {
+            "fts5": 2,
+            "vector": 3
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-term-bloom-filter-e2",
+          "final_rank": 2,
+          "miss_type": "retrieved_top5",
+          "top5_rank": 2
+        }
+      ],
+      "retrieval_diagnostics": {
+        "channel_counts": {
+          "fts5": 12,
+          "structured": 0,
+          "vector": 30
+        },
+        "channel_errors": {},
+        "channels": [
+          "structured",
+          "fts5",
+          "vector"
+        ],
+        "distance_threshold": null,
+        "distance_uncalibrated": true,
+        "empty_reason": null,
+        "excluded": {},
+        "intent": "project",
+        "stage_ms": {
+          "context": 0.481,
+          "fts5": 42.063,
+          "ranking_deduplication": 3.892,
+          "structured": 5.784,
+          "total": 115.753,
+          "vector": 58.951
+        }
+      },
+      "top5": [
+        {
+          "channel_metrics": {
+            "fts5": -3.4523887581111095,
+            "vector": 0.17712336778640747
+          },
+          "channel_ranks": {
+            "fts5": 1,
+            "vector": 1
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-term-bloom-filter-e1",
+          "final_score": 0.04003451251078516,
+          "judgment": "relevant",
+          "rank": 1,
+          "rrf_score": 0.029508196721311476,
+          "title": "Atlas fare-card cache design"
+        },
+        {
+          "channel_metrics": {
+            "fts5": -3.1075166582845326,
+            "vector": 0.42305314540863037
+          },
+          "channel_ranks": {
+            "fts5": 2,
+            "vector": 3
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-term-bloom-filter-e2",
+          "final_score": 0.034090602851214055,
+          "judgment": "relevant",
+          "rank": 2,
+          "rrf_score": 0.028827444956477214,
+          "title": "Atlas fare-card lookup path"
+        },
+        {
+          "channel_metrics": {
+            "fts5": -1.4831711585579281e-06,
+            "vector": 0.48472535610198975
+          },
+          "channel_ranks": {
+            "fts5": 4,
+            "vector": 7
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-ambiguous-mirror-e2",
+          "final_score": 0.03282845640219953,
+          "judgment": "unjudged_for_query",
+          "rank": 3,
+          "rrf_score": 0.027565298507462685,
+          "title": "Atlas traffic mirror"
+        },
+        {
+          "channel_metrics": {
+            "fts5": -1.4334979702300408e-06,
+            "vector": 0.5396301746368408
+          },
+          "channel_ranks": {
+            "fts5": 8,
+            "vector": 13
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-decoy-token-log",
+          "final_score": 0.03198057593621443,
+          "judgment": "hard_negative",
+          "rank": 4,
+          "rrf_score": 0.025664786462530217,
+          "title": "Atlas token log redaction"
+        },
+        {
+          "channel_metrics": {
+            "fts5": -1.5983196110210698e-06,
+            "vector": 0.46087145805358887
+          },
+          "channel_ranks": {
+            "fts5": 3,
+            "vector": 5
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-multi-certificate-rotation-e1",
+          "final_score": 0.031338602917550286,
+          "judgment": "unjudged_for_query",
+          "rank": 5,
+          "rrf_score": 0.02818070818070818,
+          "title": "Atlas FareBridge certificate inventory"
+        }
+      ],
+      "top5_relevant_count": 2,
+      "topic_id": "dev-term-bloom-filter",
+      "unanswerable_diagnostic": null
+    },
+    {
+      "analysis_elapsed_ms": 117.24159999994299,
+      "category": "technical_terminology",
+      "outcome": "complete",
+      "query": "Project context: What is the Atlas FareBridge monthly availability SLO, and how is its error budget interpreted?",
+      "query_id": "dev-term-slo",
+      "recall_at_5": 1.0,
+      "relevant_document_count": 3,
+      "relevant_documents": [
+        {
+          "channel_metrics": {
+            "fts5": -2.6347968036486082,
+            "vector": 0.28604257106781006
+          },
+          "channel_ranks": {
+            "fts5": 2,
+            "vector": 1
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-term-slo-e1",
+          "final_rank": 1,
+          "miss_type": "retrieved_top5",
+          "top5_rank": 1
+        },
+        {
+          "channel_metrics": {
+            "fts5": -2.6347968036486082,
+            "vector": 0.46968746185302734
+          },
+          "channel_ranks": {
+            "fts5": 3,
+            "vector": 5
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-term-slo-e2",
+          "final_rank": 2,
+          "miss_type": "retrieved_top5",
+          "top5_rank": 2
+        },
+        {
+          "channel_metrics": {
+            "fts5": -2.8484698098697363,
+            "vector": 0.34784090518951416
+          },
+          "channel_ranks": {
+            "fts5": 12,
+            "vector": 2
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-term-slo-e3",
+          "final_rank": 3,
+          "miss_type": "retrieved_top5",
+          "top5_rank": 3
+        }
+      ],
+      "retrieval_diagnostics": {
+        "channel_counts": {
+          "fts5": 20,
+          "structured": 0,
+          "vector": 30
+        },
+        "channel_errors": {},
+        "channels": [
+          "structured",
+          "fts5",
+          "vector"
+        ],
+        "distance_threshold": null,
+        "distance_uncalibrated": true,
+        "empty_reason": null,
+        "excluded": {},
+        "intent": "project",
+        "stage_ms": {
+          "context": 0.744,
+          "fts5": 48.008,
+          "ranking_deduplication": 4.009,
+          "structured": 7.745,
+          "total": 114.862,
+          "vector": 51.263
+        }
+      },
+      "top5": [
+        {
+          "channel_metrics": {
+            "fts5": -2.6347968036486082,
+            "vector": 0.28604257106781006
+          },
+          "channel_ranks": {
+            "fts5": 2,
+            "vector": 1
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-term-slo-e1",
+          "final_score": 0.03799378635642517,
+          "judgment": "relevant",
+          "rank": 1,
+          "rrf_score": 0.02924378635642517,
+          "title": "Atlas FareBridge service-level objective"
+        },
+        {
+          "channel_metrics": {
+            "fts5": -2.6347968036486082,
+            "vector": 0.46968746185302734
+          },
+          "channel_ranks": {
+            "fts5": 3,
+            "vector": 5
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-term-slo-e2",
+          "final_score": 0.035680708180708176,
+          "judgment": "relevant",
+          "rank": 2,
+          "rrf_score": 0.02818070818070818,
+          "title": "Atlas reliability budget policy"
+        },
+        {
+          "channel_metrics": {
+            "fts5": -2.8484698098697363,
+            "vector": 0.34784090518951416
+          },
+          "channel_ranks": {
+            "fts5": 12,
+            "vector": 2
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-term-slo-e3",
+          "final_score": 0.0355421146953405,
+          "judgment": "relevant",
+          "rank": 3,
+          "rrf_score": 0.0267921146953405,
+          "title": "Atlas reliability review"
+        },
+        {
+          "channel_metrics": {
+            "fts5": -0.44256390876564167,
+            "vector": 0.42129433155059814
+          },
+          "channel_ranks": {
+            "fts5": 8,
+            "vector": 3
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-exact-readiness-probe-e1",
+          "final_score": 0.03365429505135387,
+          "judgment": "unjudged_for_query",
+          "rank": 4,
+          "rrf_score": 0.027404295051353875,
+          "title": "FareBridge health endpoints"
+        },
+        {
+          "channel_metrics": {
+            "fts5": -0.4609375676467113,
+            "vector": 0.5066035389900208
+          },
+          "channel_ranks": {
+            "fts5": 7,
+            "vector": 9
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-multi-certificate-rotation-e1",
+          "final_score": 0.03151957603287908,
+          "judgment": "unjudged_for_query",
+          "rank": 5,
+          "rrf_score": 0.026519576032879084,
+          "title": "Atlas FareBridge certificate inventory"
+        }
+      ],
+      "top5_relevant_count": 3,
+      "topic_id": "dev-term-slo",
+      "unanswerable_diagnostic": null
+    },
+    {
+      "analysis_elapsed_ms": 117.88430000069638,
+      "category": "technical_terminology",
+      "outcome": "complete",
+      "query": "Project context: When does Atlas's local fare audit database trigger a WAL checkpoint?",
+      "query_id": "dev-term-wal-checkpoint",
+      "recall_at_5": 1.0,
+      "relevant_document_count": 2,
+      "relevant_documents": [
+        {
+          "channel_metrics": {
+            "fts5": -3.2887079458675097,
+            "vector": 0.386668860912323
+          },
+          "channel_ranks": {
+            "fts5": 2,
+            "vector": 1
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-term-wal-checkpoint-e1",
+          "final_rank": 1,
+          "miss_type": "retrieved_top5",
+          "top5_rank": 1
+        },
+        {
+          "channel_metrics": {
+            "fts5": -2.4964120095827558,
+            "vector": 0.44500911235809326
+          },
+          "channel_ranks": {
+            "fts5": 3,
+            "vector": 4
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-term-wal-checkpoint-e2",
+          "final_rank": 2,
+          "miss_type": "retrieved_top5",
+          "top5_rank": 2
+        }
+      ],
+      "retrieval_diagnostics": {
+        "channel_counts": {
+          "fts5": 17,
+          "structured": 0,
+          "vector": 30
+        },
+        "channel_errors": {},
+        "channels": [
+          "structured",
+          "fts5",
+          "vector"
+        ],
+        "distance_threshold": null,
+        "distance_uncalibrated": true,
+        "empty_reason": null,
+        "excluded": {},
+        "intent": "project",
+        "stage_ms": {
+          "context": 0.317,
+          "fts5": 52.34,
+          "ranking_deduplication": 2.773,
+          "structured": 8.883,
+          "total": 115.135,
+          "vector": 46.802
+        }
+      },
+      "top5": [
+        {
+          "channel_metrics": {
+            "fts5": -3.2887079458675097,
+            "vector": 0.386668860912323
+          },
+          "channel_ranks": {
+            "fts5": 2,
+            "vector": 1
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-term-wal-checkpoint-e1",
+          "final_score": 0.037815214927853745,
+          "judgment": "relevant",
+          "rank": 1,
+          "rrf_score": 0.02924378635642517,
+          "title": "Atlas fare audit database settings"
+        },
+        {
+          "channel_metrics": {
+            "fts5": -2.4964120095827558,
+            "vector": 0.44500911235809326
+          },
+          "channel_ranks": {
+            "fts5": 3,
+            "vector": 4
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-term-wal-checkpoint-e2",
+          "final_score": 0.036944444444444446,
+          "judgment": "relevant",
+          "rank": 2,
+          "rrf_score": 0.028373015873015873,
+          "title": "Atlas audit storage maintenance"
+        },
+        {
+          "channel_metrics": {
+            "fts5": -2.529703780280085,
+            "vector": 0.5078577995300293
+          },
+          "channel_ranks": {
+            "fts5": 5,
+            "vector": 13
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-decoy-standby-snapshot",
+          "final_score": 0.032057805208490144,
+          "judgment": "hard_negative",
+          "rank": 3,
+          "rrf_score": 0.026343519494204427,
+          "title": "Atlas standby snapshot schedule"
+        },
+        {
+          "channel_metrics": {
+            "fts5": -3.6152362410948484,
+            "vector": 0.46540170907974243
+          },
+          "channel_ranks": {
+            "fts5": 1,
+            "vector": 6
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-exact-offset-marker-e1",
+          "final_score": 0.0313717976013058,
+          "judgment": "unjudged_for_query",
+          "rank": 4,
+          "rrf_score": 0.02851465474416294,
+          "title": "Atlas replay checkpoint register"
+        },
+        {
+          "channel_metrics": {
+            "fts5": -1.4334979702300408e-06,
+            "vector": 0.49100303649902344
+          },
+          "channel_ranks": {
+            "fts5": 11,
+            "vector": 9
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-decoy-token-log",
+          "final_score": 0.029964424226518533,
+          "judgment": "unjudged_for_query",
+          "rank": 5,
+          "rrf_score": 0.025678709940804248,
+          "title": "Atlas token log redaction"
+        }
+      ],
+      "top5_relevant_count": 2,
+      "topic_id": "dev-term-wal-checkpoint",
+      "unanswerable_diagnostic": null
+    },
+    {
+      "analysis_elapsed_ms": 109.07099999985803,
+      "category": "unanswerable",
+      "outcome": "unanswerable",
+      "query": "Project context: What medication dose does Atlas recommend for motion sickness?",
+      "query_id": "dev-unanswerable-clinical-dose",
+      "recall_at_5": null,
+      "relevant_document_count": 0,
+      "relevant_documents": [],
+      "retrieval_diagnostics": {
+        "channel_counts": {
+          "fts5": 10,
+          "structured": 0,
+          "vector": 30
+        },
+        "channel_errors": {},
+        "channels": [
+          "structured",
+          "fts5",
+          "vector"
+        ],
+        "distance_threshold": null,
+        "distance_uncalibrated": true,
+        "empty_reason": null,
+        "excluded": {},
+        "intent": "project",
+        "stage_ms": {
+          "context": 1.763,
+          "fts5": 42.064,
+          "ranking_deduplication": 3.314,
+          "structured": 8.293,
+          "total": 106.438,
+          "vector": 46.414
+        }
+      },
+      "top5": [
+        {
+          "channel_metrics": {
+            "fts5": -1.4831711585579281e-06,
+            "vector": 0.762686014175415
+          },
+          "channel_ranks": {
+            "fts5": 2,
+            "vector": 15
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-ambiguous-mirror-e2",
+          "final_score": 0.032250244379276635,
+          "judgment": "unjudged_for_query",
+          "rank": 1,
+          "rrf_score": 0.026795698924731184,
+          "title": "Atlas traffic mirror"
+        },
+        {
+          "channel_metrics": {
+            "fts5": -1.4334979702300408e-06,
+            "vector": 0.7805664539337158
+          },
+          "channel_ranks": {
+            "fts5": 6,
+            "vector": 17
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-decoy-token-log",
+          "final_score": 0.030995670995670997,
+          "judgment": "unjudged_for_query",
+          "rank": 2,
+          "rrf_score": 0.02554112554112554,
+          "title": "Atlas token log redaction"
+        },
+        {
+          "channel_metrics": {
+            "fts5": -1.4215952360982977e-06,
+            "vector": 0.7214945554733276
+          },
+          "channel_ranks": {
+            "fts5": 10,
+            "vector": 8
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-semantic-failover-e3",
+          "final_score": 0.02968678380443086,
+          "judgment": "unjudged_for_query",
+          "rank": 3,
+          "rrf_score": 0.026050420168067225,
+          "title": "Atlas ingest failover drill"
+        },
+        {
+          "channel_metrics": {
+            "fts5": -1.4215952360982977e-06,
+            "vector": 0.6529266238212585
+          },
+          "channel_ranks": {
+            "fts5": 8,
+            "vector": 2
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-decoy-network-window",
+          "final_score": 0.02942728997757461,
+          "judgment": "unjudged_for_query",
+          "rank": 4,
+          "rrf_score": 0.02760910815939279,
+          "title": "Atlas network maintenance window"
+        },
+        {
+          "channel_metrics": {
+            "fts5": -1.4704328966773661e-06,
+            "vector": 0.7665349841117859
+          },
+          "channel_ranks": {
+            "fts5": 4,
+            "vector": 16
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-ambiguous-mirror-e1",
+          "final_score": 0.0279694976076555,
+          "judgment": "unjudged_for_query",
+          "rank": 5,
+          "rrf_score": 0.026151315789473682,
+          "title": "Atlas package registry mirror"
+        }
+      ],
+      "top5_relevant_count": 0,
+      "topic_id": "dev-unanswerable-clinical-dose",
+      "unanswerable_diagnostic": {
+        "interpretation": "Candidate presence is reported; no acceptance threshold exists, so this is not an abstention false-positive rate.",
+        "retrieved_labeled_hard_negative_document_ids": [],
+        "retrieved_unjudged_document_ids": [
+          "dev-ambiguous-mirror-e1",
+          "dev-ambiguous-mirror-e2",
+          "dev-decoy-network-window",
+          "dev-decoy-token-log",
+          "dev-semantic-failover-e3"
+        ],
+        "top5_nonempty": true
+      }
+    },
+    {
+      "analysis_elapsed_ms": 93.27699999994365,
+      "category": "unanswerable",
+      "outcome": "unanswerable",
+      "query": "Project context: What is Atlas's orbital imaging schedule for the lunar relay?",
+      "query_id": "dev-unanswerable-orbit-schedule",
+      "recall_at_5": null,
+      "relevant_document_count": 0,
+      "relevant_documents": [],
+      "retrieval_diagnostics": {
+        "channel_counts": {
+          "fts5": 12,
+          "structured": 0,
+          "vector": 30
+        },
+        "channel_errors": {},
+        "channels": [
+          "structured",
+          "fts5",
+          "vector"
+        ],
+        "distance_threshold": null,
+        "distance_uncalibrated": true,
+        "empty_reason": null,
+        "excluded": {},
+        "intent": "project",
+        "stage_ms": {
+          "context": 0.281,
+          "fts5": 37.075,
+          "ranking_deduplication": 1.857,
+          "structured": 2.636,
+          "total": 87.325,
+          "vector": 42.621
+        }
+      },
+      "top5": [
+        {
+          "channel_metrics": {
+            "fts5": -1.4831711585579281e-06,
+            "vector": 0.5740612745285034
+          },
+          "channel_ranks": {
+            "fts5": 5,
+            "vector": 1
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-exact-offset-marker-e1",
+          "final_score": 0.033114754098360656,
+          "judgment": "unjudged_for_query",
+          "rank": 1,
+          "rrf_score": 0.02849936948297604,
+          "title": "Atlas replay checkpoint register"
+        },
+        {
+          "channel_metrics": {
+            "fts5": -1.4334979702300408e-06,
+            "vector": 0.6492727994918823
+          },
+          "channel_ranks": {
+            "fts5": 8,
+            "vector": 13
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-decoy-token-log",
+          "final_score": 0.03181863261637637,
+          "judgment": "unjudged_for_query",
+          "rank": 2,
+          "rrf_score": 0.025664786462530217,
+          "title": "Atlas token log redaction"
+        },
+        {
+          "channel_metrics": {
+            "fts5": -1.4831711585579281e-06,
+            "vector": 0.6356357336044312
+          },
+          "channel_ranks": {
+            "fts5": 4,
+            "vector": 11
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-ambiguous-mirror-e2",
+          "final_score": 0.031507990249187434,
+          "judgment": "unjudged_for_query",
+          "rank": 3,
+          "rrf_score": 0.026892605633802816,
+          "title": "Atlas traffic mirror"
+        },
+        {
+          "channel_metrics": {
+            "fts5": -4.354901941061501,
+            "vector": 0.7092703580856323
+          },
+          "channel_ranks": {
+            "fts5": 1,
+            "vector": 19
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-decoy-retry-batch",
+          "final_score": 0.03113540951681645,
+          "judgment": "unjudged_for_query",
+          "rank": 4,
+          "rrf_score": 0.026520024901431835,
+          "title": "Atlas batch retry schedule"
+        },
+        {
+          "channel_metrics": {
+            "fts5": -1.4704328966773661e-06,
+            "vector": 0.6345919966697693
+          },
+          "channel_ranks": {
+            "fts5": 7,
+            "vector": 10
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-decoy-cache-mirror",
+          "final_score": 0.0309693291782844,
+          "judgment": "unjudged_for_query",
+          "rank": 5,
+          "rrf_score": 0.026353944562899786,
+          "title": "Atlas cache mirror diagnostics"
+        }
+      ],
+      "top5_relevant_count": 0,
+      "topic_id": "dev-unanswerable-orbit-schedule",
+      "unanswerable_diagnostic": {
+        "interpretation": "Candidate presence is reported; no acceptance threshold exists, so this is not an abstention false-positive rate.",
+        "retrieved_labeled_hard_negative_document_ids": [],
+        "retrieved_unjudged_document_ids": [
+          "dev-ambiguous-mirror-e2",
+          "dev-decoy-cache-mirror",
+          "dev-decoy-retry-batch",
+          "dev-decoy-token-log",
+          "dev-exact-offset-marker-e1"
+        ],
+        "top5_nonempty": true
+      }
+    },
+    {
+      "analysis_elapsed_ms": 102.73419999975886,
+      "category": "unanswerable",
+      "outcome": "unanswerable",
+      "query": "Project context: Which Atlas endpoint exports employee payroll balances to a tax agency?",
+      "query_id": "dev-unanswerable-payroll-export",
+      "recall_at_5": null,
+      "relevant_document_count": 0,
+      "relevant_documents": [],
+      "retrieval_diagnostics": {
+        "channel_counts": {
+          "fts5": 1,
+          "structured": 0,
+          "vector": 30
+        },
+        "channel_errors": {},
+        "channels": [
+          "structured",
+          "fts5",
+          "vector"
+        ],
+        "distance_threshold": null,
+        "distance_uncalibrated": true,
+        "empty_reason": null,
+        "excluded": {},
+        "intent": "project",
+        "stage_ms": {
+          "context": 0.431,
+          "fts5": 43.491,
+          "ranking_deduplication": 1.915,
+          "structured": 5.073,
+          "total": 100.825,
+          "vector": 41.901
+        }
+      },
+      "top5": [
+        {
+          "channel_metrics": {
+            "fts5": -5.237890816744331,
+            "vector": 0.7244299650192261
+          },
+          "channel_ranks": {
+            "fts5": 1,
+            "vector": 16
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "dev-multi-network-diagnostic-e2",
+          "final_score": 0.029996681489347584,
+          "judgment": "unjudged_for_query",
+          "rank": 1,
+          "rrf_score": 0.026919758412424506,
+          "title": "FareBridge endpoint latency"
+        },
+        {
+          "channel_metrics": {
+            "vector": 0.5835182070732117
+          },
+          "channel_ranks": {
+            "vector": 1
+          },
+          "channels": [
+            "vector"
+          ],
+          "document_id": "dev-multi-certificate-rotation-e1",
+          "final_score": 0.01773013871374527,
+          "judgment": "unjudged_for_query",
+          "rank": 2,
+          "rrf_score": 0.013114754098360656,
+          "title": "Atlas FareBridge certificate inventory"
+        },
+        {
+          "channel_metrics": {
+            "vector": 0.6060362458229065
+          },
+          "channel_ranks": {
+            "vector": 3
+          },
+          "channels": [
+            "vector"
+          ],
+          "document_id": "dev-multi-restore-drill-e1",
+          "final_score": 0.017313797313797313,
+          "judgment": "unjudged_for_query",
+          "rank": 3,
+          "rrf_score": 0.012698412698412698,
+          "title": "Atlas fare audit recovery objectives"
+        },
+        {
+          "channel_metrics": {
+            "vector": 0.6942991018295288
+          },
+          "channel_ranks": {
+            "vector": 10
+          },
+          "channels": [
+            "vector"
+          ],
+          "document_id": "dev-semantic-resolver-expiry-e2",
+          "final_score": 0.016043956043956045,
+          "judgment": "unjudged_for_query",
+          "rank": 4,
+          "rrf_score": 0.011428571428571429,
+          "title": "Atlas service address changes"
+        },
+        {
+          "channel_metrics": {
+            "vector": 0.7059643268585205
+          },
+          "channel_ranks": {
+            "vector": 12
+          },
+          "channels": [
+            "vector"
+          ],
+          "document_id": "dev-multi-certificate-rotation-e3",
+          "final_score": 0.015726495726495728,
+          "judgment": "unjudged_for_query",
+          "rank": 5,
+          "rrf_score": 0.011111111111111112,
+          "title": "Atlas certificate verification checklist"
+        }
+      ],
+      "top5_relevant_count": 0,
+      "topic_id": "dev-unanswerable-payroll-export",
+      "unanswerable_diagnostic": {
+        "interpretation": "Candidate presence is reported; no acceptance threshold exists, so this is not an abstention false-positive rate.",
+        "retrieved_labeled_hard_negative_document_ids": [],
+        "retrieved_unjudged_document_ids": [
+          "dev-multi-certificate-rotation-e1",
+          "dev-multi-certificate-rotation-e3",
+          "dev-multi-network-diagnostic-e2",
+          "dev-multi-restore-drill-e1",
+          "dev-semantic-resolver-expiry-e2"
+        ],
+        "top5_nonempty": true
+      }
+    }
+  ],
+  "query_scope": "only development queries are analyzed; held-out judgments are parsed for fixed-dataset validation but not used for query-level analysis",
+  "schema_version": 1,
+  "split": "development",
+  "storage_isolation": {
+    "chroma": "chromadb.EphemeralClient per analysis run",
+    "corpus_or_judgment_files_modified": false,
+    "production_paths_used": false,
+    "sqlite": "temporary directory per analysis run"
+  },
+  "summary": {
+    "missed_relevant_candidates_with_channel_provenance": {
+      "fts5": 6,
+      "vector": 10
+    },
+    "outcome_counts": {
+      "complete": 13,
+      "failed": 2,
+      "partial": 6,
+      "unanswerable": 3
+    },
+    "relevant_document_miss_counts": {
+      "absent_from_final_candidates": 1,
+      "ranked_below_top5": 11,
+      "retrieved_top5": 37
+    },
+    "unanswerable_labeled_hard_negative_hits": 0,
+    "unanswerable_nonempty_top5_count": 3
+  }
+}

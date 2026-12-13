@@ -1,0 +1,485 @@
+{
+  "baseline_metrics": {
+    "answerable_query_count": 21,
+    "answerable_query_failure_rate": 0.09523809523809523,
+    "complete_answerable_query_rate": 0.6190476190476191,
+    "k": 5,
+    "miss_rate_at_5": 0.24603174603174605,
+    "mrr_at_5": 0.9047619047619048,
+    "multi_document_completeness": 0.6190476190476191,
+    "no_relevant_query_count": 3,
+    "precision_at_5": 0.30833333333333335,
+    "precision_denominator": 120,
+    "query_count": 24,
+    "recall_at_5": 0.753968253968254,
+    "relevant_pair_count": 49,
+    "retrieved_relevant_count": 37,
+    "unanswerable_empty_result_queries": 0,
+    "unanswerable_hard_negative_hit_queries": 0,
+    "unanswerable_hard_negative_hit_rate": 0.0,
+    "unanswerable_query_count": 3
+  },
+  "baseline_reproduced": true,
+  "conditional_combination_decision": "skipped: no individually eligible reranker and Stage 2 candidate both reduced development MissRate point estimate",
+  "experiment_count": 5,
+  "experiments": [
+    {
+      "additional_experimental_reranking_latency": {
+        "median_ms": 0.0,
+        "p95_ms": 0.0
+      },
+      "bootstrap_95_ci": {
+        "miss_rate_at_5": {
+          "lower_95": 0.0,
+          "upper_95": 0.0
+        },
+        "precision_at_5": {
+          "lower_95": 0.0,
+          "upper_95": 0.0
+        },
+        "recall_at_5": {
+          "lower_95": 0.0,
+          "upper_95": 0.0
+        },
+        "relative_miss_rate_reduction": {
+          "lower_95": 0.0,
+          "upper_95": 0.0
+        }
+      },
+      "experiment_id": "C0-control",
+      "guardrails": {
+        "latency_classification": "pass",
+        "median_latency_within_10_percent": "pass",
+        "mrr_at_5": true,
+        "p95_latency_within_20_percent": "pass",
+        "precision_at_5": true
+      },
+      "latency": {
+        "median_absolute_delta_ms": 0.0,
+        "median_ms": 120.87095000060799,
+        "median_relative_increase": 0.0,
+        "p95_absolute_delta_ms": 0.0,
+        "p95_ms": 163.82511999763665,
+        "p95_relative_increase": 0.0,
+        "paired_bootstrap_95_ci": {
+          "median_delta_ms": {
+            "lower_95": 0.0,
+            "upper_95": 0.0
+          },
+          "median_relative_increase": {
+            "lower_95": 0.0,
+            "upper_95": 0.0
+          },
+          "p95_delta_ms": {
+            "lower_95": 0.0,
+            "upper_95": 0.0
+          },
+          "p95_relative_increase": {
+            "lower_95": 0.0,
+            "upper_95": 0.0
+          }
+        }
+      },
+      "metrics": {
+        "answerable_query_count": 21,
+        "answerable_query_failure_rate": 0.09523809523809523,
+        "complete_answerable_query_rate": 0.6190476190476191,
+        "k": 5,
+        "miss_rate_at_5": 0.24603174603174605,
+        "mrr_at_5": 0.9047619047619048,
+        "multi_document_completeness": 0.6190476190476191,
+        "no_relevant_query_count": 3,
+        "precision_at_5": 0.30833333333333335,
+        "precision_denominator": 120,
+        "query_count": 24,
+        "recall_at_5": 0.753968253968254,
+        "relative_miss_rate_reduction": 0.0,
+        "relevant_pair_count": 49,
+        "retrieved_relevant_count": 37,
+        "unanswerable_empty_result_queries": 0,
+        "unanswerable_hard_negative_hit_queries": 0,
+        "unanswerable_hard_negative_hit_rate": 0.0,
+        "unanswerable_query_count": 3
+      },
+      "paired_query_recall_counts": {
+        "degraded": 0,
+        "improved": 0,
+        "unchanged": 21
+      },
+      "reranker_latency": {
+        "median_delta_vs_control_ms": 0.0,
+        "median_ms": 2.1349499984353315,
+        "p95_delta_vs_control_ms": 0.0,
+        "p95_ms": 3.468165000595036
+      },
+      "result_path": "benchmarks/advanced_rag_v2/results/stage4_20261213T113451315479Z_c0_control.json"
+    },
+    {
+      "additional_experimental_reranking_latency": {
+        "median_ms": 1.1724999985744944,
+        "p95_ms": 2.4817900011839793
+      },
+      "bootstrap_95_ci": {
+        "miss_rate_at_5": {
+          "lower_95": -0.07894736842105265,
+          "upper_95": 0.0
+        },
+        "precision_at_5": {
+          "lower_95": 0.0,
+          "upper_95": 0.025000000000000022
+        },
+        "recall_at_5": {
+          "lower_95": 0.0,
+          "upper_95": 0.07894736842105265
+        },
+        "relative_miss_rate_reduction": {
+          "lower_95": 0.0,
+          "upper_95": 0.27906976744186046
+        }
+      },
+      "experiment_id": "R10-deterministic",
+      "guardrails": {
+        "latency_classification": "inconclusive",
+        "median_latency_within_10_percent": "pass",
+        "mrr_at_5": false,
+        "p95_latency_within_20_percent": "inconclusive",
+        "precision_at_5": true
+      },
+      "latency": {
+        "median_absolute_delta_ms": -0.05750000127591193,
+        "median_ms": 124.15884999973059,
+        "median_relative_increase": -0.00046290203564547383,
+        "p95_absolute_delta_ms": 3.100300000005518,
+        "p95_ms": 194.6061450000343,
+        "p95_relative_increase": 0.01618906201011794,
+        "paired_bootstrap_95_ci": {
+          "median_delta_ms": {
+            "lower_95": -8.930900001359987,
+            "upper_95": 8.148100001562852
+          },
+          "median_relative_increase": {
+            "lower_95": -0.06833160525234605,
+            "upper_95": 0.06604969045496056
+          },
+          "p95_delta_ms": {
+            "lower_95": -32.65592499956256,
+            "upper_95": 65.49915000123298
+          },
+          "p95_relative_increase": {
+            "lower_95": -0.1679687375502682,
+            "upper_95": 0.4358994524889135
+          }
+        }
+      },
+      "metrics": {
+        "answerable_query_count": 21,
+        "answerable_query_failure_rate": 0.047619047619047616,
+        "complete_answerable_query_rate": 0.6190476190476191,
+        "k": 5,
+        "miss_rate_at_5": 0.22222222222222232,
+        "mrr_at_5": 0.8904761904761904,
+        "multi_document_completeness": 0.6190476190476191,
+        "no_relevant_query_count": 3,
+        "precision_at_5": 0.3166666666666667,
+        "precision_denominator": 120,
+        "query_count": 24,
+        "recall_at_5": 0.7777777777777777,
+        "relative_miss_rate_reduction": 0.09677419354838675,
+        "relevant_pair_count": 49,
+        "retrieved_relevant_count": 38,
+        "unanswerable_empty_result_queries": 0,
+        "unanswerable_hard_negative_hit_queries": 0,
+        "unanswerable_hard_negative_hit_rate": 0.0,
+        "unanswerable_query_count": 3
+      },
+      "paired_query_recall_counts": {
+        "degraded": 0,
+        "improved": 1,
+        "unchanged": 20
+      },
+      "reranker_latency": {
+        "median_delta_vs_control_ms": -0.38624999979219865,
+        "median_ms": 1.9965000010415679,
+        "p95_delta_vs_control_ms": -0.5786450021332703,
+        "p95_ms": 3.491879999637603
+      },
+      "result_path": "benchmarks/advanced_rag_v2/results/stage4_20261213T113451315479Z_r10_deterministic.json"
+    },
+    {
+      "additional_experimental_reranking_latency": {
+        "median_ms": 2.474449998771888,
+        "p95_ms": 3.5876049994840287
+      },
+      "bootstrap_95_ci": {
+        "miss_rate_at_5": {
+          "lower_95": 0.0,
+          "upper_95": 0.0
+        },
+        "precision_at_5": {
+          "lower_95": 0.0,
+          "upper_95": 0.0
+        },
+        "recall_at_5": {
+          "lower_95": 0.0,
+          "upper_95": 0.0
+        },
+        "relative_miss_rate_reduction": {
+          "lower_95": 0.0,
+          "upper_95": 0.0
+        }
+      },
+      "experiment_id": "R20-deterministic",
+      "guardrails": {
+        "latency_classification": "pass",
+        "median_latency_within_10_percent": "pass",
+        "mrr_at_5": false,
+        "p95_latency_within_20_percent": "pass",
+        "precision_at_5": true
+      },
+      "latency": {
+        "median_absolute_delta_ms": -28.85065000191389,
+        "median_ms": 121.60844999743858,
+        "median_relative_increase": -0.19175078145514668,
+        "p95_absolute_delta_ms": -108.48783999990701,
+        "p95_ms": 214.7035700010747,
+        "p95_relative_increase": -0.33567674338738607,
+        "paired_bootstrap_95_ci": {
+          "median_delta_ms": {
+            "lower_95": -60.224299999390496,
+            "upper_95": -9.399950000442914
+          },
+          "median_relative_increase": {
+            "lower_95": -0.3078067941892848,
+            "upper_95": -0.07023193576840092
+          },
+          "p95_delta_ms": {
+            "lower_95": -185.50250000043889,
+            "upper_95": 18.726764998609724
+          },
+          "p95_relative_increase": {
+            "lower_95": -0.4902200414685626,
+            "upper_95": 0.09514622694153241
+          }
+        }
+      },
+      "metrics": {
+        "answerable_query_count": 21,
+        "answerable_query_failure_rate": 0.09523809523809523,
+        "complete_answerable_query_rate": 0.6190476190476191,
+        "k": 5,
+        "miss_rate_at_5": 0.24603174603174605,
+        "mrr_at_5": 0.8809523809523809,
+        "multi_document_completeness": 0.6190476190476191,
+        "no_relevant_query_count": 3,
+        "precision_at_5": 0.30833333333333335,
+        "precision_denominator": 120,
+        "query_count": 24,
+        "recall_at_5": 0.753968253968254,
+        "relative_miss_rate_reduction": 0.0,
+        "relevant_pair_count": 49,
+        "retrieved_relevant_count": 37,
+        "unanswerable_empty_result_queries": 0,
+        "unanswerable_hard_negative_hit_queries": 0,
+        "unanswerable_hard_negative_hit_rate": 0.0,
+        "unanswerable_query_count": 3
+      },
+      "paired_query_recall_counts": {
+        "degraded": 0,
+        "improved": 0,
+        "unchanged": 21
+      },
+      "reranker_latency": {
+        "median_delta_vs_control_ms": 0.9590499994374113,
+        "median_ms": 3.8449999992735684,
+        "p95_delta_vs_control_ms": -1.2626650002857778,
+        "p95_ms": 5.714264999733132
+      },
+      "result_path": "benchmarks/advanced_rag_v2/results/stage4_20261213T113451315479Z_r20_deterministic.json"
+    },
+    {
+      "additional_experimental_reranking_latency": {
+        "median_ms": 1.5290500014089048,
+        "p95_ms": 2.9200699986176915
+      },
+      "bootstrap_95_ci": {
+        "miss_rate_at_5": {
+          "lower_95": -0.07894736842105265,
+          "upper_95": 0.0
+        },
+        "precision_at_5": {
+          "lower_95": 0.0,
+          "upper_95": 0.025000000000000022
+        },
+        "recall_at_5": {
+          "lower_95": 0.0,
+          "upper_95": 0.07894736842105265
+        },
+        "relative_miss_rate_reduction": {
+          "lower_95": 0.0,
+          "upper_95": 0.27906976744186046
+        }
+      },
+      "experiment_id": "R10-no-title-heading",
+      "guardrails": {
+        "latency_classification": "inconclusive",
+        "median_latency_within_10_percent": "inconclusive",
+        "mrr_at_5": false,
+        "p95_latency_within_20_percent": "inconclusive",
+        "precision_at_5": true
+      },
+      "latency": {
+        "median_absolute_delta_ms": 4.8673500004952075,
+        "median_ms": 170.20005000085803,
+        "median_relative_increase": 0.029439729711572715,
+        "p95_absolute_delta_ms": -1.9186549983715508,
+        "p95_ms": 331.8536000004314,
+        "p95_relative_increase": -0.005748395708859766,
+        "paired_bootstrap_95_ci": {
+          "median_delta_ms": {
+            "lower_95": -39.81689999818627,
+            "upper_95": 27.81209999920975
+          },
+          "median_relative_increase": {
+            "lower_95": -0.20437825228223094,
+            "upper_95": 0.17086385282638905
+          },
+          "p95_delta_ms": {
+            "lower_95": -263.4470499979216,
+            "upper_95": 124.3696000019554
+          },
+          "p95_relative_increase": {
+            "lower_95": -0.4942178216377706,
+            "upper_95": 0.49757368077633957
+          }
+        }
+      },
+      "metrics": {
+        "answerable_query_count": 21,
+        "answerable_query_failure_rate": 0.047619047619047616,
+        "complete_answerable_query_rate": 0.6190476190476191,
+        "k": 5,
+        "miss_rate_at_5": 0.22222222222222232,
+        "mrr_at_5": 0.8904761904761904,
+        "multi_document_completeness": 0.6190476190476191,
+        "no_relevant_query_count": 3,
+        "precision_at_5": 0.3166666666666667,
+        "precision_denominator": 120,
+        "query_count": 24,
+        "recall_at_5": 0.7777777777777777,
+        "relative_miss_rate_reduction": 0.09677419354838675,
+        "relevant_pair_count": 49,
+        "retrieved_relevant_count": 38,
+        "unanswerable_empty_result_queries": 0,
+        "unanswerable_hard_negative_hit_queries": 0,
+        "unanswerable_hard_negative_hit_rate": 0.0,
+        "unanswerable_query_count": 3
+      },
+      "paired_query_recall_counts": {
+        "degraded": 0,
+        "improved": 1,
+        "unchanged": 20
+      },
+      "reranker_latency": {
+        "median_delta_vs_control_ms": -0.35349999961908907,
+        "median_ms": 2.522799999496783,
+        "p95_delta_vs_control_ms": -1.0275550008373102,
+        "p95_ms": 5.239694999545463
+      },
+      "result_path": "benchmarks/advanced_rag_v2/results/stage4_20261213T113451315479Z_r10_no_title_heading.json"
+    },
+    {
+      "additional_experimental_reranking_latency": {
+        "median_ms": 1.6364000002795365,
+        "p95_ms": 3.862705001847643
+      },
+      "bootstrap_95_ci": {
+        "miss_rate_at_5": {
+          "lower_95": -0.07894736842105265,
+          "upper_95": 0.0
+        },
+        "precision_at_5": {
+          "lower_95": 0.0,
+          "upper_95": 0.025000000000000022
+        },
+        "recall_at_5": {
+          "lower_95": 0.0,
+          "upper_95": 0.07894736842105265
+        },
+        "relative_miss_rate_reduction": {
+          "lower_95": 0.0,
+          "upper_95": 0.27906976744186046
+        }
+      },
+      "experiment_id": "R10-no-identifier",
+      "guardrails": {
+        "latency_classification": "fail",
+        "median_latency_within_10_percent": "fail",
+        "mrr_at_5": true,
+        "p95_latency_within_20_percent": "fail",
+        "precision_at_5": true
+      },
+      "latency": {
+        "median_absolute_delta_ms": 34.247749998030486,
+        "median_ms": 210.68670000022394,
+        "median_relative_increase": 0.19410538317987447,
+        "p95_absolute_delta_ms": 100.58754500223586,
+        "p95_ms": 400.40974500170705,
+        "p95_relative_increase": 0.3354906508004185,
+        "paired_bootstrap_95_ci": {
+          "median_delta_ms": {
+            "lower_95": 0.5075500012026168,
+            "upper_95": 77.71650000177033
+          },
+          "median_relative_increase": {
+            "lower_95": 0.0026867831823678134,
+            "upper_95": 0.4621668228289719
+          },
+          "p95_delta_ms": {
+            "lower_95": -23.05209999940439,
+            "upper_95": 189.10275500020373
+          },
+          "p95_relative_increase": {
+            "lower_95": -0.06583032651934562,
+            "upper_95": 0.7026797562410361
+          }
+        }
+      },
+      "metrics": {
+        "answerable_query_count": 21,
+        "answerable_query_failure_rate": 0.047619047619047616,
+        "complete_answerable_query_rate": 0.6190476190476191,
+        "k": 5,
+        "miss_rate_at_5": 0.22222222222222232,
+        "mrr_at_5": 0.9142857142857143,
+        "multi_document_completeness": 0.6190476190476191,
+        "no_relevant_query_count": 3,
+        "precision_at_5": 0.3166666666666667,
+        "precision_denominator": 120,
+        "query_count": 24,
+        "recall_at_5": 0.7777777777777777,
+        "relative_miss_rate_reduction": 0.09677419354838675,
+        "relevant_pair_count": 49,
+        "retrieved_relevant_count": 38,
+        "unanswerable_empty_result_queries": 0,
+        "unanswerable_hard_negative_hit_queries": 0,
+        "unanswerable_hard_negative_hit_rate": 0.0,
+        "unanswerable_query_count": 3
+      },
+      "paired_query_recall_counts": {
+        "degraded": 0,
+        "improved": 1,
+        "unchanged": 20
+      },
+      "reranker_latency": {
+        "median_delta_vs_control_ms": -0.0076500000432133675,
+        "median_ms": 2.867799999876297,
+        "p95_delta_vs_control_ms": -0.6799200000386927,
+        "p95_ms": 6.105044998002994
+      },
+      "result_path": "benchmarks/advanced_rag_v2/results/stage4_20261213T113451315479Z_r10_no_identifier.json"
+    }
+  ],
+  "generated_at": "2026-12-13T11:35:33.929480+00:00",
+  "no_heldout_evaluation": true,
+  "split": "development"
+}

@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "config_id": "stage4-r10-no-identifier-v1",
+  "selection_status": "best observed development trade-off; primary 30 percent target not achieved; P95 latency guardrail inconclusive",
+  "frozen_at": "2026-12-13",
+  "split_for_selection": "development",
+  "baseline_config_sha256": "11BFFD9B3F32ED4AE12EBE9E182B29AA0AB37931A2DF57377BFD1A1EB1A7B697",
+  "stage2_candidate_config_sha256": "982C5FA1CFEBE2DD185230BE81DC038E6023A30CDA9DBD464C76DAE9DCDA3BEB",
+  "implementation": {
+    "path": "benchmarks/advanced_rag_v2/stage4_experiments.py",
+    "sha256": "0FFB28AC54E766D487FE1B323B7106CFB2594605617ADE263764D9127796A139"
+  },
+  "selected_result": {
+    "path": "benchmarks/advanced_rag_v2/results/stage4_20261213T114015485292Z_r10_no_identifier.json",
+    "sha256": "11BEDD9EBDA90B6D773CA032EF9C85E6FCD7D9E4855993B2E5A5371BCBEB2E4D"
+  },
+  "dataset_sha256": {
+    "corpus": "b2da458343752ca423551bc18177c190c56eec77ce342ad099a54f2bf511518d",
+    "queries_and_judgments": "025d7cc2c8d6b145ff9b3a9968f5ac4cc4d122a7c6f85ee829123170348a1371"
+  },
+  "retrieval": {
+    "channel_limits": {
+      "structured": 80,
+      "fts5": 40,
+      "vector": 30
+    },
+    "rrf_weights": {
+      "structured": 1.5,
+      "fts5": 1.0,
+      "vector": 0.8
+    },
+    "rrf_k": 60,
+    "max_cosine_distance": null,
+    "allow_uncalibrated_vectors": true,
+    "query_expansion_enabled": false,
+    "rerank_coverage_weight": 0.02
+  },
+  "experimental_reranker": {
+    "input_depth": 10,
+    "base_score": "existing baseline reranker score normalized by maximum absolute candidate score",
+    "feature_weights": {
+      "title_coverage": 0.10,
+      "heading_coverage": 0.05,
+      "body_coverage": 0.05,
+      "technical_identifier_match": 0.15
+    },
+    "technical_identifier_match": false,
+    "tie_break_order": [
+      "score_desc",
+      "rrf_score_desc",
+      "candidate_id_asc"
+    ],
+    "implementation_mode": "experimental process-local injection; production defaults unchanged"
+  },
+  "repeatability": {
+    "metrics_repeated_exactly": true,
+    "latency_guardrails": "P95 inconclusive in final paired repeat"
+  }
+}

@@ -1,0 +1,1162 @@
+{
+  "absolute_deltas_vs_baseline": {
+    "miss_rate_at_5": -0.023809523809523725,
+    "mrr_at_5": -0.014285714285714346,
+    "precision_at_5": 0.00833333333333336,
+    "recall_at_5": 0.023809523809523725
+  },
+  "benchmark": "advanced_rag_v2",
+  "bootstrap_95_ci": {
+    "miss_rate_at_5": {
+      "lower_95": -0.07894736842105265,
+      "upper_95": 0.0
+    },
+    "precision_at_5": {
+      "lower_95": 0.0,
+      "upper_95": 0.025000000000000022
+    },
+    "recall_at_5": {
+      "lower_95": 0.0,
+      "upper_95": 0.07894736842105265
+    },
+    "relative_miss_rate_reduction": {
+      "lower_95": 0.0,
+      "upper_95": 0.27906976744186046
+    }
+  },
+  "configuration": {
+    "allow_uncalibrated_vectors": true,
+    "channel_limits": {
+      "fts5": 40,
+      "structured": 80,
+      "vector": 30
+    },
+    "description": "Fixed-feature experimental reranker over top 10 fused candidates.",
+    "experimental_reranker": {
+      "depth": 10,
+      "tie_break": [
+        "score_desc",
+        "rrf_score_desc",
+        "candidate_id_asc"
+      ],
+      "use_identifier": true,
+      "use_title_heading": true,
+      "weights": {
+        "body_coverage": 0.05,
+        "heading_coverage": 0.05,
+        "technical_identifier_match": 0.15,
+        "title_coverage": 0.1
+      }
+    },
+    "max_cosine_distance": null,
+    "name": "R10-deterministic",
+    "query_expansion_enabled": false,
+    "rerank_coverage_weight": 0.02,
+    "rrf_k": 60,
+    "rrf_weights": {
+      "fts5": 1.0,
+      "structured": 1.5,
+      "vector": 0.8
+    }
+  },
+  "dataset": {
+    "corpus_sha256": "b2da458343752ca423551bc18177c190c56eec77ce342ad099a54f2bf511518d",
+    "judgments_sha256": "025d7cc2c8d6b145ff9b3a9968f5ac4cc4d122a7c6f85ee829123170348a1371"
+  },
+  "experiment_id": "R10-deterministic",
+  "generated_at": "2026-12-13T11:25:12.646335+00:00",
+  "guardrails": {
+    "latency_classification": "pass",
+    "median_latency_within_10_percent": "pass",
+    "mrr_at_5": false,
+    "p95_latency_within_20_percent": "pass",
+    "precision_at_5": true
+  },
+  "latency": {
+    "median_absolute_delta_ms": -3.6248500018700724,
+    "median_ms": 111.31334999936371,
+    "median_relative_increase": -0.03153738271376416,
+    "p95_absolute_delta_ms": -113.96774500017273,
+    "p95_ms": 135.64301000005798,
+    "p95_relative_increase": -0.45658186883841356,
+    "paired_bootstrap_95_ci": {
+      "median_delta_ms": {
+        "lower_95": -15.33259999814618,
+        "upper_95": 8.430400000179361
+      },
+      "median_relative_increase": {
+        "lower_95": -0.12250735598567686,
+        "upper_95": 0.07476764677969872
+      },
+      "p95_delta_ms": {
+        "lower_95": -274.0391850007654,
+        "upper_95": -6.97108499816747
+      },
+      "p95_relative_increase": {
+        "lower_95": -0.6891942560400303,
+        "upper_95": -0.04878320418606352
+      }
+    }
+  },
+  "metrics": {
+    "answerable_query_count": 21,
+    "answerable_query_failure_rate": 0.047619047619047616,
+    "complete_answerable_query_rate": 0.6190476190476191,
+    "k": 5,
+    "miss_rate_at_5": 0.22222222222222232,
+    "mrr_at_5": 0.8904761904761904,
+    "multi_document_completeness": 0.6190476190476191,
+    "no_relevant_query_count": 3,
+    "precision_at_5": 0.3166666666666667,
+    "precision_denominator": 120,
+    "query_count": 24,
+    "recall_at_5": 0.7777777777777777,
+    "relative_miss_rate_reduction": 0.09677419354838675,
+    "relevant_pair_count": 49,
+    "retrieved_relevant_count": 38,
+    "unanswerable_empty_result_queries": 0,
+    "unanswerable_hard_negative_hit_queries": 0,
+    "unanswerable_hard_negative_hit_rate": 0.0,
+    "unanswerable_query_count": 3
+  },
+  "paired_query_recall_counts": {
+    "degraded": 0,
+    "improved": 1,
+    "unchanged": 20
+  },
+  "protocol": {
+    "bootstrap_resamples": 10000,
+    "bootstrap_seed": 20261213,
+    "latency_guardrails": {
+      "median_relative_increase_max": 0.1,
+      "p95_relative_increase_max": 0.2
+    },
+    "primary_metric": "answerable macro MissRate@5 = 1 - Recall@5",
+    "quality_guardrails": {
+      "mrr_at_5_min": 0.9047619047619048,
+      "precision_at_5_min": 0.30833333333333335
+    },
+    "target_relative_error_reduction": 0.3
+  },
+  "query_results": [
+    {
+      "candidate_count": 10,
+      "category": "ambiguous",
+      "channel_counts": {
+        "fts5": 10,
+        "structured": 0,
+        "vector": 30
+      },
+      "hard_negative_document_ids": [
+        "dev-decoy-network-window",
+        "dev-decoy-token-log"
+      ],
+      "query": "Project context: In the Atlas project, what does the mirror show?",
+      "query_id": "dev-ambiguous-mirror",
+      "ranked_document_ids": [
+        "dev-ambiguous-mirror-e2",
+        "dev-decoy-cache-mirror",
+        "dev-ambiguous-mirror-e1",
+        "dev-decoy-token-log",
+        "dev-multi-certificate-rotation-e3"
+      ],
+      "relevant_document_ids": [
+        "dev-ambiguous-mirror-e1",
+        "dev-ambiguous-mirror-e2"
+      ],
+      "relevant_ranks": [
+        1,
+        3
+      ],
+      "reranker_time_ms": 0.8525000012014061,
+      "retrieval_time_ms": 94.7290999993129,
+      "split": "development",
+      "stage_timings_ms": {
+        "context": 0.114,
+        "fts5": 34.683,
+        "ranking_deduplication": 1.509,
+        "structured": 5.768,
+        "total": 92.314,
+        "vector": 47.077
+      },
+      "topic_id": "dev-ambiguous-mirror"
+    },
+    {
+      "candidate_count": 10,
+      "category": "ambiguous",
+      "channel_counts": {
+        "fts5": 21,
+        "structured": 0,
+        "vector": 30
+      },
+      "hard_negative_document_ids": [
+        "dev-decoy-standby-snapshot",
+        "dev-decoy-retry-batch"
+      ],
+      "query": "Project context: When does the Atlas standby take over?",
+      "query_id": "dev-ambiguous-standby",
+      "ranked_document_ids": [
+        "dev-semantic-failover-e3",
+        "dev-decoy-standby-snapshot",
+        "dev-decoy-token-log",
+        "dev-ambiguous-mirror-e2",
+        "dev-ambiguous-standby-e2"
+      ],
+      "relevant_document_ids": [
+        "dev-ambiguous-standby-e1",
+        "dev-ambiguous-standby-e2"
+      ],
+      "relevant_ranks": [
+        5
+      ],
+      "reranker_time_ms": 0.8843000014167046,
+      "retrieval_time_ms": 116.41319999944244,
+      "split": "development",
+      "stage_timings_ms": {
+        "context": 0.113,
+        "fts5": 48.056,
+        "ranking_deduplication": 2.295,
+        "structured": 6.168,
+        "total": 113.944,
+        "vector": 49.296
+      },
+      "topic_id": "dev-ambiguous-standby"
+    },
+    {
+      "candidate_count": 10,
+      "category": "ambiguous",
+      "channel_counts": {
+        "fts5": 13,
+        "structured": 0,
+        "vector": 30
+      },
+      "hard_negative_document_ids": [
+        "dev-decoy-token-log",
+        "dev-decoy-credential-reset"
+      ],
+      "query": "Project context: How long does an Atlas token last?",
+      "query_id": "dev-ambiguous-token-lifetime",
+      "ranked_document_ids": [
+        "dev-decoy-token-log",
+        "dev-ambiguous-mirror-e2",
+        "dev-semantic-failover-e3",
+        "dev-ambiguous-mirror-e1",
+        "dev-multi-certificate-rotation-e1"
+      ],
+      "relevant_document_ids": [
+        "dev-ambiguous-token-lifetime-e1",
+        "dev-ambiguous-token-lifetime-e2"
+      ],
+      "relevant_ranks": [],
+      "reranker_time_ms": 1.540900000691181,
+      "retrieval_time_ms": 117.83590000050026,
+      "split": "development",
+      "stage_timings_ms": {
+        "context": 0.136,
+        "fts5": 43.543,
+        "ranking_deduplication": 3.245,
+        "structured": 5.773,
+        "total": 115.716,
+        "vector": 53.195
+      },
+      "topic_id": "dev-ambiguous-token-lifetime"
+    },
+    {
+      "candidate_count": 10,
+      "category": "specific_detail",
+      "channel_counts": {
+        "fts5": 28,
+        "structured": 0,
+        "vector": 30
+      },
+      "hard_negative_document_ids": [
+        "dev-decoy-network-window"
+      ],
+      "query": "Project context: How long must Atlas's FareBridge error rate stay elevated before the page fires?",
+      "query_id": "dev-detail-alert-window",
+      "ranked_document_ids": [
+        "dev-detail-alert-window-e1",
+        "dev-exact-readiness-probe-e1",
+        "dev-detail-alert-window-e2",
+        "dev-multi-certificate-rotation-e1",
+        "dev-ambiguous-token-lifetime-e1"
+      ],
+      "relevant_document_ids": [
+        "dev-detail-alert-window-e1",
+        "dev-detail-alert-window-e2"
+      ],
+      "relevant_ranks": [
+        1,
+        3
+      ],
+      "reranker_time_ms": 2.795100001094397,
+      "retrieval_time_ms": 123.31900000026508,
+      "split": "development",
+      "stage_timings_ms": {
+        "context": 0.158,
+        "fts5": 53.784,
+        "ranking_deduplication": 4.77,
+        "structured": 5.161,
+        "total": 121.119,
+        "vector": 48.26
+      },
+      "topic_id": "dev-detail-alert-window"
+    },
+    {
+      "candidate_count": 10,
+      "category": "specific_detail",
+      "channel_counts": {
+        "fts5": 13,
+        "structured": 0,
+        "vector": 30
+      },
+      "hard_negative_document_ids": [
+        "dev-decoy-token-log"
+      ],
+      "query": "Project context: For how many days does Atlas retain fare-validation decision logs before scheduled deletion?",
+      "query_id": "dev-detail-retention-period",
+      "ranked_document_ids": [
+        "dev-detail-retention-period-e1",
+        "dev-decoy-token-log",
+        "dev-detail-retention-period-e2",
+        "dev-semantic-failover-e3",
+        "dev-semantic-failover-e2"
+      ],
+      "relevant_document_ids": [
+        "dev-detail-retention-period-e1",
+        "dev-detail-retention-period-e2"
+      ],
+      "relevant_ranks": [
+        1,
+        3
+      ],
+      "reranker_time_ms": 1.4215999999578344,
+      "retrieval_time_ms": 106.99469999963185,
+      "split": "development",
+      "stage_timings_ms": {
+        "context": 0.146,
+        "fts5": 44.753,
+        "ranking_deduplication": 2.443,
+        "structured": 5.538,
+        "total": 102.822,
+        "vector": 45.488
+      },
+      "topic_id": "dev-detail-retention-period"
+    },
+    {
+      "candidate_count": 10,
+      "category": "specific_detail",
+      "channel_counts": {
+        "fts5": 4,
+        "structured": 0,
+        "vector": 30
+      },
+      "hard_negative_document_ids": [
+        "dev-decoy-retry-batch",
+        "dev-decoy-credential-reset"
+      ],
+      "query": "Project context: What exact retry delays does Atlas use for transient fare-provider failures, and how many retries are allowed?",
+      "query_id": "dev-detail-retry-curve",
+      "ranked_document_ids": [
+        "dev-detail-retry-curve-e1",
+        "dev-decoy-network-window",
+        "dev-detail-retry-curve-e2",
+        "dev-decoy-retry-batch",
+        "dev-semantic-resolver-expiry-e1"
+      ],
+      "relevant_document_ids": [
+        "dev-detail-retry-curve-e1",
+        "dev-detail-retry-curve-e2",
+        "dev-detail-retry-curve-e3"
+      ],
+      "relevant_ranks": [
+        1,
+        3
+      ],
+      "reranker_time_ms": 2.0100000001548324,
+      "retrieval_time_ms": 115.20270000073651,
+      "split": "development",
+      "stage_timings_ms": {
+        "context": 0.266,
+        "fts5": 53.327,
+        "ranking_deduplication": 3.332,
+        "structured": 5.677,
+        "total": 113.032,
+        "vector": 47.049
+      },
+      "topic_id": "dev-detail-retry-curve"
+    },
+    {
+      "candidate_count": 10,
+      "category": "exact_match",
+      "channel_counts": {
+        "fts5": 19,
+        "structured": 0,
+        "vector": 30
+      },
+      "hard_negative_document_ids": [
+        "dev-decoy-retry-batch",
+        "dev-decoy-network-window"
+      ],
+      "query": "Project context: In the Atlas project, what is the exact Nimbus-17 drain threshold, and how is it enforced?",
+      "query_id": "dev-exact-nimbus-threshold",
+      "ranked_document_ids": [
+        "dev-exact-nimbus-threshold-e1",
+        "dev-exact-nimbus-threshold-e2",
+        "dev-exact-nimbus-threshold-e3",
+        "dev-semantic-failover-e3",
+        "dev-decoy-token-log"
+      ],
+      "relevant_document_ids": [
+        "dev-exact-nimbus-threshold-e1",
+        "dev-exact-nimbus-threshold-e2",
+        "dev-exact-nimbus-threshold-e3"
+      ],
+      "relevant_ranks": [
+        1,
+        2,
+        3
+      ],
+      "reranker_time_ms": 0.9127000012085773,
+      "retrieval_time_ms": 106.02590000053169,
+      "split": "development",
+      "stage_timings_ms": {
+        "context": 0.121,
+        "fts5": 53.743,
+        "ranking_deduplication": 2.057,
+        "structured": 4.375,
+        "total": 103.698,
+        "vector": 39.307
+      },
+      "topic_id": "dev-exact-nimbus-threshold"
+    },
+    {
+      "candidate_count": 10,
+      "category": "exact_match",
+      "channel_counts": {
+        "fts5": 5,
+        "structured": 0,
+        "vector": 30
+      },
+      "hard_negative_document_ids": [
+        "dev-decoy-retry-batch"
+      ],
+      "query": "Project context: Which Atlas replay checkpoint is identified by marker ATLAS-CP-731, and which offset does it store?",
+      "query_id": "dev-exact-offset-marker",
+      "ranked_document_ids": [
+        "dev-exact-offset-marker-e1",
+        "dev-exact-offset-marker-e2",
+        "dev-term-wal-checkpoint-e2",
+        "dev-term-wal-checkpoint-e1",
+        "dev-decoy-token-log"
+      ],
+      "relevant_document_ids": [
+        "dev-exact-offset-marker-e1",
+        "dev-exact-offset-marker-e2"
+      ],
+      "relevant_ranks": [
+        1,
+        2
+      ],
+      "reranker_time_ms": 1.171500000054948,
+      "retrieval_time_ms": 112.45400000007066,
+      "split": "development",
+      "stage_timings_ms": {
+        "context": 0.114,
+        "fts5": 46.095,
+        "ranking_deduplication": 2.54,
+        "structured": 4.011,
+        "total": 107.312,
+        "vector": 47.246
+      },
+      "topic_id": "dev-exact-offset-marker"
+    },
+    {
+      "candidate_count": 10,
+      "category": "exact_match",
+      "channel_counts": {
+        "fts5": 16,
+        "structured": 0,
+        "vector": 30
+      },
+      "hard_negative_document_ids": [
+        "dev-decoy-network-window"
+      ],
+      "query": "Project context: For Atlas's FareBridge service, what exact readiness path and success status does the probe require?",
+      "query_id": "dev-exact-readiness-probe",
+      "ranked_document_ids": [
+        "dev-exact-readiness-probe-e1",
+        "dev-term-slo-e1",
+        "dev-multi-network-diagnostic-e2",
+        "dev-multi-certificate-rotation-e1",
+        "dev-exact-nimbus-threshold-e2"
+      ],
+      "relevant_document_ids": [
+        "dev-exact-readiness-probe-e1",
+        "dev-exact-readiness-probe-e2"
+      ],
+      "relevant_ranks": [
+        1
+      ],
+      "reranker_time_ms": 0.8674000000610249,
+      "retrieval_time_ms": 101.52310000012221,
+      "split": "development",
+      "stage_timings_ms": {
+        "context": 0.114,
+        "fts5": 43.978,
+        "ranking_deduplication": 1.968,
+        "structured": 6.447,
+        "total": 99.364,
+        "vector": 42.411
+      },
+      "topic_id": "dev-exact-readiness-probe"
+    },
+    {
+      "candidate_count": 10,
+      "category": "multi_document",
+      "channel_counts": {
+        "fts5": 20,
+        "structured": 0,
+        "vector": 30
+      },
+      "hard_negative_document_ids": [
+        "dev-decoy-cache-mirror",
+        "dev-decoy-network-window"
+      ],
+      "query": "Project context: How does Atlas rotate the FareBridge TLS certificate without a trust gap, and how is the new chain verified?",
+      "query_id": "dev-multi-certificate-rotation",
+      "ranked_document_ids": [
+        "dev-multi-certificate-rotation-e3",
+        "dev-multi-certificate-rotation-e1",
+        "dev-exact-readiness-probe-e1",
+        "dev-multi-certificate-rotation-e2",
+        "dev-decoy-cache-mirror"
+      ],
+      "relevant_document_ids": [
+        "dev-multi-certificate-rotation-e1",
+        "dev-multi-certificate-rotation-e2",
+        "dev-multi-certificate-rotation-e3"
+      ],
+      "relevant_ranks": [
+        1,
+        2,
+        4
+      ],
+      "reranker_time_ms": 2.3421999994752696,
+      "retrieval_time_ms": 118.25739999949292,
+      "split": "development",
+      "stage_timings_ms": {
+        "context": 0.332,
+        "fts5": 42.056,
+        "ranking_deduplication": 4.399,
+        "structured": 4.962,
+        "total": 116.272,
+        "vector": 60.405
+      },
+      "topic_id": "dev-multi-certificate-rotation"
+    },
+    {
+      "candidate_count": 10,
+      "category": "multi_document",
+      "channel_counts": {
+        "fts5": 12,
+        "structured": 0,
+        "vector": 30
+      },
+      "hard_negative_document_ids": [
+        "dev-decoy-network-window",
+        "dev-decoy-retry-batch"
+      ],
+      "query": "Project context: How should an Atlas operator distinguish a blocked route from a slow FareBridge endpoint?",
+      "query_id": "dev-multi-network-diagnostic",
+      "ranked_document_ids": [
+        "dev-multi-network-diagnostic-e2",
+        "dev-multi-certificate-rotation-e1",
+        "dev-exact-readiness-probe-e1",
+        "dev-semantic-latency-budget-e1",
+        "dev-decoy-cache-mirror"
+      ],
+      "relevant_document_ids": [
+        "dev-multi-network-diagnostic-e1",
+        "dev-multi-network-diagnostic-e2",
+        "dev-multi-network-diagnostic-e3"
+      ],
+      "relevant_ranks": [
+        1
+      ],
+      "reranker_time_ms": 2.8720999998768093,
+      "retrieval_time_ms": 154.08000000024913,
+      "split": "development",
+      "stage_timings_ms": {
+        "context": 0.286,
+        "fts5": 48.169,
+        "ranking_deduplication": 5.052,
+        "structured": 4.968,
+        "total": 150.7,
+        "vector": 84.795
+      },
+      "topic_id": "dev-multi-network-diagnostic"
+    },
+    {
+      "candidate_count": 10,
+      "category": "multi_document",
+      "channel_counts": {
+        "fts5": 14,
+        "structured": 0,
+        "vector": 30
+      },
+      "hard_negative_document_ids": [
+        "dev-decoy-standby-snapshot"
+      ],
+      "query": "Project context: What are Atlas's fare-audit recovery objectives, and what must the restore drill verify before reopening writes?",
+      "query_id": "dev-multi-restore-drill",
+      "ranked_document_ids": [
+        "dev-multi-restore-drill-e2",
+        "dev-multi-restore-drill-e3",
+        "dev-multi-restore-drill-e1",
+        "dev-semantic-failover-e3",
+        "dev-ambiguous-standby-e1"
+      ],
+      "relevant_document_ids": [
+        "dev-multi-restore-drill-e1",
+        "dev-multi-restore-drill-e2",
+        "dev-multi-restore-drill-e3"
+      ],
+      "relevant_ranks": [
+        1,
+        2,
+        3
+      ],
+      "reranker_time_ms": 2.119200000379351,
+      "retrieval_time_ms": 133.2103000004281,
+      "split": "development",
+      "stage_timings_ms": {
+        "context": 0.214,
+        "fts5": 55.813,
+        "ranking_deduplication": 3.913,
+        "structured": 5.215,
+        "total": 128.998,
+        "vector": 58.628
+      },
+      "topic_id": "dev-multi-restore-drill"
+    },
+    {
+      "candidate_count": 10,
+      "category": "paraphrase",
+      "channel_counts": {
+        "fts5": 9,
+        "structured": 0,
+        "vector": 30
+      },
+      "hard_negative_document_ids": [
+        "dev-decoy-credential-reset"
+      ],
+      "query": "Project context: If a new Atlas fare-rule configuration behaves badly, how do operators return to the last known-good version?",
+      "query_id": "dev-paraphrase-config-rollback",
+      "ranked_document_ids": [
+        "dev-paraphrase-config-rollback-e1",
+        "dev-paraphrase-config-rollback-e2",
+        "dev-exact-readiness-probe-e1",
+        "dev-detail-retry-curve-e3",
+        "dev-exact-nimbus-threshold-e3"
+      ],
+      "relevant_document_ids": [
+        "dev-paraphrase-config-rollback-e1",
+        "dev-paraphrase-config-rollback-e2"
+      ],
+      "relevant_ranks": [
+        1,
+        2
+      ],
+      "reranker_time_ms": 1.7068999986804556,
+      "retrieval_time_ms": 124.72650000017893,
+      "split": "development",
+      "stage_timings_ms": {
+        "context": 0.227,
+        "fts5": 54.199,
+        "ranking_deduplication": 2.631,
+        "structured": 4.128,
+        "total": 120.804,
+        "vector": 55.088
+      },
+      "topic_id": "dev-paraphrase-config-rollback"
+    },
+    {
+      "candidate_count": 10,
+      "category": "paraphrase",
+      "channel_counts": {
+        "fts5": 18,
+        "structured": 0,
+        "vector": 30
+      },
+      "hard_negative_document_ids": [
+        "dev-decoy-credential-reset",
+        "dev-decoy-token-log"
+      ],
+      "query": "Project context: How can Atlas replace a service credential without restarting every FareBridge instance?",
+      "query_id": "dev-paraphrase-secret-refresh",
+      "ranked_document_ids": [
+        "dev-paraphrase-secret-refresh-e1",
+        "dev-decoy-credential-reset",
+        "dev-multi-certificate-rotation-e1",
+        "dev-paraphrase-secret-refresh-e2",
+        "dev-decoy-cache-mirror"
+      ],
+      "relevant_document_ids": [
+        "dev-paraphrase-secret-refresh-e1",
+        "dev-paraphrase-secret-refresh-e2"
+      ],
+      "relevant_ranks": [
+        1,
+        4
+      ],
+      "reranker_time_ms": 2.3985000007087365,
+      "retrieval_time_ms": 107.95750000033877,
+      "split": "development",
+      "stage_timings_ms": {
+        "context": 0.317,
+        "fts5": 45.833,
+        "ranking_deduplication": 3.211,
+        "structured": 6.645,
+        "total": 105.63,
+        "vector": 46.562
+      },
+      "topic_id": "dev-paraphrase-secret-refresh"
+    },
+    {
+      "candidate_count": 10,
+      "category": "paraphrase",
+      "channel_counts": {
+        "fts5": 21,
+        "structured": 0,
+        "vector": 30
+      },
+      "hard_negative_document_ids": [
+        "dev-decoy-retry-batch"
+      ],
+      "query": "Project context: How does Atlas let queued fare jobs finish before replacing a worker?",
+      "query_id": "dev-paraphrase-worker-drain",
+      "ranked_document_ids": [
+        "dev-paraphrase-worker-drain-e1",
+        "dev-paraphrase-worker-drain-e2",
+        "dev-exact-readiness-probe-e2",
+        "dev-semantic-failover-e3",
+        "dev-multi-certificate-rotation-e1"
+      ],
+      "relevant_document_ids": [
+        "dev-paraphrase-worker-drain-e1",
+        "dev-paraphrase-worker-drain-e2"
+      ],
+      "relevant_ranks": [
+        1,
+        2
+      ],
+      "reranker_time_ms": 1.8929999987449264,
+      "retrieval_time_ms": 106.57889999856707,
+      "split": "development",
+      "stage_timings_ms": {
+        "context": 0.139,
+        "fts5": 46.436,
+        "ranking_deduplication": 3.049,
+        "structured": 2.981,
+        "total": 103.537,
+        "vector": 46.635
+      },
+      "topic_id": "dev-paraphrase-worker-drain"
+    },
+    {
+      "candidate_count": 10,
+      "category": "semantic_match",
+      "channel_counts": {
+        "fts5": 15,
+        "structured": 0,
+        "vector": 30
+      },
+      "hard_negative_document_ids": [
+        "dev-decoy-standby-snapshot",
+        "dev-decoy-retry-batch"
+      ],
+      "query": "Project context: How does Atlas decide that the backup event-ingest region should take over?",
+      "query_id": "dev-semantic-failover",
+      "ranked_document_ids": [
+        "dev-decoy-standby-snapshot",
+        "dev-semantic-failover-e3",
+        "dev-ambiguous-mirror-e2",
+        "dev-ambiguous-mirror-e1",
+        "dev-decoy-token-log"
+      ],
+      "relevant_document_ids": [
+        "dev-semantic-failover-e1",
+        "dev-semantic-failover-e2",
+        "dev-semantic-failover-e3"
+      ],
+      "relevant_ranks": [
+        2
+      ],
+      "reranker_time_ms": 0.8518999984516995,
+      "retrieval_time_ms": 97.07750000052329,
+      "split": "development",
+      "stage_timings_ms": {
+        "context": 0.173,
+        "fts5": 47.473,
+        "ranking_deduplication": 1.613,
+        "structured": 3.292,
+        "total": 95.086,
+        "vector": 39.38
+      },
+      "topic_id": "dev-semantic-failover"
+    },
+    {
+      "candidate_count": 10,
+      "category": "semantic_match",
+      "channel_counts": {
+        "fts5": 15,
+        "structured": 0,
+        "vector": 30
+      },
+      "hard_negative_document_ids": [
+        "dev-decoy-retry-batch"
+      ],
+      "query": "Project context: Which Atlas signal shows that fare requests are getting slower even though the service is still responding?",
+      "query_id": "dev-semantic-latency-budget",
+      "ranked_document_ids": [
+        "dev-semantic-latency-budget-e1",
+        "dev-exact-readiness-probe-e2",
+        "dev-term-slo-e3",
+        "dev-semantic-resolver-expiry-e2",
+        "dev-exact-nimbus-threshold-e1"
+      ],
+      "relevant_document_ids": [
+        "dev-semantic-latency-budget-e1",
+        "dev-semantic-latency-budget-e2"
+      ],
+      "relevant_ranks": [
+        1
+      ],
+      "reranker_time_ms": 2.6073000008182134,
+      "retrieval_time_ms": 96.72499999942374,
+      "split": "development",
+      "stage_timings_ms": {
+        "context": 0.647,
+        "fts5": 39.559,
+        "ranking_deduplication": 4.185,
+        "structured": 3.126,
+        "total": 94.467,
+        "vector": 44.112
+      },
+      "topic_id": "dev-semantic-latency-budget"
+    },
+    {
+      "candidate_count": 10,
+      "category": "semantic_match",
+      "channel_counts": {
+        "fts5": 21,
+        "structured": 0,
+        "vector": 30
+      },
+      "hard_negative_document_ids": [
+        "dev-decoy-network-window"
+      ],
+      "query": "Project context: In the Atlas project, how long can a client still use a previous service address after it changes?",
+      "query_id": "dev-semantic-resolver-expiry",
+      "ranked_document_ids": [
+        "dev-semantic-resolver-expiry-e2",
+        "dev-ambiguous-mirror-e1",
+        "dev-multi-network-diagnostic-e2",
+        "dev-decoy-cache-mirror",
+        "dev-ambiguous-token-lifetime-e1"
+      ],
+      "relevant_document_ids": [
+        "dev-semantic-resolver-expiry-e1",
+        "dev-semantic-resolver-expiry-e2"
+      ],
+      "relevant_ranks": [
+        1
+      ],
+      "reranker_time_ms": 1.5508000014960999,
+      "retrieval_time_ms": 105.71129999880213,
+      "split": "development",
+      "stage_timings_ms": {
+        "context": 0.138,
+        "fts5": 47.721,
+        "ranking_deduplication": 3.027,
+        "structured": 3.917,
+        "total": 102.381,
+        "vector": 43.305
+      },
+      "topic_id": "dev-semantic-resolver-expiry"
+    },
+    {
+      "candidate_count": 10,
+      "category": "technical_terminology",
+      "channel_counts": {
+        "fts5": 12,
+        "structured": 0,
+        "vector": 30
+      },
+      "hard_negative_document_ids": [
+        "dev-decoy-token-log"
+      ],
+      "query": "Project context: What does Atlas's Bloom filter do for the fare-card lookup cache, and what is its false-positive rate?",
+      "query_id": "dev-term-bloom-filter",
+      "ranked_document_ids": [
+        "dev-term-bloom-filter-e1",
+        "dev-term-bloom-filter-e2",
+        "dev-ambiguous-mirror-e2",
+        "dev-decoy-token-log",
+        "dev-multi-certificate-rotation-e1"
+      ],
+      "relevant_document_ids": [
+        "dev-term-bloom-filter-e1",
+        "dev-term-bloom-filter-e2"
+      ],
+      "relevant_ranks": [
+        1,
+        2
+      ],
+      "reranker_time_ms": 2.10730000071635,
+      "retrieval_time_ms": 117.50040000151785,
+      "split": "development",
+      "stage_timings_ms": {
+        "context": 0.232,
+        "fts5": 56.49,
+        "ranking_deduplication": 4.889,
+        "structured": 5.266,
+        "total": 115.498,
+        "vector": 45.617
+      },
+      "topic_id": "dev-term-bloom-filter"
+    },
+    {
+      "candidate_count": 10,
+      "category": "technical_terminology",
+      "channel_counts": {
+        "fts5": 20,
+        "structured": 0,
+        "vector": 30
+      },
+      "hard_negative_document_ids": [
+        "dev-decoy-network-window"
+      ],
+      "query": "Project context: What is the Atlas FareBridge monthly availability SLO, and how is its error budget interpreted?",
+      "query_id": "dev-term-slo",
+      "ranked_document_ids": [
+        "dev-term-slo-e1",
+        "dev-term-slo-e2",
+        "dev-term-slo-e3",
+        "dev-exact-readiness-probe-e1",
+        "dev-multi-certificate-rotation-e1"
+      ],
+      "relevant_document_ids": [
+        "dev-term-slo-e1",
+        "dev-term-slo-e2",
+        "dev-term-slo-e3"
+      ],
+      "relevant_ranks": [
+        1,
+        2,
+        3
+      ],
+      "reranker_time_ms": 1.0612999994918937,
+      "retrieval_time_ms": 99.53739999946265,
+      "split": "development",
+      "stage_timings_ms": {
+        "context": 0.172,
+        "fts5": 44.141,
+        "ranking_deduplication": 1.857,
+        "structured": 4.43,
+        "total": 96.709,
+        "vector": 41.976
+      },
+      "topic_id": "dev-term-slo"
+    },
+    {
+      "candidate_count": 10,
+      "category": "technical_terminology",
+      "channel_counts": {
+        "fts5": 17,
+        "structured": 0,
+        "vector": 30
+      },
+      "hard_negative_document_ids": [
+        "dev-decoy-standby-snapshot"
+      ],
+      "query": "Project context: When does Atlas's local fare audit database trigger a WAL checkpoint?",
+      "query_id": "dev-term-wal-checkpoint",
+      "ranked_document_ids": [
+        "dev-term-wal-checkpoint-e1",
+        "dev-term-wal-checkpoint-e2",
+        "dev-decoy-standby-snapshot",
+        "dev-exact-offset-marker-e1",
+        "dev-decoy-token-log"
+      ],
+      "relevant_document_ids": [
+        "dev-term-wal-checkpoint-e1",
+        "dev-term-wal-checkpoint-e2"
+      ],
+      "relevant_ranks": [
+        1,
+        2
+      ],
+      "reranker_time_ms": 0.883699998666998,
+      "retrieval_time_ms": 102.05499999938183,
+      "split": "development",
+      "stage_timings_ms": {
+        "context": 0.113,
+        "fts5": 45.949,
+        "ranking_deduplication": 1.623,
+        "structured": 4.834,
+        "total": 97.15,
+        "vector": 40.098
+      },
+      "topic_id": "dev-term-wal-checkpoint"
+    },
+    {
+      "candidate_count": 10,
+      "category": "unanswerable",
+      "channel_counts": {
+        "fts5": 10,
+        "structured": 0,
+        "vector": 30
+      },
+      "hard_negative_document_ids": [
+        "dev-decoy-retry-batch"
+      ],
+      "query": "Project context: What medication dose does Atlas recommend for motion sickness?",
+      "query_id": "dev-unanswerable-clinical-dose",
+      "ranked_document_ids": [
+        "dev-ambiguous-mirror-e2",
+        "dev-decoy-token-log",
+        "dev-semantic-failover-e3",
+        "dev-decoy-network-window",
+        "dev-ambiguous-mirror-e1"
+      ],
+      "relevant_document_ids": [],
+      "relevant_ranks": [],
+      "reranker_time_ms": 0.8638000017526792,
+      "retrieval_time_ms": 88.13819999886618,
+      "split": "development",
+      "stage_timings_ms": {
+        "context": 0.127,
+        "fts5": 38.549,
+        "ranking_deduplication": 1.532,
+        "structured": 4.587,
+        "total": 86.165,
+        "vector": 38.381
+      },
+      "topic_id": "dev-unanswerable-clinical-dose"
+    },
+    {
+      "candidate_count": 10,
+      "category": "unanswerable",
+      "channel_counts": {
+        "fts5": 12,
+        "structured": 0,
+        "vector": 30
+      },
+      "hard_negative_document_ids": [
+        "dev-decoy-network-window"
+      ],
+      "query": "Project context: What is Atlas's orbital imaging schedule for the lunar relay?",
+      "query_id": "dev-unanswerable-orbit-schedule",
+      "ranked_document_ids": [
+        "dev-exact-offset-marker-e1",
+        "dev-decoy-token-log",
+        "dev-ambiguous-mirror-e2",
+        "dev-decoy-retry-batch",
+        "dev-decoy-cache-mirror"
+      ],
+      "relevant_document_ids": [],
+      "relevant_ranks": [],
+      "reranker_time_ms": 1.6472999996040016,
+      "retrieval_time_ms": 112.70870000043942,
+      "split": "development",
+      "stage_timings_ms": {
+        "context": 0.194,
+        "fts5": 50.112,
+        "ranking_deduplication": 2.924,
+        "structured": 6.733,
+        "total": 109.499,
+        "vector": 45.433
+      },
+      "topic_id": "dev-unanswerable-orbit-schedule"
+    },
+    {
+      "candidate_count": 10,
+      "category": "unanswerable",
+      "channel_counts": {
+        "fts5": 1,
+        "structured": 0,
+        "vector": 30
+      },
+      "hard_negative_document_ids": [
+        "dev-decoy-token-log"
+      ],
+      "query": "Project context: Which Atlas endpoint exports employee payroll balances to a tax agency?",
+      "query_id": "dev-unanswerable-payroll-export",
+      "ranked_document_ids": [
+        "dev-multi-network-diagnostic-e2",
+        "dev-multi-certificate-rotation-e1",
+        "dev-multi-restore-drill-e1",
+        "dev-ambiguous-mirror-e2",
+        "dev-decoy-cache-mirror"
+      ],
+      "relevant_document_ids": [],
+      "relevant_ranks": [],
+      "reranker_time_ms": 1.556400000481517,
+      "retrieval_time_ms": 116.23700000018289,
+      "split": "development",
+      "stage_timings_ms": {
+        "context": 0.195,
+        "fts5": 56.376,
+        "ranking_deduplication": 2.479,
+        "structured": 5.288,
+        "total": 113.476,
+        "vector": 44.614
+      },
+      "topic_id": "dev-unanswerable-payroll-export"
+    }
+  ],
+  "reranker_latency": {
+    "median_delta_vs_control_ms": -0.58069999977306,
+    "median_ms": 1.7673000002105255,
+    "p95_delta_vs_control_ms": -1.0466550003911834,
+    "p95_ms": 2.7772399998866604
+  },
+  "runtime": {
+    "cold_setup_ms": {
+      "corpus_embedding_ms": 1675.661899998886,
+      "ephemeral_chroma_index_insert_ms": 90.2025000013964,
+      "memory_measurement_note": "process-wide approximate working set; not model-only",
+      "process_working_set_after_model_init_bytes": 1148780544,
+      "provider_initialization_ms": 34211.16830000028,
+      "snapshot_lookup_ms": 4.957299999659881,
+      "temporary_sqlite_setup_and_corpus_insert_ms": 2584.5395999986067,
+      "total_ms": 38575.46249999905
+    },
+    "environment": {
+      "chromadb": "1.3.7",
+      "cpu": "Intel64 Family 6 Model 158 Stepping 10, GenuineIntel",
+      "platform": "Windows-11-10.0.26300-SP0",
+      "python": "3.12.4",
+      "sentence_transformers": "6.3.0",
+      "torch": "2.15.0",
+      "torch_device": "cpu",
+      "torch_threads": 4
+    },
+    "execution_order": "alternate baseline-first and candidate-first rounds; candidate order reverses on odd rounds",
+    "local_snapshot_revision": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42",
+    "paired_latency_rounds": 5,
+    "query_count_per_round": 24,
+    "warmup_passes_per_configuration": 1
+  },
+  "schema_version": 1,
+  "split": "development",
+  "storage_isolation": {
+    "chroma": "EphemeralClient",
+    "heldout_query_level_data_used": false,
+    "production_paths_used": false,
+    "split_guard": "development-only",
+    "sqlite": "temporary directory"
+  }
+}
