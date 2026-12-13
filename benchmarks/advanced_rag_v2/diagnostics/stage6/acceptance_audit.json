@@ -1,0 +1,21 @@
+{
+  "assignment_source": "Stage 6 prompt section 2, Advanced RAG Practical Task",
+  "requirements": [
+    {"requirement": "Define valuable metrics, select one or two, document kickoff", "status": "Satisfied", "evidence": ["docs/ADVANCED_RAG_KICKOFF.md", "docs/ADVANCED_RAG_V2_DESIGN.md", "docs/ADVANCED_RAG_REPORT.md"], "limitation": "Original Precision target is mathematically infeasible on v1 and fixed v2 secondary labels."},
+    {"requirement": "Automate measurements under operational conditions and report state", "status": "Partially satisfied", "evidence": ["benchmarks/advanced_rag_v2/evaluate.py", "benchmarks/advanced_rag_v2/stage4_experiments.py", "benchmarks/advanced_rag_v2/stage4_cross_encoder_experiments.py", "benchmarks/advanced_rag_v2/stage5_secondary_evaluation.py"], "limitation": "Synthetic, small benchmark; not production load, voice-loop, or generated-answer evaluation."},
+    {"requirement": "Apply a justified enhancement and document it", "status": "Satisfied for experimental subsystem", "evidence": ["benchmarks/advanced_rag_v2/cross_encoder_reranker.py", "docs/ADVANCED_RAG_CROSS_ENCODER_EXPERIMENT.md"], "limitation": "Opt-in research path only; active Voice Loop not migrated, which the assignment does not explicitly require."},
+    {"requirement": "Reapply the same measurements and append results", "status": "Satisfied", "evidence": ["docs/ADVANCED_RAG_FINAL_EVALUATION.md", "benchmarks/advanced_rag_v2/results/stage5_secondary_20261213T131136638449Z_summary.json"], "limitation": "Fixed secondary split has prior exposure and is not pristine independent replication."},
+    {"requirement": "At least one valuable metric improves >=30% above normal fluctuations", "status": "Requires instructor clarification", "evidence": ["docs/ADVANCED_RAG_METRIC_REASSESSMENT.md", "docs/ADVANCED_RAG_STAGE4_PROTOCOL.md", "docs/ADVANCED_RAG_EXTENDED_METRIC_VALIDATION.md"], "limitation": "Original P@5 target is unattainable on the fixed labels. Revised MissRate D reaches 30% as point estimate on both splits; development CI is above 30%, secondary CI is 18.18%-100%. Retrospective Complete Evidence rises 46.15%/50%, but CIs are 12.50%-111.11%/6.67%-137.50%. Instructor has not approved a revised academic rule."},
+    {"requirement": "Explain unsuccessful result and justify next attempt", "status": "Satisfied", "evidence": ["docs/ADVANCED_RAG_ERROR_ANALYSIS.md", "docs/ADVANCED_RAG_FINAL_EVALUATION.md"], "limitation": "No further optimization is justified solely to increase a reported percentage."}
+  ],
+  "threshold_summary": {
+    "original_precision_v1": {"baseline": 0.2, "target": 0.26, "fixed_label_ceiling": 0.21818181818181817, "achieved": false},
+    "precision_v2_development_D": {"baseline": 0.3083333333333333, "candidate": 0.39166666666666666, "relative_increase": 0.27027027027027023, "target_mathematically_possible": true, "achieved": false},
+    "precision_v2_secondary": {"baseline": 0.3416666666666667, "target": 0.4441666666666667, "fixed_label_ceiling": 0.425, "target_mathematically_possible": false},
+    "missrate_D_relative_reduction": {"development_point": 0.838709677419355, "development_95_ci_historical": [0.5263, 1.0], "secondary_point": 0.72, "secondary_95_ci_historical": [0.1818, 1.0]},
+    "complete_evidence_D_relative_increase": {"development_point": 0.46153846153846145, "development_95_ci": [0.125, 1.1111111111111112], "secondary_point": 0.5, "secondary_95_ci": [0.06666666666666658, 1.375]},
+    "instructor_approval_of_revised_missrate": "unknown"
+  },
+  "retrospective_analysis": {"complete_evidence_denominator_clarification": true, "explicit_multi_document_category_n_per_split": 3, "new_metrics_are_confirmatory": false},
+  "grading": "No score or instructor decision inferred."
+}

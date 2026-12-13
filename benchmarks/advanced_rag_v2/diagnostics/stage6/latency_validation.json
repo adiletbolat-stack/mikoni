@@ -1,0 +1,18 @@
+{
+  "historical_raw_per_query_timing_vectors_available": false,
+  "historical_pairing_summary_available": true,
+  "new_stage6_measurements_collected": false,
+  "reason_new_measurement_not_run": "Python 3.12.4 was restored in the previously authorized per-user path and dependencies were present. Preflight found only 689516 KiB free physical memory, below the comparable Stage 5 process working-set peak of 2042167296 bytes. The model timing run was stopped before loading weights to avoid host memory exhaustion.",
+  "latency_preflight": {"python": "3.12.4", "model_snapshot_exists": true, "model_revision": "1427fd652930e4ba29e8149678df786c240d8825", "disk_free_bytes": 8603918336, "free_physical_memory_kib": 689516, "logical_cpus": 8, "dependencies_sufficient": true},
+  "lightweight_development_displayed_aggregate": {"A_median_ms": 163.23, "B_median_ms": 180.40, "unpaired_median_relative_increase": 0.1052, "A_p95_ms": 262.0, "B_p95_ms": 290.28, "unpaired_p95_relative_increase": 0.1079},
+  "lightweight_development_paired_summary": {"median_relative_change": -0.0868, "p95_relative_change": -0.362, "median_ci_upper": 0.0609, "p95_ci_upper": 0.1444, "historical_guardrail_classification": "pass/pass"},
+  "discrepancy_explanation": "Displayed aggregate summaries use different samples; guardrail decision used same-query alternating paired rounds and a paired estimator. Raw vectors are absent, so recomputation is not possible.",
+  "historical_secondary": {
+    "B": {"median_ms": 104.56, "p95_ms": 136.95, "median_increase": 0.0091, "p95_increase": 0.0956, "median_ci": [-0.0452, 0.0505], "p95_ci": [-0.0607, 0.7932], "classification": "median pass; p95 inconclusive"},
+    "C": {"median_ms": 494.70, "p95_ms": 626.08, "median_increase": 3.8866, "p95_increase": 3.93, "median_ci": [3.6847, 4.0], "p95_ci": [3.0967, 4.6543], "classification": "fail both"},
+    "D": {"median_ms": 847.43, "p95_ms": 1015.03, "median_increase": 7.0608, "p95_increase": 7.1438, "median_ci": [6.8048, 7.4546], "p95_ci": [6.3516, 8.5129], "classification": "fail both"}
+  },
+  "guardrails_unchanged": {"median_relative_increase_max": 0.1, "p95_relative_increase_max": 0.2},
+  "raw_latency_observations_artifact": null,
+  "production_recommendation_changed": false
+}

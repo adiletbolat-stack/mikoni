@@ -1,0 +1,1458 @@
+{
+  "development": {
+    "B": {
+      "complete_evidence_rate_at_5": {
+        "eligible_query_count": 21,
+        "eligible_query_ids": [
+          "dev-ambiguous-mirror",
+          "dev-ambiguous-standby",
+          "dev-ambiguous-token-lifetime",
+          "dev-detail-alert-window",
+          "dev-detail-retention-period",
+          "dev-detail-retry-curve",
+          "dev-exact-nimbus-threshold",
+          "dev-exact-offset-marker",
+          "dev-exact-readiness-probe",
+          "dev-multi-certificate-rotation",
+          "dev-multi-network-diagnostic",
+          "dev-multi-restore-drill",
+          "dev-paraphrase-config-rollback",
+          "dev-paraphrase-secret-refresh",
+          "dev-paraphrase-worker-drain",
+          "dev-semantic-failover",
+          "dev-semantic-latency-budget",
+          "dev-semantic-resolver-expiry",
+          "dev-term-bloom-filter",
+          "dev-term-slo",
+          "dev-term-wal-checkpoint"
+        ],
+        "resamples": 10000,
+        "seed": 20261213,
+        "undefined_relative_resamples": 0,
+        "undefined_relative_proportion": 0.0,
+        "relative_interval_defined_resamples": 10000,
+        "effects": {
+          "absolute": {
+            "lower_95": 0.0,
+            "upper_95": 0.0
+          },
+          "relative": {
+            "lower_95": 0.0,
+            "upper_95": 0.0
+          }
+        },
+        "interval_method": "empirical percentile; order statistics floor(0.025*(n-1)) and floor(0.975*(n-1)); undefined relative ratios omitted and counted",
+        "resampling_rng": "xorshift32; 32-bit unsigned state; indices selected by state modulo eligible query count"
+      },
+      "multi_document_complete_evidence_rate_at_5": {
+        "eligible_query_count": 21,
+        "eligible_query_ids": [
+          "dev-ambiguous-mirror",
+          "dev-ambiguous-standby",
+          "dev-ambiguous-token-lifetime",
+          "dev-detail-alert-window",
+          "dev-detail-retention-period",
+          "dev-detail-retry-curve",
+          "dev-exact-nimbus-threshold",
+          "dev-exact-offset-marker",
+          "dev-exact-readiness-probe",
+          "dev-multi-certificate-rotation",
+          "dev-multi-network-diagnostic",
+          "dev-multi-restore-drill",
+          "dev-paraphrase-config-rollback",
+          "dev-paraphrase-secret-refresh",
+          "dev-paraphrase-worker-drain",
+          "dev-semantic-failover",
+          "dev-semantic-latency-budget",
+          "dev-semantic-resolver-expiry",
+          "dev-term-bloom-filter",
+          "dev-term-slo",
+          "dev-term-wal-checkpoint"
+        ],
+        "resamples": 10000,
+        "seed": 20261213,
+        "undefined_relative_resamples": 0,
+        "undefined_relative_proportion": 0.0,
+        "relative_interval_defined_resamples": 10000,
+        "effects": {
+          "absolute": {
+            "lower_95": 0.0,
+            "upper_95": 0.0
+          },
+          "relative": {
+            "lower_95": 0.0,
+            "upper_95": 0.0
+          }
+        },
+        "interval_method": "empirical percentile; order statistics floor(0.025*(n-1)) and floor(0.975*(n-1)); undefined relative ratios omitted and counted",
+        "resampling_rng": "xorshift32; 32-bit unsigned state; indices selected by state modulo eligible query count"
+      },
+      "explicit_multi_document_complete_evidence_rate_at_5": {
+        "eligible_query_count": 3,
+        "eligible_query_ids": [
+          "dev-multi-certificate-rotation",
+          "dev-multi-network-diagnostic",
+          "dev-multi-restore-drill"
+        ],
+        "resamples": 10000,
+        "seed": 20261213,
+        "undefined_relative_resamples": 360,
+        "undefined_relative_proportion": 0.036,
+        "relative_interval_defined_resamples": 9640,
+        "effects": {
+          "absolute": {
+            "lower_95": 0.0,
+            "upper_95": 0.0
+          },
+          "relative": {
+            "lower_95": 0.0,
+            "upper_95": 0.0
+          }
+        },
+        "interval_method": "empirical percentile; order statistics floor(0.025*(n-1)) and floor(0.975*(n-1)); undefined relative ratios omitted and counted",
+        "resampling_rng": "xorshift32; 32-bit unsigned state; indices selected by state modulo eligible query count"
+      },
+      "multi_document_recall_at_5": {
+        "eligible_query_count": 21,
+        "eligible_query_ids": [
+          "dev-ambiguous-mirror",
+          "dev-ambiguous-standby",
+          "dev-ambiguous-token-lifetime",
+          "dev-detail-alert-window",
+          "dev-detail-retention-period",
+          "dev-detail-retry-curve",
+          "dev-exact-nimbus-threshold",
+          "dev-exact-offset-marker",
+          "dev-exact-readiness-probe",
+          "dev-multi-certificate-rotation",
+          "dev-multi-network-diagnostic",
+          "dev-multi-restore-drill",
+          "dev-paraphrase-config-rollback",
+          "dev-paraphrase-secret-refresh",
+          "dev-paraphrase-worker-drain",
+          "dev-semantic-failover",
+          "dev-semantic-latency-budget",
+          "dev-semantic-resolver-expiry",
+          "dev-term-bloom-filter",
+          "dev-term-slo",
+          "dev-term-wal-checkpoint"
+        ],
+        "resamples": 10000,
+        "seed": 20261213,
+        "undefined_relative_resamples": 0,
+        "undefined_relative_proportion": 0.0,
+        "relative_interval_defined_resamples": 10000,
+        "effects": {
+          "absolute": {
+            "lower_95": 0.0,
+            "upper_95": 0.07142857142857151
+          },
+          "relative": {
+            "lower_95": 0.0,
+            "upper_95": 0.11538461538461534
+          }
+        },
+        "interval_method": "empirical percentile; order statistics floor(0.025*(n-1)) and floor(0.975*(n-1)); undefined relative ratios omitted and counted",
+        "resampling_rng": "xorshift32; 32-bit unsigned state; indices selected by state modulo eligible query count"
+      },
+      "answerable_success_rate_at_5": {
+        "eligible_query_count": 21,
+        "eligible_query_ids": [
+          "dev-ambiguous-mirror",
+          "dev-ambiguous-standby",
+          "dev-ambiguous-token-lifetime",
+          "dev-detail-alert-window",
+          "dev-detail-retention-period",
+          "dev-detail-retry-curve",
+          "dev-exact-nimbus-threshold",
+          "dev-exact-offset-marker",
+          "dev-exact-readiness-probe",
+          "dev-multi-certificate-rotation",
+          "dev-multi-network-diagnostic",
+          "dev-multi-restore-drill",
+          "dev-paraphrase-config-rollback",
+          "dev-paraphrase-secret-refresh",
+          "dev-paraphrase-worker-drain",
+          "dev-semantic-failover",
+          "dev-semantic-latency-budget",
+          "dev-semantic-resolver-expiry",
+          "dev-term-bloom-filter",
+          "dev-term-slo",
+          "dev-term-wal-checkpoint"
+        ],
+        "resamples": 10000,
+        "seed": 20261213,
+        "undefined_relative_resamples": 0,
+        "undefined_relative_proportion": 0.0,
+        "relative_interval_defined_resamples": 10000,
+        "effects": {
+          "absolute": {
+            "lower_95": 0.0,
+            "upper_95": 0.1428571428571429
+          },
+          "relative": {
+            "lower_95": 0.0,
+            "upper_95": 0.18750000000000008
+          }
+        },
+        "interval_method": "empirical percentile; order statistics floor(0.025*(n-1)) and floor(0.975*(n-1)); undefined relative ratios omitted and counted",
+        "resampling_rng": "xorshift32; 32-bit unsigned state; indices selected by state modulo eligible query count"
+      },
+      "partial_evidence_rate_at_5": {
+        "eligible_query_count": 21,
+        "eligible_query_ids": [
+          "dev-ambiguous-mirror",
+          "dev-ambiguous-standby",
+          "dev-ambiguous-token-lifetime",
+          "dev-detail-alert-window",
+          "dev-detail-retention-period",
+          "dev-detail-retry-curve",
+          "dev-exact-nimbus-threshold",
+          "dev-exact-offset-marker",
+          "dev-exact-readiness-probe",
+          "dev-multi-certificate-rotation",
+          "dev-multi-network-diagnostic",
+          "dev-multi-restore-drill",
+          "dev-paraphrase-config-rollback",
+          "dev-paraphrase-secret-refresh",
+          "dev-paraphrase-worker-drain",
+          "dev-semantic-failover",
+          "dev-semantic-latency-budget",
+          "dev-semantic-resolver-expiry",
+          "dev-term-bloom-filter",
+          "dev-term-slo",
+          "dev-term-wal-checkpoint"
+        ],
+        "resamples": 10000,
+        "seed": 20261213,
+        "undefined_relative_resamples": 11,
+        "undefined_relative_proportion": 0.0011,
+        "relative_interval_defined_resamples": 9989,
+        "effects": {
+          "absolute": {
+            "lower_95": 0.0,
+            "upper_95": 0.14285714285714285
+          },
+          "relative": {
+            "lower_95": 0.0,
+            "upper_95": 1.0
+          }
+        },
+        "interval_method": "empirical percentile; order statistics floor(0.025*(n-1)) and floor(0.975*(n-1)); undefined relative ratios omitted and counted",
+        "resampling_rng": "xorshift32; 32-bit unsigned state; indices selected by state modulo eligible query count"
+      }
+    },
+    "C": {
+      "complete_evidence_rate_at_5": {
+        "eligible_query_count": 21,
+        "eligible_query_ids": [
+          "dev-ambiguous-mirror",
+          "dev-ambiguous-standby",
+          "dev-ambiguous-token-lifetime",
+          "dev-detail-alert-window",
+          "dev-detail-retention-period",
+          "dev-detail-retry-curve",
+          "dev-exact-nimbus-threshold",
+          "dev-exact-offset-marker",
+          "dev-exact-readiness-probe",
+          "dev-multi-certificate-rotation",
+          "dev-multi-network-diagnostic",
+          "dev-multi-restore-drill",
+          "dev-paraphrase-config-rollback",
+          "dev-paraphrase-secret-refresh",
+          "dev-paraphrase-worker-drain",
+          "dev-semantic-failover",
+          "dev-semantic-latency-budget",
+          "dev-semantic-resolver-expiry",
+          "dev-term-bloom-filter",
+          "dev-term-slo",
+          "dev-term-wal-checkpoint"
+        ],
+        "resamples": 10000,
+        "seed": 20261213,
+        "undefined_relative_resamples": 0,
+        "undefined_relative_proportion": 0.0,
+        "relative_interval_defined_resamples": 10000,
+        "effects": {
+          "absolute": {
+            "lower_95": 0.0,
+            "upper_95": 0.23809523809523814
+          },
+          "relative": {
+            "lower_95": 0.0,
+            "upper_95": 0.5
+          }
+        },
+        "interval_method": "empirical percentile; order statistics floor(0.025*(n-1)) and floor(0.975*(n-1)); undefined relative ratios omitted and counted",
+        "resampling_rng": "xorshift32; 32-bit unsigned state; indices selected by state modulo eligible query count"
+      },
+      "multi_document_complete_evidence_rate_at_5": {
+        "eligible_query_count": 21,
+        "eligible_query_ids": [
+          "dev-ambiguous-mirror",
+          "dev-ambiguous-standby",
+          "dev-ambiguous-token-lifetime",
+          "dev-detail-alert-window",
+          "dev-detail-retention-period",
+          "dev-detail-retry-curve",
+          "dev-exact-nimbus-threshold",
+          "dev-exact-offset-marker",
+          "dev-exact-readiness-probe",
+          "dev-multi-certificate-rotation",
+          "dev-multi-network-diagnostic",
+          "dev-multi-restore-drill",
+          "dev-paraphrase-config-rollback",
+          "dev-paraphrase-secret-refresh",
+          "dev-paraphrase-worker-drain",
+          "dev-semantic-failover",
+          "dev-semantic-latency-budget",
+          "dev-semantic-resolver-expiry",
+          "dev-term-bloom-filter",
+          "dev-term-slo",
+          "dev-term-wal-checkpoint"
+        ],
+        "resamples": 10000,
+        "seed": 20261213,
+        "undefined_relative_resamples": 0,
+        "undefined_relative_proportion": 0.0,
+        "relative_interval_defined_resamples": 10000,
+        "effects": {
+          "absolute": {
+            "lower_95": 0.0,
+            "upper_95": 0.23809523809523814
+          },
+          "relative": {
+            "lower_95": 0.0,
+            "upper_95": 0.5
+          }
+        },
+        "interval_method": "empirical percentile; order statistics floor(0.025*(n-1)) and floor(0.975*(n-1)); undefined relative ratios omitted and counted",
+        "resampling_rng": "xorshift32; 32-bit unsigned state; indices selected by state modulo eligible query count"
+      },
+      "explicit_multi_document_complete_evidence_rate_at_5": {
+        "eligible_query_count": 3,
+        "eligible_query_ids": [
+          "dev-multi-certificate-rotation",
+          "dev-multi-network-diagnostic",
+          "dev-multi-restore-drill"
+        ],
+        "resamples": 10000,
+        "seed": 20261213,
+        "undefined_relative_resamples": 360,
+        "undefined_relative_proportion": 0.036,
+        "relative_interval_defined_resamples": 9640,
+        "effects": {
+          "absolute": {
+            "lower_95": 0.0,
+            "upper_95": 0.0
+          },
+          "relative": {
+            "lower_95": 0.0,
+            "upper_95": 0.0
+          }
+        },
+        "interval_method": "empirical percentile; order statistics floor(0.025*(n-1)) and floor(0.975*(n-1)); undefined relative ratios omitted and counted",
+        "resampling_rng": "xorshift32; 32-bit unsigned state; indices selected by state modulo eligible query count"
+      },
+      "multi_document_recall_at_5": {
+        "eligible_query_count": 21,
+        "eligible_query_ids": [
+          "dev-ambiguous-mirror",
+          "dev-ambiguous-standby",
+          "dev-ambiguous-token-lifetime",
+          "dev-detail-alert-window",
+          "dev-detail-retention-period",
+          "dev-detail-retry-curve",
+          "dev-exact-nimbus-threshold",
+          "dev-exact-offset-marker",
+          "dev-exact-readiness-probe",
+          "dev-multi-certificate-rotation",
+          "dev-multi-network-diagnostic",
+          "dev-multi-restore-drill",
+          "dev-paraphrase-config-rollback",
+          "dev-paraphrase-secret-refresh",
+          "dev-paraphrase-worker-drain",
+          "dev-semantic-failover",
+          "dev-semantic-latency-budget",
+          "dev-semantic-resolver-expiry",
+          "dev-term-bloom-filter",
+          "dev-term-slo",
+          "dev-term-wal-checkpoint"
+        ],
+        "resamples": 10000,
+        "seed": 20261213,
+        "undefined_relative_resamples": 0,
+        "undefined_relative_proportion": 0.0,
+        "relative_interval_defined_resamples": 10000,
+        "effects": {
+          "absolute": {
+            "lower_95": 0.0,
+            "upper_95": 0.25396825396825395
+          },
+          "relative": {
+            "lower_95": 0.0,
+            "upper_95": 0.3999999999999999
+          }
+        },
+        "interval_method": "empirical percentile; order statistics floor(0.025*(n-1)) and floor(0.975*(n-1)); undefined relative ratios omitted and counted",
+        "resampling_rng": "xorshift32; 32-bit unsigned state; indices selected by state modulo eligible query count"
+      },
+      "answerable_success_rate_at_5": {
+        "eligible_query_count": 21,
+        "eligible_query_ids": [
+          "dev-ambiguous-mirror",
+          "dev-ambiguous-standby",
+          "dev-ambiguous-token-lifetime",
+          "dev-detail-alert-window",
+          "dev-detail-retention-period",
+          "dev-detail-retry-curve",
+          "dev-exact-nimbus-threshold",
+          "dev-exact-offset-marker",
+          "dev-exact-readiness-probe",
+          "dev-multi-certificate-rotation",
+          "dev-multi-network-diagnostic",
+          "dev-multi-restore-drill",
+          "dev-paraphrase-config-rollback",
+          "dev-paraphrase-secret-refresh",
+          "dev-paraphrase-worker-drain",
+          "dev-semantic-failover",
+          "dev-semantic-latency-budget",
+          "dev-semantic-resolver-expiry",
+          "dev-term-bloom-filter",
+          "dev-term-slo",
+          "dev-term-wal-checkpoint"
+        ],
+        "resamples": 10000,
+        "seed": 20261213,
+        "undefined_relative_resamples": 0,
+        "undefined_relative_proportion": 0.0,
+        "relative_interval_defined_resamples": 10000,
+        "effects": {
+          "absolute": {
+            "lower_95": 0.0,
+            "upper_95": 0.23809523809523814
+          },
+          "relative": {
+            "lower_95": 0.0,
+            "upper_95": 0.31250000000000006
+          }
+        },
+        "interval_method": "empirical percentile; order statistics floor(0.025*(n-1)) and floor(0.975*(n-1)); undefined relative ratios omitted and counted",
+        "resampling_rng": "xorshift32; 32-bit unsigned state; indices selected by state modulo eligible query count"
+      },
+      "partial_evidence_rate_at_5": {
+        "eligible_query_count": 21,
+        "eligible_query_ids": [
+          "dev-ambiguous-mirror",
+          "dev-ambiguous-standby",
+          "dev-ambiguous-token-lifetime",
+          "dev-detail-alert-window",
+          "dev-detail-retention-period",
+          "dev-detail-retry-curve",
+          "dev-exact-nimbus-threshold",
+          "dev-exact-offset-marker",
+          "dev-exact-readiness-probe",
+          "dev-multi-certificate-rotation",
+          "dev-multi-network-diagnostic",
+          "dev-multi-restore-drill",
+          "dev-paraphrase-config-rollback",
+          "dev-paraphrase-secret-refresh",
+          "dev-paraphrase-worker-drain",
+          "dev-semantic-failover",
+          "dev-semantic-latency-budget",
+          "dev-semantic-resolver-expiry",
+          "dev-term-bloom-filter",
+          "dev-term-slo",
+          "dev-term-wal-checkpoint"
+        ],
+        "resamples": 10000,
+        "seed": 20261213,
+        "undefined_relative_resamples": 11,
+        "undefined_relative_proportion": 0.0011,
+        "relative_interval_defined_resamples": 9989,
+        "effects": {
+          "absolute": {
+            "lower_95": 0.0,
+            "upper_95": 0.0
+          },
+          "relative": {
+            "lower_95": 0.0,
+            "upper_95": 0.0
+          }
+        },
+        "interval_method": "empirical percentile; order statistics floor(0.025*(n-1)) and floor(0.975*(n-1)); undefined relative ratios omitted and counted",
+        "resampling_rng": "xorshift32; 32-bit unsigned state; indices selected by state modulo eligible query count"
+      }
+    },
+    "D": {
+      "complete_evidence_rate_at_5": {
+        "eligible_query_count": 21,
+        "eligible_query_ids": [
+          "dev-ambiguous-mirror",
+          "dev-ambiguous-standby",
+          "dev-ambiguous-token-lifetime",
+          "dev-detail-alert-window",
+          "dev-detail-retention-period",
+          "dev-detail-retry-curve",
+          "dev-exact-nimbus-threshold",
+          "dev-exact-offset-marker",
+          "dev-exact-readiness-probe",
+          "dev-multi-certificate-rotation",
+          "dev-multi-network-diagnostic",
+          "dev-multi-restore-drill",
+          "dev-paraphrase-config-rollback",
+          "dev-paraphrase-secret-refresh",
+          "dev-paraphrase-worker-drain",
+          "dev-semantic-failover",
+          "dev-semantic-latency-budget",
+          "dev-semantic-resolver-expiry",
+          "dev-term-bloom-filter",
+          "dev-term-slo",
+          "dev-term-wal-checkpoint"
+        ],
+        "resamples": 10000,
+        "seed": 20261213,
+        "undefined_relative_resamples": 0,
+        "undefined_relative_proportion": 0.0,
+        "relative_interval_defined_resamples": 10000,
+        "effects": {
+          "absolute": {
+            "lower_95": 0.09523809523809523,
+            "upper_95": 0.4761904761904762
+          },
+          "relative": {
+            "lower_95": 0.125,
+            "upper_95": 1.1111111111111112
+          }
+        },
+        "interval_method": "empirical percentile; order statistics floor(0.025*(n-1)) and floor(0.975*(n-1)); undefined relative ratios omitted and counted",
+        "resampling_rng": "xorshift32; 32-bit unsigned state; indices selected by state modulo eligible query count"
+      },
+      "multi_document_complete_evidence_rate_at_5": {
+        "eligible_query_count": 21,
+        "eligible_query_ids": [
+          "dev-ambiguous-mirror",
+          "dev-ambiguous-standby",
+          "dev-ambiguous-token-lifetime",
+          "dev-detail-alert-window",
+          "dev-detail-retention-period",
+          "dev-detail-retry-curve",
+          "dev-exact-nimbus-threshold",
+          "dev-exact-offset-marker",
+          "dev-exact-readiness-probe",
+          "dev-multi-certificate-rotation",
+          "dev-multi-network-diagnostic",
+          "dev-multi-restore-drill",
+          "dev-paraphrase-config-rollback",
+          "dev-paraphrase-secret-refresh",
+          "dev-paraphrase-worker-drain",
+          "dev-semantic-failover",
+          "dev-semantic-latency-budget",
+          "dev-semantic-resolver-expiry",
+          "dev-term-bloom-filter",
+          "dev-term-slo",
+          "dev-term-wal-checkpoint"
+        ],
+        "resamples": 10000,
+        "seed": 20261213,
+        "undefined_relative_resamples": 0,
+        "undefined_relative_proportion": 0.0,
+        "relative_interval_defined_resamples": 10000,
+        "effects": {
+          "absolute": {
+            "lower_95": 0.09523809523809523,
+            "upper_95": 0.4761904761904762
+          },
+          "relative": {
+            "lower_95": 0.125,
+            "upper_95": 1.1111111111111112
+          }
+        },
+        "interval_method": "empirical percentile; order statistics floor(0.025*(n-1)) and floor(0.975*(n-1)); undefined relative ratios omitted and counted",
+        "resampling_rng": "xorshift32; 32-bit unsigned state; indices selected by state modulo eligible query count"
+      },
+      "explicit_multi_document_complete_evidence_rate_at_5": {
+        "eligible_query_count": 3,
+        "eligible_query_ids": [
+          "dev-multi-certificate-rotation",
+          "dev-multi-network-diagnostic",
+          "dev-multi-restore-drill"
+        ],
+        "resamples": 10000,
+        "seed": 20261213,
+        "undefined_relative_resamples": 360,
+        "undefined_relative_proportion": 0.036,
+        "relative_interval_defined_resamples": 9640,
+        "effects": {
+          "absolute": {
+            "lower_95": 0.0,
+            "upper_95": 1.0
+          },
+          "relative": {
+            "lower_95": 0.0,
+            "upper_95": 2.0000000000000004
+          }
+        },
+        "interval_method": "empirical percentile; order statistics floor(0.025*(n-1)) and floor(0.975*(n-1)); undefined relative ratios omitted and counted",
+        "resampling_rng": "xorshift32; 32-bit unsigned state; indices selected by state modulo eligible query count"
+      },
+      "multi_document_recall_at_5": {
+        "eligible_query_count": 21,
+        "eligible_query_ids": [
+          "dev-ambiguous-mirror",
+          "dev-ambiguous-standby",
+          "dev-ambiguous-token-lifetime",
+          "dev-detail-alert-window",
+          "dev-detail-retention-period",
+          "dev-detail-retry-curve",
+          "dev-exact-nimbus-threshold",
+          "dev-exact-offset-marker",
+          "dev-exact-readiness-probe",
+          "dev-multi-certificate-rotation",
+          "dev-multi-network-diagnostic",
+          "dev-multi-restore-drill",
+          "dev-paraphrase-config-rollback",
+          "dev-paraphrase-secret-refresh",
+          "dev-paraphrase-worker-drain",
+          "dev-semantic-failover",
+          "dev-semantic-latency-budget",
+          "dev-semantic-resolver-expiry",
+          "dev-term-bloom-filter",
+          "dev-term-slo",
+          "dev-term-wal-checkpoint"
+        ],
+        "resamples": 10000,
+        "seed": 20261213,
+        "undefined_relative_resamples": 0,
+        "undefined_relative_proportion": 0.0,
+        "relative_interval_defined_resamples": 10000,
+        "effects": {
+          "absolute": {
+            "lower_95": 0.0714285714285714,
+            "upper_95": 0.365079365079365
+          },
+          "relative": {
+            "lower_95": 0.07964601769911502,
+            "upper_95": 0.5945945945945945
+          }
+        },
+        "interval_method": "empirical percentile; order statistics floor(0.025*(n-1)) and floor(0.975*(n-1)); undefined relative ratios omitted and counted",
+        "resampling_rng": "xorshift32; 32-bit unsigned state; indices selected by state modulo eligible query count"
+      },
+      "answerable_success_rate_at_5": {
+        "eligible_query_count": 21,
+        "eligible_query_ids": [
+          "dev-ambiguous-mirror",
+          "dev-ambiguous-standby",
+          "dev-ambiguous-token-lifetime",
+          "dev-detail-alert-window",
+          "dev-detail-retention-period",
+          "dev-detail-retry-curve",
+          "dev-exact-nimbus-threshold",
+          "dev-exact-offset-marker",
+          "dev-exact-readiness-probe",
+          "dev-multi-certificate-rotation",
+          "dev-multi-network-diagnostic",
+          "dev-multi-restore-drill",
+          "dev-paraphrase-config-rollback",
+          "dev-paraphrase-secret-refresh",
+          "dev-paraphrase-worker-drain",
+          "dev-semantic-failover",
+          "dev-semantic-latency-budget",
+          "dev-semantic-resolver-expiry",
+          "dev-term-bloom-filter",
+          "dev-term-slo",
+          "dev-term-wal-checkpoint"
+        ],
+        "resamples": 10000,
+        "seed": 20261213,
+        "undefined_relative_resamples": 0,
+        "undefined_relative_proportion": 0.0,
+        "relative_interval_defined_resamples": 10000,
+        "effects": {
+          "absolute": {
+            "lower_95": 0.0,
+            "upper_95": 0.23809523809523814
+          },
+          "relative": {
+            "lower_95": 0.0,
+            "upper_95": 0.31250000000000006
+          }
+        },
+        "interval_method": "empirical percentile; order statistics floor(0.025*(n-1)) and floor(0.975*(n-1)); undefined relative ratios omitted and counted",
+        "resampling_rng": "xorshift32; 32-bit unsigned state; indices selected by state modulo eligible query count"
+      },
+      "partial_evidence_rate_at_5": {
+        "eligible_query_count": 21,
+        "eligible_query_ids": [
+          "dev-ambiguous-mirror",
+          "dev-ambiguous-standby",
+          "dev-ambiguous-token-lifetime",
+          "dev-detail-alert-window",
+          "dev-detail-retention-period",
+          "dev-detail-retry-curve",
+          "dev-exact-nimbus-threshold",
+          "dev-exact-offset-marker",
+          "dev-exact-readiness-probe",
+          "dev-multi-certificate-rotation",
+          "dev-multi-network-diagnostic",
+          "dev-multi-restore-drill",
+          "dev-paraphrase-config-rollback",
+          "dev-paraphrase-secret-refresh",
+          "dev-paraphrase-worker-drain",
+          "dev-semantic-failover",
+          "dev-semantic-latency-budget",
+          "dev-semantic-resolver-expiry",
+          "dev-term-bloom-filter",
+          "dev-term-slo",
+          "dev-term-wal-checkpoint"
+        ],
+        "resamples": 10000,
+        "seed": 20261213,
+        "undefined_relative_resamples": 11,
+        "undefined_relative_proportion": 0.0011,
+        "relative_interval_defined_resamples": 9989,
+        "effects": {
+          "absolute": {
+            "lower_95": -0.38095238095238093,
+            "upper_95": -0.047619047619047616
+          },
+          "relative": {
+            "lower_95": -1.0,
+            "upper_95": -0.25
+          }
+        },
+        "interval_method": "empirical percentile; order statistics floor(0.025*(n-1)) and floor(0.975*(n-1)); undefined relative ratios omitted and counted",
+        "resampling_rng": "xorshift32; 32-bit unsigned state; indices selected by state modulo eligible query count"
+      }
+    }
+  },
+  "heldout_evaluation": {
+    "B": {
+      "complete_evidence_rate_at_5": {
+        "eligible_query_count": 21,
+        "eligible_query_ids": [
+          "hold-ambiguous-canary",
+          "hold-ambiguous-lease",
+          "hold-ambiguous-mirror",
+          "hold-detail-request-timeout",
+          "hold-detail-sensor-cutoff",
+          "hold-detail-telemetry-window",
+          "hold-exact-pulse-threshold",
+          "hold-exact-rack-reserve",
+          "hold-exact-stream-identity",
+          "hold-multi-audit-provenance",
+          "hold-multi-change-approval",
+          "hold-multi-regional-failover",
+          "hold-paraphrase-canary-rollout",
+          "hold-paraphrase-maintenance-window",
+          "hold-paraphrase-temporary-access",
+          "hold-semantic-backpressure",
+          "hold-semantic-cold-archive",
+          "hold-semantic-dashboard-identity",
+          "hold-term-bgp-reflector",
+          "hold-term-idempotency-key",
+          "hold-term-quorum"
+        ],
+        "resamples": 10000,
+        "seed": 20261213,
+        "undefined_relative_resamples": 0,
+        "undefined_relative_proportion": 0.0,
+        "relative_interval_defined_resamples": 10000,
+        "effects": {
+          "absolute": {
+            "lower_95": 0.0,
+            "upper_95": 0.1428571428571429
+          },
+          "relative": {
+            "lower_95": 0.0,
+            "upper_95": 0.3333333333333333
+          }
+        },
+        "interval_method": "empirical percentile; order statistics floor(0.025*(n-1)) and floor(0.975*(n-1)); undefined relative ratios omitted and counted",
+        "resampling_rng": "xorshift32; 32-bit unsigned state; indices selected by state modulo eligible query count"
+      },
+      "multi_document_complete_evidence_rate_at_5": {
+        "eligible_query_count": 21,
+        "eligible_query_ids": [
+          "hold-ambiguous-canary",
+          "hold-ambiguous-lease",
+          "hold-ambiguous-mirror",
+          "hold-detail-request-timeout",
+          "hold-detail-sensor-cutoff",
+          "hold-detail-telemetry-window",
+          "hold-exact-pulse-threshold",
+          "hold-exact-rack-reserve",
+          "hold-exact-stream-identity",
+          "hold-multi-audit-provenance",
+          "hold-multi-change-approval",
+          "hold-multi-regional-failover",
+          "hold-paraphrase-canary-rollout",
+          "hold-paraphrase-maintenance-window",
+          "hold-paraphrase-temporary-access",
+          "hold-semantic-backpressure",
+          "hold-semantic-cold-archive",
+          "hold-semantic-dashboard-identity",
+          "hold-term-bgp-reflector",
+          "hold-term-idempotency-key",
+          "hold-term-quorum"
+        ],
+        "resamples": 10000,
+        "seed": 20261213,
+        "undefined_relative_resamples": 0,
+        "undefined_relative_proportion": 0.0,
+        "relative_interval_defined_resamples": 10000,
+        "effects": {
+          "absolute": {
+            "lower_95": 0.0,
+            "upper_95": 0.1428571428571429
+          },
+          "relative": {
+            "lower_95": 0.0,
+            "upper_95": 0.3333333333333333
+          }
+        },
+        "interval_method": "empirical percentile; order statistics floor(0.025*(n-1)) and floor(0.975*(n-1)); undefined relative ratios omitted and counted",
+        "resampling_rng": "xorshift32; 32-bit unsigned state; indices selected by state modulo eligible query count"
+      },
+      "explicit_multi_document_complete_evidence_rate_at_5": {
+        "eligible_query_count": 3,
+        "eligible_query_ids": [
+          "hold-multi-audit-provenance",
+          "hold-multi-change-approval",
+          "hold-multi-regional-failover"
+        ],
+        "resamples": 10000,
+        "seed": 20261213,
+        "undefined_relative_resamples": 2994,
+        "undefined_relative_proportion": 0.2994,
+        "relative_interval_defined_resamples": 7006,
+        "effects": {
+          "absolute": {
+            "lower_95": 0.0,
+            "upper_95": 0.0
+          },
+          "relative": {
+            "lower_95": 0.0,
+            "upper_95": 0.0
+          }
+        },
+        "interval_method": "empirical percentile; order statistics floor(0.025*(n-1)) and floor(0.975*(n-1)); undefined relative ratios omitted and counted",
+        "resampling_rng": "xorshift32; 32-bit unsigned state; indices selected by state modulo eligible query count"
+      },
+      "multi_document_recall_at_5": {
+        "eligible_query_count": 21,
+        "eligible_query_ids": [
+          "hold-ambiguous-canary",
+          "hold-ambiguous-lease",
+          "hold-ambiguous-mirror",
+          "hold-detail-request-timeout",
+          "hold-detail-sensor-cutoff",
+          "hold-detail-telemetry-window",
+          "hold-exact-pulse-threshold",
+          "hold-exact-rack-reserve",
+          "hold-exact-stream-identity",
+          "hold-multi-audit-provenance",
+          "hold-multi-change-approval",
+          "hold-multi-regional-failover",
+          "hold-paraphrase-canary-rollout",
+          "hold-paraphrase-maintenance-window",
+          "hold-paraphrase-temporary-access",
+          "hold-semantic-backpressure",
+          "hold-semantic-cold-archive",
+          "hold-semantic-dashboard-identity",
+          "hold-term-bgp-reflector",
+          "hold-term-idempotency-key",
+          "hold-term-quorum"
+        ],
+        "resamples": 10000,
+        "seed": 20261213,
+        "undefined_relative_resamples": 0,
+        "undefined_relative_proportion": 0.0,
+        "relative_interval_defined_resamples": 10000,
+        "effects": {
+          "absolute": {
+            "lower_95": 0.0,
+            "upper_95": 0.07142857142857151
+          },
+          "relative": {
+            "lower_95": 0.0,
+            "upper_95": 0.09999999999999995
+          }
+        },
+        "interval_method": "empirical percentile; order statistics floor(0.025*(n-1)) and floor(0.975*(n-1)); undefined relative ratios omitted and counted",
+        "resampling_rng": "xorshift32; 32-bit unsigned state; indices selected by state modulo eligible query count"
+      },
+      "answerable_success_rate_at_5": {
+        "eligible_query_count": 21,
+        "eligible_query_ids": [
+          "hold-ambiguous-canary",
+          "hold-ambiguous-lease",
+          "hold-ambiguous-mirror",
+          "hold-detail-request-timeout",
+          "hold-detail-sensor-cutoff",
+          "hold-detail-telemetry-window",
+          "hold-exact-pulse-threshold",
+          "hold-exact-rack-reserve",
+          "hold-exact-stream-identity",
+          "hold-multi-audit-provenance",
+          "hold-multi-change-approval",
+          "hold-multi-regional-failover",
+          "hold-paraphrase-canary-rollout",
+          "hold-paraphrase-maintenance-window",
+          "hold-paraphrase-temporary-access",
+          "hold-semantic-backpressure",
+          "hold-semantic-cold-archive",
+          "hold-semantic-dashboard-identity",
+          "hold-term-bgp-reflector",
+          "hold-term-idempotency-key",
+          "hold-term-quorum"
+        ],
+        "resamples": 10000,
+        "seed": 20261213,
+        "undefined_relative_resamples": 0,
+        "undefined_relative_proportion": 0.0,
+        "relative_interval_defined_resamples": 10000,
+        "effects": {
+          "absolute": {
+            "lower_95": 0.0,
+            "upper_95": 0.0
+          },
+          "relative": {
+            "lower_95": 0.0,
+            "upper_95": 0.0
+          }
+        },
+        "interval_method": "empirical percentile; order statistics floor(0.025*(n-1)) and floor(0.975*(n-1)); undefined relative ratios omitted and counted",
+        "resampling_rng": "xorshift32; 32-bit unsigned state; indices selected by state modulo eligible query count"
+      },
+      "partial_evidence_rate_at_5": {
+        "eligible_query_count": 21,
+        "eligible_query_ids": [
+          "hold-ambiguous-canary",
+          "hold-ambiguous-lease",
+          "hold-ambiguous-mirror",
+          "hold-detail-request-timeout",
+          "hold-detail-sensor-cutoff",
+          "hold-detail-telemetry-window",
+          "hold-exact-pulse-threshold",
+          "hold-exact-rack-reserve",
+          "hold-exact-stream-identity",
+          "hold-multi-audit-provenance",
+          "hold-multi-change-approval",
+          "hold-multi-regional-failover",
+          "hold-paraphrase-canary-rollout",
+          "hold-paraphrase-maintenance-window",
+          "hold-paraphrase-temporary-access",
+          "hold-semantic-backpressure",
+          "hold-semantic-cold-archive",
+          "hold-semantic-dashboard-identity",
+          "hold-term-bgp-reflector",
+          "hold-term-idempotency-key",
+          "hold-term-quorum"
+        ],
+        "resamples": 10000,
+        "seed": 20261213,
+        "undefined_relative_resamples": 0,
+        "undefined_relative_proportion": 0.0,
+        "relative_interval_defined_resamples": 10000,
+        "effects": {
+          "absolute": {
+            "lower_95": -0.1428571428571429,
+            "upper_95": 0.0
+          },
+          "relative": {
+            "lower_95": -0.4,
+            "upper_95": 0.0
+          }
+        },
+        "interval_method": "empirical percentile; order statistics floor(0.025*(n-1)) and floor(0.975*(n-1)); undefined relative ratios omitted and counted",
+        "resampling_rng": "xorshift32; 32-bit unsigned state; indices selected by state modulo eligible query count"
+      }
+    },
+    "C": {
+      "complete_evidence_rate_at_5": {
+        "eligible_query_count": 21,
+        "eligible_query_ids": [
+          "hold-ambiguous-canary",
+          "hold-ambiguous-lease",
+          "hold-ambiguous-mirror",
+          "hold-detail-request-timeout",
+          "hold-detail-sensor-cutoff",
+          "hold-detail-telemetry-window",
+          "hold-exact-pulse-threshold",
+          "hold-exact-rack-reserve",
+          "hold-exact-stream-identity",
+          "hold-multi-audit-provenance",
+          "hold-multi-change-approval",
+          "hold-multi-regional-failover",
+          "hold-paraphrase-canary-rollout",
+          "hold-paraphrase-maintenance-window",
+          "hold-paraphrase-temporary-access",
+          "hold-semantic-backpressure",
+          "hold-semantic-cold-archive",
+          "hold-semantic-dashboard-identity",
+          "hold-term-bgp-reflector",
+          "hold-term-idempotency-key",
+          "hold-term-quorum"
+        ],
+        "resamples": 10000,
+        "seed": 20261213,
+        "undefined_relative_resamples": 0,
+        "undefined_relative_proportion": 0.0,
+        "relative_interval_defined_resamples": 10000,
+        "effects": {
+          "absolute": {
+            "lower_95": 0.09523809523809523,
+            "upper_95": 0.4761904761904762
+          },
+          "relative": {
+            "lower_95": 0.13333333333333333,
+            "upper_95": 1.2857142857142858
+          }
+        },
+        "interval_method": "empirical percentile; order statistics floor(0.025*(n-1)) and floor(0.975*(n-1)); undefined relative ratios omitted and counted",
+        "resampling_rng": "xorshift32; 32-bit unsigned state; indices selected by state modulo eligible query count"
+      },
+      "multi_document_complete_evidence_rate_at_5": {
+        "eligible_query_count": 21,
+        "eligible_query_ids": [
+          "hold-ambiguous-canary",
+          "hold-ambiguous-lease",
+          "hold-ambiguous-mirror",
+          "hold-detail-request-timeout",
+          "hold-detail-sensor-cutoff",
+          "hold-detail-telemetry-window",
+          "hold-exact-pulse-threshold",
+          "hold-exact-rack-reserve",
+          "hold-exact-stream-identity",
+          "hold-multi-audit-provenance",
+          "hold-multi-change-approval",
+          "hold-multi-regional-failover",
+          "hold-paraphrase-canary-rollout",
+          "hold-paraphrase-maintenance-window",
+          "hold-paraphrase-temporary-access",
+          "hold-semantic-backpressure",
+          "hold-semantic-cold-archive",
+          "hold-semantic-dashboard-identity",
+          "hold-term-bgp-reflector",
+          "hold-term-idempotency-key",
+          "hold-term-quorum"
+        ],
+        "resamples": 10000,
+        "seed": 20261213,
+        "undefined_relative_resamples": 0,
+        "undefined_relative_proportion": 0.0,
+        "relative_interval_defined_resamples": 10000,
+        "effects": {
+          "absolute": {
+            "lower_95": 0.09523809523809523,
+            "upper_95": 0.4761904761904762
+          },
+          "relative": {
+            "lower_95": 0.13333333333333333,
+            "upper_95": 1.2857142857142858
+          }
+        },
+        "interval_method": "empirical percentile; order statistics floor(0.025*(n-1)) and floor(0.975*(n-1)); undefined relative ratios omitted and counted",
+        "resampling_rng": "xorshift32; 32-bit unsigned state; indices selected by state modulo eligible query count"
+      },
+      "explicit_multi_document_complete_evidence_rate_at_5": {
+        "eligible_query_count": 3,
+        "eligible_query_ids": [
+          "hold-multi-audit-provenance",
+          "hold-multi-change-approval",
+          "hold-multi-regional-failover"
+        ],
+        "resamples": 10000,
+        "seed": 20261213,
+        "undefined_relative_resamples": 2994,
+        "undefined_relative_proportion": 0.2994,
+        "relative_interval_defined_resamples": 7006,
+        "effects": {
+          "absolute": {
+            "lower_95": 0.0,
+            "upper_95": 1.0
+          },
+          "relative": {
+            "lower_95": 0.0,
+            "upper_95": 2.0000000000000004
+          }
+        },
+        "interval_method": "empirical percentile; order statistics floor(0.025*(n-1)) and floor(0.975*(n-1)); undefined relative ratios omitted and counted",
+        "resampling_rng": "xorshift32; 32-bit unsigned state; indices selected by state modulo eligible query count"
+      },
+      "multi_document_recall_at_5": {
+        "eligible_query_count": 21,
+        "eligible_query_ids": [
+          "hold-ambiguous-canary",
+          "hold-ambiguous-lease",
+          "hold-ambiguous-mirror",
+          "hold-detail-request-timeout",
+          "hold-detail-sensor-cutoff",
+          "hold-detail-telemetry-window",
+          "hold-exact-pulse-threshold",
+          "hold-exact-rack-reserve",
+          "hold-exact-stream-identity",
+          "hold-multi-audit-provenance",
+          "hold-multi-change-approval",
+          "hold-multi-regional-failover",
+          "hold-paraphrase-canary-rollout",
+          "hold-paraphrase-maintenance-window",
+          "hold-paraphrase-temporary-access",
+          "hold-semantic-backpressure",
+          "hold-semantic-cold-archive",
+          "hold-semantic-dashboard-identity",
+          "hold-term-bgp-reflector",
+          "hold-term-idempotency-key",
+          "hold-term-quorum"
+        ],
+        "resamples": 10000,
+        "seed": 20261213,
+        "undefined_relative_resamples": 0,
+        "undefined_relative_proportion": 0.0,
+        "relative_interval_defined_resamples": 10000,
+        "effects": {
+          "absolute": {
+            "lower_95": 0.04761904761904756,
+            "upper_95": 0.26984126984126977
+          },
+          "relative": {
+            "lower_95": 0.05172413793103442,
+            "upper_95": 0.3863636363636363
+          }
+        },
+        "interval_method": "empirical percentile; order statistics floor(0.025*(n-1)) and floor(0.975*(n-1)); undefined relative ratios omitted and counted",
+        "resampling_rng": "xorshift32; 32-bit unsigned state; indices selected by state modulo eligible query count"
+      },
+      "answerable_success_rate_at_5": {
+        "eligible_query_count": 21,
+        "eligible_query_ids": [
+          "hold-ambiguous-canary",
+          "hold-ambiguous-lease",
+          "hold-ambiguous-mirror",
+          "hold-detail-request-timeout",
+          "hold-detail-sensor-cutoff",
+          "hold-detail-telemetry-window",
+          "hold-exact-pulse-threshold",
+          "hold-exact-rack-reserve",
+          "hold-exact-stream-identity",
+          "hold-multi-audit-provenance",
+          "hold-multi-change-approval",
+          "hold-multi-regional-failover",
+          "hold-paraphrase-canary-rollout",
+          "hold-paraphrase-maintenance-window",
+          "hold-paraphrase-temporary-access",
+          "hold-semantic-backpressure",
+          "hold-semantic-cold-archive",
+          "hold-semantic-dashboard-identity",
+          "hold-term-bgp-reflector",
+          "hold-term-idempotency-key",
+          "hold-term-quorum"
+        ],
+        "resamples": 10000,
+        "seed": 20261213,
+        "undefined_relative_resamples": 0,
+        "undefined_relative_proportion": 0.0,
+        "relative_interval_defined_resamples": 10000,
+        "effects": {
+          "absolute": {
+            "lower_95": 0.0,
+            "upper_95": 0.1428571428571429
+          },
+          "relative": {
+            "lower_95": 0.0,
+            "upper_95": 0.16666666666666674
+          }
+        },
+        "interval_method": "empirical percentile; order statistics floor(0.025*(n-1)) and floor(0.975*(n-1)); undefined relative ratios omitted and counted",
+        "resampling_rng": "xorshift32; 32-bit unsigned state; indices selected by state modulo eligible query count"
+      },
+      "partial_evidence_rate_at_5": {
+        "eligible_query_count": 21,
+        "eligible_query_ids": [
+          "hold-ambiguous-canary",
+          "hold-ambiguous-lease",
+          "hold-ambiguous-mirror",
+          "hold-detail-request-timeout",
+          "hold-detail-sensor-cutoff",
+          "hold-detail-telemetry-window",
+          "hold-exact-pulse-threshold",
+          "hold-exact-rack-reserve",
+          "hold-exact-stream-identity",
+          "hold-multi-audit-provenance",
+          "hold-multi-change-approval",
+          "hold-multi-regional-failover",
+          "hold-paraphrase-canary-rollout",
+          "hold-paraphrase-maintenance-window",
+          "hold-paraphrase-temporary-access",
+          "hold-semantic-backpressure",
+          "hold-semantic-cold-archive",
+          "hold-semantic-dashboard-identity",
+          "hold-term-bgp-reflector",
+          "hold-term-idempotency-key",
+          "hold-term-quorum"
+        ],
+        "resamples": 10000,
+        "seed": 20261213,
+        "undefined_relative_resamples": 0,
+        "undefined_relative_proportion": 0.0,
+        "relative_interval_defined_resamples": 10000,
+        "effects": {
+          "absolute": {
+            "lower_95": -0.4285714285714286,
+            "upper_95": -0.09523809523809523
+          },
+          "relative": {
+            "lower_95": -1.0,
+            "upper_95": -0.25
+          }
+        },
+        "interval_method": "empirical percentile; order statistics floor(0.025*(n-1)) and floor(0.975*(n-1)); undefined relative ratios omitted and counted",
+        "resampling_rng": "xorshift32; 32-bit unsigned state; indices selected by state modulo eligible query count"
+      }
+    },
+    "D": {
+      "complete_evidence_rate_at_5": {
+        "eligible_query_count": 21,
+        "eligible_query_ids": [
+          "hold-ambiguous-canary",
+          "hold-ambiguous-lease",
+          "hold-ambiguous-mirror",
+          "hold-detail-request-timeout",
+          "hold-detail-sensor-cutoff",
+          "hold-detail-telemetry-window",
+          "hold-exact-pulse-threshold",
+          "hold-exact-rack-reserve",
+          "hold-exact-stream-identity",
+          "hold-multi-audit-provenance",
+          "hold-multi-change-approval",
+          "hold-multi-regional-failover",
+          "hold-paraphrase-canary-rollout",
+          "hold-paraphrase-maintenance-window",
+          "hold-paraphrase-temporary-access",
+          "hold-semantic-backpressure",
+          "hold-semantic-cold-archive",
+          "hold-semantic-dashboard-identity",
+          "hold-term-bgp-reflector",
+          "hold-term-idempotency-key",
+          "hold-term-quorum"
+        ],
+        "resamples": 10000,
+        "seed": 20261213,
+        "undefined_relative_resamples": 0,
+        "undefined_relative_proportion": 0.0,
+        "relative_interval_defined_resamples": 10000,
+        "effects": {
+          "absolute": {
+            "lower_95": 0.04761904761904767,
+            "upper_95": 0.5238095238095238
+          },
+          "relative": {
+            "lower_95": 0.06666666666666658,
+            "upper_95": 1.3750000000000002
+          }
+        },
+        "interval_method": "empirical percentile; order statistics floor(0.025*(n-1)) and floor(0.975*(n-1)); undefined relative ratios omitted and counted",
+        "resampling_rng": "xorshift32; 32-bit unsigned state; indices selected by state modulo eligible query count"
+      },
+      "multi_document_complete_evidence_rate_at_5": {
+        "eligible_query_count": 21,
+        "eligible_query_ids": [
+          "hold-ambiguous-canary",
+          "hold-ambiguous-lease",
+          "hold-ambiguous-mirror",
+          "hold-detail-request-timeout",
+          "hold-detail-sensor-cutoff",
+          "hold-detail-telemetry-window",
+          "hold-exact-pulse-threshold",
+          "hold-exact-rack-reserve",
+          "hold-exact-stream-identity",
+          "hold-multi-audit-provenance",
+          "hold-multi-change-approval",
+          "hold-multi-regional-failover",
+          "hold-paraphrase-canary-rollout",
+          "hold-paraphrase-maintenance-window",
+          "hold-paraphrase-temporary-access",
+          "hold-semantic-backpressure",
+          "hold-semantic-cold-archive",
+          "hold-semantic-dashboard-identity",
+          "hold-term-bgp-reflector",
+          "hold-term-idempotency-key",
+          "hold-term-quorum"
+        ],
+        "resamples": 10000,
+        "seed": 20261213,
+        "undefined_relative_resamples": 0,
+        "undefined_relative_proportion": 0.0,
+        "relative_interval_defined_resamples": 10000,
+        "effects": {
+          "absolute": {
+            "lower_95": 0.04761904761904767,
+            "upper_95": 0.5238095238095238
+          },
+          "relative": {
+            "lower_95": 0.06666666666666658,
+            "upper_95": 1.3750000000000002
+          }
+        },
+        "interval_method": "empirical percentile; order statistics floor(0.025*(n-1)) and floor(0.975*(n-1)); undefined relative ratios omitted and counted",
+        "resampling_rng": "xorshift32; 32-bit unsigned state; indices selected by state modulo eligible query count"
+      },
+      "explicit_multi_document_complete_evidence_rate_at_5": {
+        "eligible_query_count": 3,
+        "eligible_query_ids": [
+          "hold-multi-audit-provenance",
+          "hold-multi-change-approval",
+          "hold-multi-regional-failover"
+        ],
+        "resamples": 10000,
+        "seed": 20261213,
+        "undefined_relative_resamples": 2994,
+        "undefined_relative_proportion": 0.2994,
+        "relative_interval_defined_resamples": 7006,
+        "effects": {
+          "absolute": {
+            "lower_95": 0.0,
+            "upper_95": 1.0
+          },
+          "relative": {
+            "lower_95": 0.0,
+            "upper_95": 2.0000000000000004
+          }
+        },
+        "interval_method": "empirical percentile; order statistics floor(0.025*(n-1)) and floor(0.975*(n-1)); undefined relative ratios omitted and counted",
+        "resampling_rng": "xorshift32; 32-bit unsigned state; indices selected by state modulo eligible query count"
+      },
+      "multi_document_recall_at_5": {
+        "eligible_query_count": 21,
+        "eligible_query_ids": [
+          "hold-ambiguous-canary",
+          "hold-ambiguous-lease",
+          "hold-ambiguous-mirror",
+          "hold-detail-request-timeout",
+          "hold-detail-sensor-cutoff",
+          "hold-detail-telemetry-window",
+          "hold-exact-pulse-threshold",
+          "hold-exact-rack-reserve",
+          "hold-exact-stream-identity",
+          "hold-multi-audit-provenance",
+          "hold-multi-change-approval",
+          "hold-multi-regional-failover",
+          "hold-paraphrase-canary-rollout",
+          "hold-paraphrase-maintenance-window",
+          "hold-paraphrase-temporary-access",
+          "hold-semantic-backpressure",
+          "hold-semantic-cold-archive",
+          "hold-semantic-dashboard-identity",
+          "hold-term-bgp-reflector",
+          "hold-term-idempotency-key",
+          "hold-term-quorum"
+        ],
+        "resamples": 10000,
+        "seed": 20261213,
+        "undefined_relative_resamples": 0,
+        "undefined_relative_proportion": 0.0,
+        "relative_interval_defined_resamples": 10000,
+        "effects": {
+          "absolute": {
+            "lower_95": 0.023809523809523725,
+            "upper_95": 0.2777777777777778
+          },
+          "relative": {
+            "lower_95": 0.02564102564102555,
+            "upper_95": 0.4090909090909092
+          }
+        },
+        "interval_method": "empirical percentile; order statistics floor(0.025*(n-1)) and floor(0.975*(n-1)); undefined relative ratios omitted and counted",
+        "resampling_rng": "xorshift32; 32-bit unsigned state; indices selected by state modulo eligible query count"
+      },
+      "answerable_success_rate_at_5": {
+        "eligible_query_count": 21,
+        "eligible_query_ids": [
+          "hold-ambiguous-canary",
+          "hold-ambiguous-lease",
+          "hold-ambiguous-mirror",
+          "hold-detail-request-timeout",
+          "hold-detail-sensor-cutoff",
+          "hold-detail-telemetry-window",
+          "hold-exact-pulse-threshold",
+          "hold-exact-rack-reserve",
+          "hold-exact-stream-identity",
+          "hold-multi-audit-provenance",
+          "hold-multi-change-approval",
+          "hold-multi-regional-failover",
+          "hold-paraphrase-canary-rollout",
+          "hold-paraphrase-maintenance-window",
+          "hold-paraphrase-temporary-access",
+          "hold-semantic-backpressure",
+          "hold-semantic-cold-archive",
+          "hold-semantic-dashboard-identity",
+          "hold-term-bgp-reflector",
+          "hold-term-idempotency-key",
+          "hold-term-quorum"
+        ],
+        "resamples": 10000,
+        "seed": 20261213,
+        "undefined_relative_resamples": 0,
+        "undefined_relative_proportion": 0.0,
+        "relative_interval_defined_resamples": 10000,
+        "effects": {
+          "absolute": {
+            "lower_95": 0.0,
+            "upper_95": 0.1428571428571429
+          },
+          "relative": {
+            "lower_95": 0.0,
+            "upper_95": 0.16666666666666674
+          }
+        },
+        "interval_method": "empirical percentile; order statistics floor(0.025*(n-1)) and floor(0.975*(n-1)); undefined relative ratios omitted and counted",
+        "resampling_rng": "xorshift32; 32-bit unsigned state; indices selected by state modulo eligible query count"
+      },
+      "partial_evidence_rate_at_5": {
+        "eligible_query_count": 21,
+        "eligible_query_ids": [
+          "hold-ambiguous-canary",
+          "hold-ambiguous-lease",
+          "hold-ambiguous-mirror",
+          "hold-detail-request-timeout",
+          "hold-detail-sensor-cutoff",
+          "hold-detail-telemetry-window",
+          "hold-exact-pulse-threshold",
+          "hold-exact-rack-reserve",
+          "hold-exact-stream-identity",
+          "hold-multi-audit-provenance",
+          "hold-multi-change-approval",
+          "hold-multi-regional-failover",
+          "hold-paraphrase-canary-rollout",
+          "hold-paraphrase-maintenance-window",
+          "hold-paraphrase-temporary-access",
+          "hold-semantic-backpressure",
+          "hold-semantic-cold-archive",
+          "hold-semantic-dashboard-identity",
+          "hold-term-bgp-reflector",
+          "hold-term-idempotency-key",
+          "hold-term-quorum"
+        ],
+        "resamples": 10000,
+        "seed": 20261213,
+        "undefined_relative_resamples": 0,
+        "undefined_relative_proportion": 0.0,
+        "relative_interval_defined_resamples": 10000,
+        "effects": {
+          "absolute": {
+            "lower_95": -0.47619047619047616,
+            "upper_95": 0.0
+          },
+          "relative": {
+            "lower_95": -1.0,
+            "upper_95": 0.0
+          }
+        },
+        "interval_method": "empirical percentile; order statistics floor(0.025*(n-1)) and floor(0.975*(n-1)); undefined relative ratios omitted and counted",
+        "resampling_rng": "xorshift32; 32-bit unsigned state; indices selected by state modulo eligible query count"
+      }
+    }
+  }
+}

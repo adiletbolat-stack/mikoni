@@ -85,6 +85,29 @@ The difference is explained by **different measurement subsets and aggregation**
 
 These findings are limited by the small synthetic benchmark, three unanswerable queries, shared topical structure, CPU-specific latency, and the fixed secondary split's prior exposure. Bootstrap intervals describe resampling uncertainty conditional on these queries; they do not repair independence limitations or establish broad deployment behavior. Instructor acceptance of the revised MissRate criterion remains unconfirmed.
 
+## Stage 6 — extended metric validation and academic audit
+
+The Stage 6 audit recalculated evidence completeness from the frozen query rankings rather than changing the evaluator or rerunning retrieval. The old `multi_document_completeness` label selected answerable queries with more than one relevant document; in v2 that is all 21 answerable queries per split. The reported 61.90%→90.48% development and 57.14%→85.71% secondary results therefore mean Complete Evidence Rate@5 over all answerable queries. The separate category-tagged `multi_document` subset has only three queries per split.
+
+| Split | D vs A Complete Evidence | Relative change | Paired relative 95% CI | Binary transitions: gain/loss | Leave-one-query-out relative range |
+|---|---|---:|---:|---:|---:|
+| Development | 13/21 → 19/21 | +46.15% | +12.50% to +111.11% | 6 / 0 | +38.46% to +50.00% |
+| Fixed secondary | 12/21 → 18/21 | +50.00% | +6.67% to +137.50% | 7 / 1 | +41.67% to +63.64% |
+
+Both point estimates exceed 30%, and every one-query omission does too. The paired bootstrap intervals nonetheless include relative effects below 30%, so Stage 6 does not establish a ≥30% population effect. The secondary D binary comparison's exploratory exact McNemar p-value is 0.0703; this tests discordant direction, not the 30% threshold. The explicit-category subset reaches 2/3→3/3 on development and 1/3→3/3 on secondary, but n=3 yields very broad intervals and is not a stable confirmation.
+
+No answerable query has more than five relevant labels; the complete-evidence ceiling is 100%. Development D misses two relevant pairs versus A's twelve; secondary D misses three versus ten. All configurations return documents for unanswerable queries, and none retrieves annotated hard negatives for the three unanswerables. There is no rejection mechanism, so false-acceptance and generated-answer hallucination rates cannot be calculated.
+
+The additional completeness assessment is a useful retrospective retrieval proxy: having every judged source available can support answers combining multiple notes, but does not show the generated response used them correctly. It is not independent of recall or the historical multi-document diagnostic on this data. No production user experience, answer quality, context-token cost, or user satisfaction was measured.
+
+The original assignment still asks for Precision@5, whose v1 and fixed-secondary ceilings remain below its 30% target. The revised MissRate target reaches its point criterion on both splits; the development historical CI lower bound is above 30%, while the fixed-secondary D CI (18.18%–100%) is not. The instructor has not confirmed that the revised engineering target satisfies the academic requirement. No grade is inferred.
+
+Stage 6 latency review confirmed that historical paired summaries are available but raw per-query timing vectors are not. The A/B displayed aggregate discrepancy is explained by unpaired summaries versus the paired estimator, without changing the original latency thresholds or pass result. Python 3.12.4 was restored to its previously authorized per-user path and the requested verification suite passed. A new timing-only run was not performed because preflight found 689,516 KiB free memory, below the prior comparable process peak of 2,042,167,296 bytes; the run was stopped before model load. There are no new raw latency observations. Full Stage 6 analysis and limitations are recorded in [`ADVANCED_RAG_EXTENDED_METRIC_VALIDATION.md`](ADVANCED_RAG_EXTENDED_METRIC_VALIDATION.md), [`ADVANCED_RAG_ACCEPTANCE_AUDIT.md`](ADVANCED_RAG_ACCEPTANCE_AUDIT.md), and [`ADVANCED_RAG_LATENCY_VALIDATION.md`](ADVANCED_RAG_LATENCY_VALIDATION.md).
+
+### Stage 6 execution verification
+
+The Stage 6 synthetic tests passed (**13 passed**) and the full project suite passed (**224 passed, 1 skipped**). Python syntax compilation passed for benchmarks, tests, and the main application modules. `build_dataset.py --check` confirmed the deterministic benchmark source, `pip check` found no broken requirements, all 67 Advanced RAG JSON files parsed, and corpus/query plus frozen A–D configuration hashes matched their recorded identities. The v1 fingerprint test is included in the passing full suite. `git diff --check` passed; its only output was Git's LF-to-CRLF normalization notices for two edited Markdown files. No retrieval settings, production databases, Voice Loop code, benchmark labels, historical result artifacts, or dependencies changed.
+
 ## Final automated verification
 
 Checks run for this Stage 5 completion (not carried forward from earlier stages):

@@ -1,0 +1,24 @@
+{
+  "cutoff": 5,
+  "precision_at_5": "macro over all queries; per query relevant Top-5 unique documents divided by fixed 5 slots, including unanswerables as zero",
+  "recall_at_5": "macro over answerable queries only; per query relevant Top-5 divided by all judged relevant documents",
+  "micro_recall_at_5": "total relevant Top-5 hits divided by total relevant pairs across answerable queries",
+  "mrr_at_5": "macro over answerable queries only; reciprocal rank of first relevant Top-5 document, zero when none is found",
+  "miss_rate_at_5": "1 - macro Recall@5; undesirable metric, not the same as no-hit failure rate",
+  "complete_evidence_rate_at_5": "among all answerable queries, proportion whose unique retrieved Top-5 contains every judged relevant document",
+  "multi_document_complete_evidence_rate_at_5": "same all-relevant-documents criterion on answerable queries with more than one relevant judgment",
+  "explicit_multi_document_category": "subset tagged category=multi_document, reported separately from relevance-count-defined multi-document subset",
+  "multi_document_recall_at_5": "macro per-query Recall@5 on relevance-count-defined multi-document subset",
+  "answerable_success_rate_at_5": "proportion of answerable queries with at least one relevant Top-5 document",
+  "partial_evidence_rate_at_5": "proportion of answerable queries with at least one but not all judged relevant documents in Top-5",
+  "answerable_failure_rate_at_5": "1 - Answerable Success Rate@5; derived diagnostic",
+  "unanswerable_policy": "unanswerables excluded from recall, MRR, evidence-completeness and answerable-success denominators; included in Precision's five-slot denominator; no rejection threshold exists",
+  "duplicate_policy": "duplicate IDs within retrieved Top-5 or relevance annotations are rejected",
+  "bootstrap": {
+    "resamples": 10000,
+    "seed": 20261213,
+    "unit": "paired eligible query IDs",
+    "interval": "empirical percentile",
+    "resampling_rng": "xorshift32; 32-bit unsigned state; indices selected by state modulo eligible query count"
+  }
+}
