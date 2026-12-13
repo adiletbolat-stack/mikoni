@@ -1,0 +1,4365 @@
+{
+  "benchmark": "advanced_rag_v2",
+  "stage": "5",
+  "split": "heldout_evaluation",
+  "created_utc": "20261213T131136638449Z",
+  "protocol": {
+    "predefined_primary_comparison": "D-cross-encoder-R20 vs original baseline",
+    "quality_primary_metric": "answerable macro MissRate@5 = 1 - Recall@5",
+    "target_relative_miss_rate_reduction": 0.3,
+    "quality_guardrails": {
+      "precision_at_5_min": 0.34166666666666673,
+      "mrr_at_5_min": 0.9047619047619048
+    },
+    "latency_guardrails": {
+      "median_relative_increase_max": 0.1,
+      "p95_relative_increase_max": 0.2
+    },
+    "bootstrap_resamples": 10000,
+    "bootstrap_seed": 20261213,
+    "alternating_order": true,
+    "round_count": 5,
+    "secondary_split_records_only_decoded": true,
+    "production_data_used": false
+  },
+  "dataset": {
+    "corpus_sha256": "b2da458343752ca423551bc18177c190c56eec77ce342ad099a54f2bf511518d",
+    "queries_and_judgments_sha256": "025d7cc2c8d6b145ff9b3a9968f5ac4cc4d122a7c6f85ee829123170348a1371",
+    "secondary_document_count": 57,
+    "secondary_query_count": 24,
+    "secondary_relevant_pair_count": 51
+  },
+  "historical_baseline_verification": {
+    "artifact_paths": [
+      "benchmarks/advanced_rag_v2/results/baseline_heldout_run1.json",
+      "benchmarks/advanced_rag_v2/results/baseline_heldout_run2.json",
+      "benchmarks/advanced_rag_v2/results/baseline_heldout_run3.json",
+      "benchmarks/advanced_rag_v2/results/baseline_heldout_stage3_1_verification.json"
+    ],
+    "sha256": {
+      "baseline_heldout_run1.json": "6004419EBFD7685280011646B32F2CC6DF2DEC1934D2BB20E999F618AB9CE907",
+      "baseline_heldout_run2.json": "6665CAB3CF4C7763F365A514FBAB7A3504F1B15BAD95F3DC283E7C014B3AC5C8",
+      "baseline_heldout_run3.json": "995A3F08E69E5CC93B34847A328C0305037AF9E6053ECCABEF2BA1F44D646B62",
+      "baseline_heldout_stage3_1_verification.json": "D947C18D9D4CF6383503FE9FE5B56815181F125BE7B128C7E7C0726D68E58CAA"
+    },
+    "all_rankings_identical": true,
+    "metrics": {
+      "k": 5,
+      "query_count": 24,
+      "answerable_query_count": 21,
+      "no_relevant_query_count": 3,
+      "relevant_pair_count": 51,
+      "retrieved_relevant_count": 41,
+      "precision_denominator": 120,
+      "precision_at_5": 0.34166666666666673,
+      "recall_at_5": 0.8015873015873015,
+      "mrr_at_5": 0.9047619047619048
+    }
+  },
+  "configurations": {
+    "C": {
+      "path": "benchmarks/advanced_rag_v2/configs/stage5_frozen_cross_encoder_top10.json",
+      "sha256": "C7E3672796A501DAD0C1599C43535ADF781ECEE3BBEF7C733DB583FCB52C0138",
+      "config": {
+        "schema_version": 1,
+        "stage": "5",
+        "split": "heldout_evaluation",
+        "candidate_generator": "original hybrid baseline",
+        "retrieval_config": {
+          "name": "v2-baseline",
+          "description": "Unmodified hybrid retrieval defaults; vectors are enabled only for this isolated evaluation.",
+          "rrf_weights": {
+            "structured": 1.5,
+            "fts5": 1.0,
+            "vector": 0.8
+          },
+          "rrf_k": 60,
+          "max_cosine_distance": null,
+          "allow_uncalibrated_vectors": true,
+          "rerank_coverage_weight": 0.02,
+          "query_expansion_enabled": false
+        },
+        "model": {
+          "repo_id": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+          "revision": "1427fd652930e4ba29e8149678df786c240d8825",
+          "device": "cpu"
+        },
+        "input": {
+          "document_text": "stripped title + two newlines + stripped body; body only if title empty",
+          "max_length": 512,
+          "truncation": "longest_first",
+          "batch_size": 8,
+          "candidate_identity_deduplication": "first candidate_id occurrence before shortlist"
+        },
+        "ranking": {
+          "score": "raw finite scalar model logit; descending",
+          "tie_break": [
+            "rrf_score_desc",
+            "candidate_id_asc"
+          ],
+          "returned_depth": 5
+        },
+        "model_loading": {
+          "local_files_only": true,
+          "trust_remote_code": false,
+          "use_safetensors": true
+        },
+        "implementation_sha256": {
+          "benchmarks/advanced_rag_v2/stage5_secondary_evaluation.py": "1CA10A99BFBB8656C175E784EAFE487C6E9906AF3A1DD0BA56384CB946DE7794",
+          "benchmarks/advanced_rag_v2/cross_encoder_reranker.py": "0144C0A236717434FA90CE6FE56C50A509E73DBBF3067486749453882F5BECB5",
+          "benchmarks/advanced_rag_v2/stage4_cross_encoder_experiments.py": "0BE64D4C95CDB3F8DF92462CD99F0F30500B7A8C7AFFD19E14BCA69073273DC3",
+          "benchmarks/advanced_rag_v2/stage4_experiments.py": "0FFB28AC54E766D487FE1B323B7106CFB2594605617ADE263764D9127796A139",
+          "benchmarks/advanced_rag_v2/evaluate.py": "C1700443032978CEE573CC872F6EA16DE99CD644FF76A27AE6FEA7877FA4D2D9",
+          "mikoni_retrieval.py": "43C8F970C1E91405BBCD4C954D5353E60DD31347296E6852C480CA7AB9F21EC8"
+        },
+        "config_id": "stage5-cross-encoder-top10-v1",
+        "candidate_depth": 10,
+        "research_role": "secondary comparative analysis"
+      }
+    },
+    "D": {
+      "path": "benchmarks/advanced_rag_v2/configs/stage5_frozen_cross_encoder_top20.json",
+      "sha256": "304EC9A2434058CF6D459576B97FF370CB147491EA07EB61ABDC3EBD79E6164A",
+      "config": {
+        "schema_version": 1,
+        "stage": "5",
+        "split": "heldout_evaluation",
+        "candidate_generator": "original hybrid baseline",
+        "retrieval_config": {
+          "name": "v2-baseline",
+          "description": "Unmodified hybrid retrieval defaults; vectors are enabled only for this isolated evaluation.",
+          "rrf_weights": {
+            "structured": 1.5,
+            "fts5": 1.0,
+            "vector": 0.8
+          },
+          "rrf_k": 60,
+          "max_cosine_distance": null,
+          "allow_uncalibrated_vectors": true,
+          "rerank_coverage_weight": 0.02,
+          "query_expansion_enabled": false
+        },
+        "model": {
+          "repo_id": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+          "revision": "1427fd652930e4ba29e8149678df786c240d8825",
+          "device": "cpu"
+        },
+        "input": {
+          "document_text": "stripped title + two newlines + stripped body; body only if title empty",
+          "max_length": 512,
+          "truncation": "longest_first",
+          "batch_size": 8,
+          "candidate_identity_deduplication": "first candidate_id occurrence before shortlist"
+        },
+        "ranking": {
+          "score": "raw finite scalar model logit; descending",
+          "tie_break": [
+            "rrf_score_desc",
+            "candidate_id_asc"
+          ],
+          "returned_depth": 5
+        },
+        "model_loading": {
+          "local_files_only": true,
+          "trust_remote_code": false,
+          "use_safetensors": true
+        },
+        "implementation_sha256": {
+          "benchmarks/advanced_rag_v2/stage5_secondary_evaluation.py": "1CA10A99BFBB8656C175E784EAFE487C6E9906AF3A1DD0BA56384CB946DE7794",
+          "benchmarks/advanced_rag_v2/cross_encoder_reranker.py": "0144C0A236717434FA90CE6FE56C50A509E73DBBF3067486749453882F5BECB5",
+          "benchmarks/advanced_rag_v2/stage4_cross_encoder_experiments.py": "0BE64D4C95CDB3F8DF92462CD99F0F30500B7A8C7AFFD19E14BCA69073273DC3",
+          "benchmarks/advanced_rag_v2/stage4_experiments.py": "0FFB28AC54E766D487FE1B323B7106CFB2594605617ADE263764D9127796A139",
+          "benchmarks/advanced_rag_v2/evaluate.py": "C1700443032978CEE573CC872F6EA16DE99CD644FF76A27AE6FEA7877FA4D2D9",
+          "mikoni_retrieval.py": "43C8F970C1E91405BBCD4C954D5353E60DD31347296E6852C480CA7AB9F21EC8"
+        },
+        "config_id": "stage5-cross-encoder-top20-v1",
+        "candidate_depth": 20,
+        "research_role": "predefined primary research comparison"
+      }
+    },
+    "A": {
+      "path": "benchmarks/advanced_rag_v2/configs/baseline.json",
+      "sha256": "11BFFD9B3F32ED4AE12EBE9E182B29AA0AB37931A2DF57377BFD1A1EB1A7B697"
+    },
+    "B": {
+      "path": "benchmarks/advanced_rag_v2/configs/stage4_frozen_development_candidate.json",
+      "sha256": "F90CA699CCEC67DE1BD7822524A64A1461922ADD01B5574A9A606DB680C6A8F6"
+    }
+  },
+  "model": {
+    "repo_id": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+    "revision": "1427fd652930e4ba29e8149678df786c240d8825",
+    "device": "cpu",
+    "batch_size": 8,
+    "max_length": 512,
+    "local_files_only": true
+  },
+  "candidate_coverage": {
+    "candidate_depth_observed_min": 32,
+    "candidate_depth_observed_max": 42,
+    "relevant_pairs_covered": 50,
+    "relevant_pairs_total": 51,
+    "relevant_pair_coverage": 0.9803921568627451,
+    "answerable_queries_with_all_relevant_candidates": 20,
+    "answerable_query_count": 21,
+    "answerable_query_coverage_rate": 0.9523809523809523,
+    "scope": "original baseline candidate set, before reranking; shared by A-D"
+  },
+  "resource_consumption": {
+    "cross_encoder_cold_initialization_ms": 11171.030199999223,
+    "process_working_set_before_model_bytes": 220139520,
+    "process_working_set_after_model_bytes": 1155686400,
+    "process_working_set_peak_bytes": 2042167296,
+    "process_working_set_note": "Process-wide Windows working set includes Python, embedding provider and libraries.",
+    "secondary_corpus_document_indexing_embedding_vector_index_ms": 3871.2118999974336,
+    "embedding_ms": 1343.6094999997295,
+    "vector_index_ms": 82.3071999984677,
+    "cpu_threads": 4,
+    "model_parameters": 117641089,
+    "model_local_snapshot": "C:\\Users\\Acer\\.cache\\huggingface\\hub\\models--cross-encoder--mmarco-mMiniLMv2-L12-H384-v1\\snapshots\\1427fd652930e4ba29e8149678df786c240d8825",
+    "model_files": {
+      "config.json": {
+        "bytes": 891,
+        "sha256": "CC2CFE51AA3FD759D21D21ACF5DFD6994AA67A3C9210636D22E143699D336C77"
+      },
+      "model.safetensors": {
+        "bytes": 470592698,
+        "sha256": "5DAECA2481A76B5976A2BDC32F0A78532B6716DA4F8CD3FF59460EF8D2F359B4"
+      },
+      "tokenizer.json": {
+        "bytes": 17082660,
+        "sha256": "62C24CDC13D4C9952D63718D6C9FA4C287974249E16B7ADE6D5A85E7BBB75626"
+      },
+      "tokenizer_config.json": {
+        "bytes": 435,
+        "sha256": "E7FBFBFA6347B4E414C1CEE50D142E2C2F9A895DAD68B068AE83A8B564C3837E"
+      },
+      "special_tokens_map.json": {
+        "bytes": 239,
+        "sha256": "378EB3BF733EB16E65792D7E3FDA5B8A4631387CA04D2015199C4D4F22AE554D"
+      },
+      "sentencepiece.bpe.model": {
+        "bytes": 5069051,
+        "sha256": "CFC8146ABE2A0488E9E2A0C56DE7952F7C11AB059ECA145A0A727AFCE0DB2865"
+      }
+    },
+    "truncation": {
+      "pair_count": 480,
+      "truncated_pair_count": 0,
+      "maximum_untruncated_tokens": 97,
+      "max_length": 512
+    }
+  },
+  "results": [
+    {
+      "config_id": "A-original-baseline",
+      "scenario": "A-original-baseline",
+      "metrics": {
+        "k": 5,
+        "query_count": 24,
+        "answerable_query_count": 21,
+        "no_relevant_query_count": 3,
+        "relevant_pair_count": 51,
+        "retrieved_relevant_count": 41,
+        "precision_denominator": 120,
+        "precision_at_5": 0.34166666666666673,
+        "recall_at_5": 0.8015873015873015,
+        "mrr_at_5": 0.9047619047619048,
+        "miss_rate_at_5": 0.19841269841269848,
+        "complete_answerable_query_rate": 0.5714285714285714,
+        "multi_document_completeness": 0.5714285714285714,
+        "answerable_query_failure_rate": 0.047619047619047616,
+        "unanswerable_query_count": 3,
+        "unanswerable_empty_result_count": 0,
+        "unanswerable_hard_negative_hit_count": 0,
+        "relative_miss_rate_reduction": 0.0,
+        "target_30_percent_met": false
+      },
+      "delta_vs_baseline": {
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr_at_5": 0.0,
+        "miss_rate_reduction": 0.0
+      },
+      "query_changes_vs_baseline": {
+        "improved": 0,
+        "degraded": 0,
+        "unchanged": 21,
+        "top5_ranking_changed": 0
+      },
+      "query_level_results": [
+        {
+          "category": "ambiguous",
+          "channel_counts": {
+            "fts5": 17,
+            "structured": 0,
+            "vector": 30
+          },
+          "hard_negative_document_ids": [
+            "hold-decoy-canary-alarm",
+            "hold-decoy-timeout-batch"
+          ],
+          "precision_at_5": 0.0,
+          "query": "Project context: What does the Meridian canary monitor?",
+          "query_id": "hold-ambiguous-canary",
+          "ranked_document_ids": [
+            "hold-ambiguous-mirror-e1",
+            "hold-semantic-dashboard-identity-e1",
+            "hold-term-bgp-reflector-e1",
+            "hold-exact-pulse-threshold-e2",
+            "hold-decoy-canary-alarm-copy"
+          ],
+          "recall_at_5": 0.0,
+          "reciprocal_rank_at_5": 0.0,
+          "relevant_document_ids": [
+            "hold-ambiguous-canary-e1",
+            "hold-ambiguous-canary-e2"
+          ],
+          "relevant_ranks": [],
+          "retrieval_time_ms": 192.18630000250414,
+          "retrieved_relevant_document_ids": [],
+          "split": "heldout_evaluation",
+          "topic_id": "hold-ambiguous-canary"
+        },
+        {
+          "category": "ambiguous",
+          "channel_counts": {
+            "fts5": 13,
+            "structured": 0,
+            "vector": 30
+          },
+          "hard_negative_document_ids": [
+            "hold-decoy-route-lease",
+            "hold-decoy-timeout-batch"
+          ],
+          "precision_at_5": 0.4,
+          "query": "Project context: How long is the Meridian lease?",
+          "query_id": "hold-ambiguous-lease",
+          "ranked_document_ids": [
+            "hold-semantic-cold-archive-e1",
+            "hold-ambiguous-lease-e3",
+            "hold-semantic-dashboard-identity-e1",
+            "hold-semantic-dashboard-identity-e2",
+            "hold-ambiguous-lease-e2"
+          ],
+          "recall_at_5": 0.6666666666666666,
+          "reciprocal_rank_at_5": 0.5,
+          "relevant_document_ids": [
+            "hold-ambiguous-lease-e1",
+            "hold-ambiguous-lease-e2",
+            "hold-ambiguous-lease-e3"
+          ],
+          "relevant_ranks": [
+            2,
+            5
+          ],
+          "retrieval_time_ms": 127.87219998426735,
+          "retrieved_relevant_document_ids": [
+            "hold-ambiguous-lease-e3",
+            "hold-ambiguous-lease-e2"
+          ],
+          "split": "heldout_evaluation",
+          "topic_id": "hold-ambiguous-lease"
+        },
+        {
+          "category": "ambiguous",
+          "channel_counts": {
+            "fts5": 11,
+            "structured": 0,
+            "vector": 30
+          },
+          "hard_negative_document_ids": [
+            "hold-decoy-route-lease",
+            "hold-decoy-canary-alarm"
+          ],
+          "precision_at_5": 0.2,
+          "query": "Project context: What does the mirror do in the Meridian project?",
+          "query_id": "hold-ambiguous-mirror",
+          "ranked_document_ids": [
+            "hold-ambiguous-mirror-e1",
+            "hold-semantic-dashboard-identity-e2",
+            "hold-semantic-dashboard-identity-e1",
+            "hold-term-bgp-reflector-e1",
+            "hold-semantic-backpressure-e1"
+          ],
+          "recall_at_5": 0.5,
+          "reciprocal_rank_at_5": 1.0,
+          "relevant_document_ids": [
+            "hold-ambiguous-mirror-e1",
+            "hold-ambiguous-mirror-e2"
+          ],
+          "relevant_ranks": [
+            1
+          ],
+          "retrieval_time_ms": 118.88829999952577,
+          "retrieved_relevant_document_ids": [
+            "hold-ambiguous-mirror-e1"
+          ],
+          "split": "heldout_evaluation",
+          "topic_id": "hold-ambiguous-mirror"
+        },
+        {
+          "category": "specific_detail",
+          "channel_counts": {
+            "fts5": 23,
+            "structured": 0,
+            "vector": 30
+          },
+          "hard_negative_document_ids": [
+            "hold-decoy-timeout-batch",
+            "hold-decoy-quorum-ack"
+          ],
+          "precision_at_5": 0.4,
+          "query": "Project context: What is Meridian harbor-api's exact upstream timeout before it returns a retryable gateway error?",
+          "query_id": "hold-detail-request-timeout",
+          "ranked_document_ids": [
+            "hold-detail-request-timeout-e1",
+            "hold-detail-request-timeout-e2",
+            "hold-decoy-timeout-batch",
+            "hold-ambiguous-canary-e1",
+            "hold-ambiguous-canary-e2"
+          ],
+          "recall_at_5": 1.0,
+          "reciprocal_rank_at_5": 1.0,
+          "relevant_document_ids": [
+            "hold-detail-request-timeout-e1",
+            "hold-detail-request-timeout-e2"
+          ],
+          "relevant_ranks": [
+            1,
+            2
+          ],
+          "retrieval_time_ms": 192.22050000098534,
+          "retrieved_relevant_document_ids": [
+            "hold-detail-request-timeout-e1",
+            "hold-detail-request-timeout-e2"
+          ],
+          "split": "heldout_evaluation",
+          "topic_id": "hold-detail-request-timeout"
+        },
+        {
+          "category": "specific_detail",
+          "channel_counts": {
+            "fts5": 23,
+            "structured": 0,
+            "vector": 30
+          },
+          "hard_negative_document_ids": [
+            "hold-decoy-canary-alarm"
+          ],
+          "precision_at_5": 0.6,
+          "query": "Project context: At what battery level does Meridian mark a DockSense sensor as low-power, and when is its next report due?",
+          "query_id": "hold-detail-sensor-cutoff",
+          "ranked_document_ids": [
+            "hold-detail-sensor-cutoff-e1",
+            "hold-detail-sensor-cutoff-e3",
+            "hold-ambiguous-canary-e2",
+            "hold-detail-sensor-cutoff-e2",
+            "hold-exact-rack-reserve-e2"
+          ],
+          "recall_at_5": 1.0,
+          "reciprocal_rank_at_5": 1.0,
+          "relevant_document_ids": [
+            "hold-detail-sensor-cutoff-e1",
+            "hold-detail-sensor-cutoff-e2",
+            "hold-detail-sensor-cutoff-e3"
+          ],
+          "relevant_ranks": [
+            1,
+            2,
+            4
+          ],
+          "retrieval_time_ms": 334.7070000017993,
+          "retrieved_relevant_document_ids": [
+            "hold-detail-sensor-cutoff-e1",
+            "hold-detail-sensor-cutoff-e3",
+            "hold-detail-sensor-cutoff-e2"
+          ],
+          "split": "heldout_evaluation",
+          "topic_id": "hold-detail-sensor-cutoff"
+        },
+        {
+          "category": "specific_detail",
+          "channel_counts": {
+            "fts5": 27,
+            "structured": 0,
+            "vector": 30
+          },
+          "hard_negative_document_ids": [
+            "hold-decoy-timeout-batch"
+          ],
+          "precision_at_5": 0.4,
+          "query": "Project context: How many days of Meridian harbor telemetry remain in the online query tier before archival?",
+          "query_id": "hold-detail-telemetry-window",
+          "ranked_document_ids": [
+            "hold-detail-telemetry-window-e1",
+            "hold-semantic-cold-archive-e1",
+            "hold-semantic-cold-archive-e2",
+            "hold-semantic-dashboard-identity-e1",
+            "hold-detail-telemetry-window-e2"
+          ],
+          "recall_at_5": 1.0,
+          "reciprocal_rank_at_5": 1.0,
+          "relevant_document_ids": [
+            "hold-detail-telemetry-window-e1",
+            "hold-detail-telemetry-window-e2"
+          ],
+          "relevant_ranks": [
+            1,
+            5
+          ],
+          "retrieval_time_ms": 219.81270000105724,
+          "retrieved_relevant_document_ids": [
+            "hold-detail-telemetry-window-e1",
+            "hold-detail-telemetry-window-e2"
+          ],
+          "split": "heldout_evaluation",
+          "topic_id": "hold-detail-telemetry-window"
+        },
+        {
+          "category": "exact_match",
+          "channel_counts": {
+            "fts5": 15,
+            "structured": 0,
+            "vector": 30
+          },
+          "hard_negative_document_ids": [
+            "hold-decoy-timeout-batch",
+            "hold-decoy-canary-alarm"
+          ],
+          "precision_at_5": 0.6,
+          "query": "Project context: For Meridian PulseWatch, what exact rate triggers incident PULSE-442, and over what interval?",
+          "query_id": "hold-exact-pulse-threshold",
+          "ranked_document_ids": [
+            "hold-exact-pulse-threshold-e2",
+            "hold-exact-pulse-threshold-e3",
+            "hold-exact-pulse-threshold-e1",
+            "hold-semantic-cold-archive-e1",
+            "hold-semantic-dashboard-identity-e1"
+          ],
+          "recall_at_5": 1.0,
+          "reciprocal_rank_at_5": 1.0,
+          "relevant_document_ids": [
+            "hold-exact-pulse-threshold-e1",
+            "hold-exact-pulse-threshold-e2",
+            "hold-exact-pulse-threshold-e3"
+          ],
+          "relevant_ranks": [
+            1,
+            2,
+            3
+          ],
+          "retrieval_time_ms": 177.9765000101179,
+          "retrieved_relevant_document_ids": [
+            "hold-exact-pulse-threshold-e2",
+            "hold-exact-pulse-threshold-e3",
+            "hold-exact-pulse-threshold-e1"
+          ],
+          "split": "heldout_evaluation",
+          "topic_id": "hold-exact-pulse-threshold"
+        },
+        {
+          "category": "exact_match",
+          "channel_counts": {
+            "fts5": 22,
+            "structured": 0,
+            "vector": 30
+          },
+          "hard_negative_document_ids": [
+            "hold-decoy-timeout-batch"
+          ],
+          "precision_at_5": 0.4,
+          "query": "Project context: How many spare nodes does Meridian reserve for the DockSense ingestion rack, and where is that reserve recorded?",
+          "query_id": "hold-exact-rack-reserve",
+          "ranked_document_ids": [
+            "hold-exact-rack-reserve-e2",
+            "hold-exact-rack-reserve-e1",
+            "hold-semantic-cold-archive-e1",
+            "hold-detail-sensor-cutoff-e1",
+            "hold-paraphrase-maintenance-window-e2"
+          ],
+          "recall_at_5": 1.0,
+          "reciprocal_rank_at_5": 1.0,
+          "relevant_document_ids": [
+            "hold-exact-rack-reserve-e1",
+            "hold-exact-rack-reserve-e2"
+          ],
+          "relevant_ranks": [
+            1,
+            2
+          ],
+          "retrieval_time_ms": 213.0163999972865,
+          "retrieved_relevant_document_ids": [
+            "hold-exact-rack-reserve-e2",
+            "hold-exact-rack-reserve-e1"
+          ],
+          "split": "heldout_evaluation",
+          "topic_id": "hold-exact-rack-reserve"
+        },
+        {
+          "category": "exact_match",
+          "channel_counts": {
+            "fts5": 18,
+            "structured": 0,
+            "vector": 30
+          },
+          "hard_negative_document_ids": [
+            "hold-decoy-quorum-ack"
+          ],
+          "precision_at_5": 0.4,
+          "query": "Project context: What Meridian telemetry source is assigned stream ID M-STREAM-208, and which event field is its deduplication key?",
+          "query_id": "hold-exact-stream-identity",
+          "ranked_document_ids": [
+            "hold-exact-stream-identity-e1",
+            "hold-exact-stream-identity-e2",
+            "hold-semantic-cold-archive-e1",
+            "hold-multi-regional-failover-e3",
+            "hold-semantic-dashboard-identity-e1"
+          ],
+          "recall_at_5": 1.0,
+          "reciprocal_rank_at_5": 1.0,
+          "relevant_document_ids": [
+            "hold-exact-stream-identity-e1",
+            "hold-exact-stream-identity-e2"
+          ],
+          "relevant_ranks": [
+            1,
+            2
+          ],
+          "retrieval_time_ms": 166.1168999853544,
+          "retrieved_relevant_document_ids": [
+            "hold-exact-stream-identity-e1",
+            "hold-exact-stream-identity-e2"
+          ],
+          "split": "heldout_evaluation",
+          "topic_id": "hold-exact-stream-identity"
+        },
+        {
+          "category": "multi_document",
+          "channel_counts": {
+            "fts5": 21,
+            "structured": 0,
+            "vector": 30
+          },
+          "hard_negative_document_ids": [
+            "hold-decoy-timeout-batch"
+          ],
+          "precision_at_5": 0.4,
+          "query": "Project context: How can an auditor trace a Meridian harbor-api policy decision back to its source, approver, and deployed version?",
+          "query_id": "hold-multi-audit-provenance",
+          "ranked_document_ids": [
+            "hold-multi-audit-provenance-e3",
+            "hold-multi-audit-provenance-e1",
+            "hold-ambiguous-canary-e1",
+            "hold-semantic-dashboard-identity-e1",
+            "hold-ambiguous-canary-e2"
+          ],
+          "recall_at_5": 0.6666666666666666,
+          "reciprocal_rank_at_5": 1.0,
+          "relevant_document_ids": [
+            "hold-multi-audit-provenance-e1",
+            "hold-multi-audit-provenance-e2",
+            "hold-multi-audit-provenance-e3"
+          ],
+          "relevant_ranks": [
+            1,
+            2
+          ],
+          "retrieval_time_ms": 171.36219999520108,
+          "retrieved_relevant_document_ids": [
+            "hold-multi-audit-provenance-e3",
+            "hold-multi-audit-provenance-e1"
+          ],
+          "split": "heldout_evaluation",
+          "topic_id": "hold-multi-audit-provenance"
+        },
+        {
+          "category": "multi_document",
+          "channel_counts": {
+            "fts5": 16,
+            "structured": 0,
+            "vector": 30
+          },
+          "hard_negative_document_ids": [
+            "hold-decoy-canary-alarm",
+            "hold-decoy-route-lease"
+          ],
+          "precision_at_5": 0.6,
+          "query": "Project context: Which approvals and evidence are required before Meridian changes berth-allocation policy in production?",
+          "query_id": "hold-multi-change-approval",
+          "ranked_document_ids": [
+            "hold-multi-change-approval-e1",
+            "hold-multi-change-approval-e2",
+            "hold-multi-change-approval-e3",
+            "hold-semantic-dashboard-identity-e2",
+            "hold-semantic-dashboard-identity-e1"
+          ],
+          "recall_at_5": 1.0,
+          "reciprocal_rank_at_5": 1.0,
+          "relevant_document_ids": [
+            "hold-multi-change-approval-e1",
+            "hold-multi-change-approval-e2",
+            "hold-multi-change-approval-e3"
+          ],
+          "relevant_ranks": [
+            1,
+            2,
+            3
+          ],
+          "retrieval_time_ms": 148.25759999803267,
+          "retrieved_relevant_document_ids": [
+            "hold-multi-change-approval-e1",
+            "hold-multi-change-approval-e2",
+            "hold-multi-change-approval-e3"
+          ],
+          "split": "heldout_evaluation",
+          "topic_id": "hold-multi-change-approval"
+        },
+        {
+          "category": "multi_document",
+          "channel_counts": {
+            "fts5": 28,
+            "structured": 0,
+            "vector": 30
+          },
+          "hard_negative_document_ids": [
+            "hold-decoy-route-lease",
+            "hold-decoy-timeout-batch"
+          ],
+          "precision_at_5": 0.4,
+          "query": "Project context: What must Meridian verify before moving harbor telemetry from the east region to the west region?",
+          "query_id": "hold-multi-regional-failover",
+          "ranked_document_ids": [
+            "hold-multi-regional-failover-e3",
+            "hold-semantic-cold-archive-e1",
+            "hold-semantic-dashboard-identity-e1",
+            "hold-detail-telemetry-window-e1",
+            "hold-multi-regional-failover-e2"
+          ],
+          "recall_at_5": 0.6666666666666666,
+          "reciprocal_rank_at_5": 1.0,
+          "relevant_document_ids": [
+            "hold-multi-regional-failover-e1",
+            "hold-multi-regional-failover-e2",
+            "hold-multi-regional-failover-e3"
+          ],
+          "relevant_ranks": [
+            1,
+            5
+          ],
+          "retrieval_time_ms": 176.44209999707527,
+          "retrieved_relevant_document_ids": [
+            "hold-multi-regional-failover-e3",
+            "hold-multi-regional-failover-e2"
+          ],
+          "split": "heldout_evaluation",
+          "topic_id": "hold-multi-regional-failover"
+        },
+        {
+          "category": "paraphrase",
+          "channel_counts": {
+            "fts5": 23,
+            "structured": 0,
+            "vector": 30
+          },
+          "hard_negative_document_ids": [
+            "hold-decoy-canary-alarm",
+            "hold-decoy-canary-alarm-copy"
+          ],
+          "precision_at_5": 0.2,
+          "query": "Project context: How does Meridian check a new harbor-api release on a small amount of real traffic before serving everyone?",
+          "query_id": "hold-paraphrase-canary-rollout",
+          "ranked_document_ids": [
+            "hold-paraphrase-canary-rollout-e1",
+            "hold-ambiguous-canary-e1",
+            "hold-semantic-dashboard-identity-e1",
+            "hold-detail-request-timeout-e1",
+            "hold-decoy-canary-alarm-copy"
+          ],
+          "recall_at_5": 0.5,
+          "reciprocal_rank_at_5": 1.0,
+          "relevant_document_ids": [
+            "hold-paraphrase-canary-rollout-e1",
+            "hold-paraphrase-canary-rollout-e2"
+          ],
+          "relevant_ranks": [
+            1
+          ],
+          "retrieval_time_ms": 170.04080000333488,
+          "retrieved_relevant_document_ids": [
+            "hold-paraphrase-canary-rollout-e1"
+          ],
+          "split": "heldout_evaluation",
+          "topic_id": "hold-paraphrase-canary-rollout"
+        },
+        {
+          "category": "paraphrase",
+          "channel_counts": {
+            "fts5": 19,
+            "structured": 0,
+            "vector": 30
+          },
+          "hard_negative_document_ids": [
+            "hold-decoy-timeout-batch",
+            "hold-decoy-route-lease"
+          ],
+          "precision_at_5": 0.6,
+          "query": "Project context: When may Meridian apply planned firmware changes to DockSense without interrupting the morning harbor shift?",
+          "query_id": "hold-paraphrase-maintenance-window",
+          "ranked_document_ids": [
+            "hold-paraphrase-maintenance-window-e1",
+            "hold-paraphrase-maintenance-window-e3",
+            "hold-paraphrase-maintenance-window-e2",
+            "hold-ambiguous-lease-e1",
+            "hold-semantic-dashboard-identity-e1"
+          ],
+          "recall_at_5": 1.0,
+          "reciprocal_rank_at_5": 1.0,
+          "relevant_document_ids": [
+            "hold-paraphrase-maintenance-window-e1",
+            "hold-paraphrase-maintenance-window-e2",
+            "hold-paraphrase-maintenance-window-e3"
+          ],
+          "relevant_ranks": [
+            1,
+            2,
+            3
+          ],
+          "retrieval_time_ms": 159.56209998694248,
+          "retrieved_relevant_document_ids": [
+            "hold-paraphrase-maintenance-window-e1",
+            "hold-paraphrase-maintenance-window-e3",
+            "hold-paraphrase-maintenance-window-e2"
+          ],
+          "split": "heldout_evaluation",
+          "topic_id": "hold-paraphrase-maintenance-window"
+        },
+        {
+          "category": "paraphrase",
+          "channel_counts": {
+            "fts5": 14,
+            "structured": 0,
+            "vector": 30
+          },
+          "hard_negative_document_ids": [
+            "hold-decoy-quorum-ack",
+            "hold-decoy-route-lease"
+          ],
+          "precision_at_5": 0.4,
+          "query": "Project context: How can a Meridian technician receive short-term elevated access for one approved repair and lose it automatically afterward?",
+          "query_id": "hold-paraphrase-temporary-access",
+          "ranked_document_ids": [
+            "hold-paraphrase-temporary-access-e1",
+            "hold-paraphrase-temporary-access-e2",
+            "hold-semantic-dashboard-identity-e1",
+            "hold-semantic-cold-archive-e1",
+            "hold-ambiguous-mirror-e1"
+          ],
+          "recall_at_5": 1.0,
+          "reciprocal_rank_at_5": 1.0,
+          "relevant_document_ids": [
+            "hold-paraphrase-temporary-access-e1",
+            "hold-paraphrase-temporary-access-e2"
+          ],
+          "relevant_ranks": [
+            1,
+            2
+          ],
+          "retrieval_time_ms": 176.32790000061505,
+          "retrieved_relevant_document_ids": [
+            "hold-paraphrase-temporary-access-e1",
+            "hold-paraphrase-temporary-access-e2"
+          ],
+          "split": "heldout_evaluation",
+          "topic_id": "hold-paraphrase-temporary-access"
+        },
+        {
+          "category": "semantic_match",
+          "channel_counts": {
+            "fts5": 16,
+            "structured": 0,
+            "vector": 30
+          },
+          "hard_negative_document_ids": [
+            "hold-decoy-quorum-ack",
+            "hold-decoy-timeout-batch"
+          ],
+          "precision_at_5": 0.4,
+          "query": "Project context: What should Meridian do when sensor events arrive faster than the harbor analytics service can process them?",
+          "query_id": "hold-semantic-backpressure",
+          "ranked_document_ids": [
+            "hold-semantic-backpressure-e3",
+            "hold-semantic-backpressure-e1",
+            "hold-semantic-cold-archive-e1",
+            "hold-semantic-dashboard-identity-e1",
+            "hold-ambiguous-mirror-e1"
+          ],
+          "recall_at_5": 0.6666666666666666,
+          "reciprocal_rank_at_5": 1.0,
+          "relevant_document_ids": [
+            "hold-semantic-backpressure-e1",
+            "hold-semantic-backpressure-e2",
+            "hold-semantic-backpressure-e3"
+          ],
+          "relevant_ranks": [
+            1,
+            2
+          ],
+          "retrieval_time_ms": 174.8797000036575,
+          "retrieved_relevant_document_ids": [
+            "hold-semantic-backpressure-e3",
+            "hold-semantic-backpressure-e1"
+          ],
+          "split": "heldout_evaluation",
+          "topic_id": "hold-semantic-backpressure"
+        },
+        {
+          "category": "semantic_match",
+          "channel_counts": {
+            "fts5": 22,
+            "structured": 0,
+            "vector": 30
+          },
+          "hard_negative_document_ids": [
+            "hold-decoy-timeout-batch"
+          ],
+          "precision_at_5": 0.2,
+          "query": "Project context: Where does Meridian keep older harbor telemetry that is rarely queried but must still be retained?",
+          "query_id": "hold-semantic-cold-archive",
+          "ranked_document_ids": [
+            "hold-semantic-cold-archive-e1",
+            "hold-detail-telemetry-window-e1",
+            "hold-semantic-dashboard-identity-e1",
+            "hold-ambiguous-mirror-e1",
+            "hold-semantic-dashboard-identity-e2"
+          ],
+          "recall_at_5": 0.5,
+          "reciprocal_rank_at_5": 1.0,
+          "relevant_document_ids": [
+            "hold-semantic-cold-archive-e1",
+            "hold-semantic-cold-archive-e2"
+          ],
+          "relevant_ranks": [
+            1
+          ],
+          "retrieval_time_ms": 175.64659999334253,
+          "retrieved_relevant_document_ids": [
+            "hold-semantic-cold-archive-e1"
+          ],
+          "split": "heldout_evaluation",
+          "topic_id": "hold-semantic-cold-archive"
+        },
+        {
+          "category": "semantic_match",
+          "channel_counts": {
+            "fts5": 23,
+            "structured": 0,
+            "vector": 30
+          },
+          "hard_negative_document_ids": [
+            "hold-decoy-mirror-capture",
+            "hold-decoy-canary-alarm"
+          ],
+          "precision_at_5": 0.4,
+          "query": "Project context: How can a reader tell the Meridian harbor dashboard is the genuine service rather than an impostor?",
+          "query_id": "hold-semantic-dashboard-identity",
+          "ranked_document_ids": [
+            "hold-semantic-dashboard-identity-e1",
+            "hold-semantic-cold-archive-e1",
+            "hold-semantic-dashboard-identity-e2",
+            "hold-term-bgp-reflector-e1",
+            "hold-ambiguous-mirror-e1"
+          ],
+          "recall_at_5": 1.0,
+          "reciprocal_rank_at_5": 1.0,
+          "relevant_document_ids": [
+            "hold-semantic-dashboard-identity-e1",
+            "hold-semantic-dashboard-identity-e2"
+          ],
+          "relevant_ranks": [
+            1,
+            3
+          ],
+          "retrieval_time_ms": 297.851500014076,
+          "retrieved_relevant_document_ids": [
+            "hold-semantic-dashboard-identity-e1",
+            "hold-semantic-dashboard-identity-e2"
+          ],
+          "split": "heldout_evaluation",
+          "topic_id": "hold-semantic-dashboard-identity"
+        },
+        {
+          "category": "technical_terminology",
+          "channel_counts": {
+            "fts5": 22,
+            "structured": 0,
+            "vector": 30
+          },
+          "hard_negative_document_ids": [
+            "hold-decoy-route-lease"
+          ],
+          "precision_at_5": 0.4,
+          "query": "Project context: What role does the BGP route reflector serve in Meridian's pier network, and what does it not change?",
+          "query_id": "hold-term-bgp-reflector",
+          "ranked_document_ids": [
+            "hold-ambiguous-mirror-e1",
+            "hold-term-bgp-reflector-e2",
+            "hold-term-bgp-reflector-e1",
+            "hold-ambiguous-mirror-e2",
+            "hold-semantic-dashboard-identity-e1"
+          ],
+          "recall_at_5": 1.0,
+          "reciprocal_rank_at_5": 0.5,
+          "relevant_document_ids": [
+            "hold-term-bgp-reflector-e1",
+            "hold-term-bgp-reflector-e2"
+          ],
+          "relevant_ranks": [
+            2,
+            3
+          ],
+          "retrieval_time_ms": 201.57959999050945,
+          "retrieved_relevant_document_ids": [
+            "hold-term-bgp-reflector-e2",
+            "hold-term-bgp-reflector-e1"
+          ],
+          "split": "heldout_evaluation",
+          "topic_id": "hold-term-bgp-reflector"
+        },
+        {
+          "category": "technical_terminology",
+          "channel_counts": {
+            "fts5": 14,
+            "structured": 0,
+            "vector": 30
+          },
+          "hard_negative_document_ids": [
+            "hold-decoy-quorum-ack",
+            "hold-decoy-timeout-batch"
+          ],
+          "precision_at_5": 0.4,
+          "query": "Project context: How does Meridian's idempotency key prevent a replayed berth-reservation request from creating a second reservation?",
+          "query_id": "hold-term-idempotency-key",
+          "ranked_document_ids": [
+            "hold-term-idempotency-key-e1",
+            "hold-term-idempotency-key-e2",
+            "hold-decoy-quorum-ack",
+            "hold-semantic-dashboard-identity-e1",
+            "hold-semantic-cold-archive-e1"
+          ],
+          "recall_at_5": 1.0,
+          "reciprocal_rank_at_5": 1.0,
+          "relevant_document_ids": [
+            "hold-term-idempotency-key-e1",
+            "hold-term-idempotency-key-e2"
+          ],
+          "relevant_ranks": [
+            1,
+            2
+          ],
+          "retrieval_time_ms": 236.16850000689737,
+          "retrieved_relevant_document_ids": [
+            "hold-term-idempotency-key-e1",
+            "hold-term-idempotency-key-e2"
+          ],
+          "split": "heldout_evaluation",
+          "topic_id": "hold-term-idempotency-key"
+        },
+        {
+          "category": "technical_terminology",
+          "channel_counts": {
+            "fts5": 21,
+            "structured": 0,
+            "vector": 30
+          },
+          "hard_negative_document_ids": [
+            "hold-decoy-quorum-ack"
+          ],
+          "precision_at_5": 0.4,
+          "query": "Project context: What quorum is required before Meridian commits a berth-ledger update, and what happens if quorum is lost?",
+          "query_id": "hold-term-quorum",
+          "ranked_document_ids": [
+            "hold-term-quorum-e1",
+            "hold-semantic-dashboard-identity-e1",
+            "hold-term-quorum-e2",
+            "hold-semantic-cold-archive-e1",
+            "hold-semantic-dashboard-identity-e2"
+          ],
+          "recall_at_5": 0.6666666666666666,
+          "reciprocal_rank_at_5": 1.0,
+          "relevant_document_ids": [
+            "hold-term-quorum-e1",
+            "hold-term-quorum-e2",
+            "hold-term-quorum-e3"
+          ],
+          "relevant_ranks": [
+            1,
+            3
+          ],
+          "retrieval_time_ms": 221.93570001400076,
+          "retrieved_relevant_document_ids": [
+            "hold-term-quorum-e1",
+            "hold-term-quorum-e2"
+          ],
+          "split": "heldout_evaluation",
+          "topic_id": "hold-term-quorum"
+        },
+        {
+          "category": "unanswerable",
+          "channel_counts": {
+            "fts5": 15,
+            "structured": 0,
+            "vector": 30
+          },
+          "hard_negative_document_ids": [
+            "hold-decoy-canary-alarm"
+          ],
+          "precision_at_5": 0.0,
+          "query": "Project context: What is Meridian's clinical-trial enrollment target for the new vaccine?",
+          "query_id": "hold-unanswerable-clinical-trial",
+          "ranked_document_ids": [
+            "hold-semantic-cold-archive-e1",
+            "hold-exact-pulse-threshold-e2",
+            "hold-semantic-dashboard-identity-e1",
+            "hold-semantic-backpressure-e1",
+            "hold-semantic-dashboard-identity-e2"
+          ],
+          "recall_at_5": null,
+          "reciprocal_rank_at_5": null,
+          "relevant_document_ids": [],
+          "relevant_ranks": [],
+          "retrieval_time_ms": 175.36130000371486,
+          "retrieved_relevant_document_ids": [],
+          "split": "heldout_evaluation",
+          "topic_id": "hold-unanswerable-clinical-trial"
+        },
+        {
+          "category": "unanswerable",
+          "channel_counts": {
+            "fts5": 10,
+            "structured": 0,
+            "vector": 30
+          },
+          "hard_negative_document_ids": [
+            "hold-decoy-mirror-capture"
+          ],
+          "precision_at_5": 0.0,
+          "query": "Project context: Which Meridian process classifies images from a polar-orbiting weather satellite?",
+          "query_id": "hold-unanswerable-satellite-image",
+          "ranked_document_ids": [
+            "hold-semantic-dashboard-identity-e1",
+            "hold-term-bgp-reflector-e1",
+            "hold-ambiguous-mirror-e1",
+            "hold-semantic-cold-archive-e1",
+            "hold-semantic-backpressure-e1"
+          ],
+          "recall_at_5": null,
+          "reciprocal_rank_at_5": null,
+          "relevant_document_ids": [],
+          "relevant_ranks": [],
+          "retrieval_time_ms": 167.07280001719482,
+          "retrieved_relevant_document_ids": [],
+          "split": "heldout_evaluation",
+          "topic_id": "hold-unanswerable-satellite-image"
+        },
+        {
+          "category": "unanswerable",
+          "channel_counts": {
+            "fts5": 13,
+            "structured": 0,
+            "vector": 30
+          },
+          "hard_negative_document_ids": [
+            "hold-decoy-timeout-batch"
+          ],
+          "precision_at_5": 0.0,
+          "query": "Project context: Where does Meridian store passenger income-tax returns?",
+          "query_id": "hold-unanswerable-tax-record",
+          "ranked_document_ids": [
+            "hold-ambiguous-mirror-e1",
+            "hold-semantic-dashboard-identity-e1",
+            "hold-term-bgp-reflector-e1",
+            "hold-semantic-backpressure-e1",
+            "hold-semantic-dashboard-identity-e2"
+          ],
+          "recall_at_5": null,
+          "reciprocal_rank_at_5": null,
+          "relevant_document_ids": [],
+          "relevant_ranks": [],
+          "retrieval_time_ms": 195.79289999091998,
+          "retrieved_relevant_document_ids": [],
+          "split": "heldout_evaluation",
+          "topic_id": "hold-unanswerable-tax-record"
+        }
+      ],
+      "bootstrap_vs_baseline": null,
+      "latency": null,
+      "latency_components": null
+    },
+    {
+      "config_id": "stage4-r10-no-identifier-v1",
+      "scenario": "B-lightweight-R10",
+      "metrics": {
+        "k": 5,
+        "query_count": 24,
+        "answerable_query_count": 21,
+        "no_relevant_query_count": 3,
+        "relevant_pair_count": 51,
+        "retrieved_relevant_count": 42,
+        "precision_denominator": 120,
+        "precision_at_5": 0.35000000000000003,
+        "recall_at_5": 0.8253968253968254,
+        "mrr_at_5": 0.9047619047619048,
+        "miss_rate_at_5": 0.17460317460317465,
+        "complete_answerable_query_rate": 0.6190476190476191,
+        "multi_document_completeness": 0.6190476190476191,
+        "answerable_query_failure_rate": 0.047619047619047616,
+        "unanswerable_query_count": 3,
+        "unanswerable_empty_result_count": 0,
+        "unanswerable_hard_negative_hit_count": 0,
+        "relative_miss_rate_reduction": 0.12000000000000009,
+        "target_30_percent_met": false
+      },
+      "delta_vs_baseline": {
+        "precision_at_5": 0.008333333333333304,
+        "recall_at_5": 0.023809523809523836,
+        "mrr_at_5": 0.0,
+        "miss_rate_reduction": 0.023809523809523836
+      },
+      "query_changes_vs_baseline": {
+        "improved": 1,
+        "degraded": 0,
+        "unchanged": 20,
+        "top5_ranking_changed": 4
+      },
+      "query_level_results": [
+        {
+          "query_id": "hold-ambiguous-canary",
+          "split": "heldout_evaluation",
+          "category": "ambiguous",
+          "relevant_document_ids": [
+            "hold-ambiguous-canary-e1",
+            "hold-ambiguous-canary-e2"
+          ],
+          "hard_negative_document_ids": [
+            "hold-decoy-canary-alarm",
+            "hold-decoy-timeout-batch"
+          ],
+          "ranked_document_ids": [
+            "hold-ambiguous-mirror-e1",
+            "hold-semantic-dashboard-identity-e1",
+            "hold-term-bgp-reflector-e1",
+            "hold-decoy-canary-alarm",
+            "hold-exact-pulse-threshold-e2"
+          ],
+          "top5_document_ids": [
+            "hold-ambiguous-mirror-e1",
+            "hold-semantic-dashboard-identity-e1",
+            "hold-term-bgp-reflector-e1",
+            "hold-decoy-canary-alarm",
+            "hold-exact-pulse-threshold-e2"
+          ],
+          "channel_counts": {
+            "structured": 0,
+            "fts5": 17,
+            "vector": 30
+          },
+          "stage_timings_ms": {
+            "structured": 4.491,
+            "fts5": 28.941,
+            "vector": 34.454,
+            "ranking_deduplication": 3.237,
+            "context": 0.222,
+            "total": 75.586
+          }
+        },
+        {
+          "query_id": "hold-ambiguous-lease",
+          "split": "heldout_evaluation",
+          "category": "ambiguous",
+          "relevant_document_ids": [
+            "hold-ambiguous-lease-e1",
+            "hold-ambiguous-lease-e2",
+            "hold-ambiguous-lease-e3"
+          ],
+          "hard_negative_document_ids": [
+            "hold-decoy-route-lease",
+            "hold-decoy-timeout-batch"
+          ],
+          "ranked_document_ids": [
+            "hold-semantic-cold-archive-e1",
+            "hold-ambiguous-lease-e3",
+            "hold-ambiguous-lease-e2",
+            "hold-semantic-dashboard-identity-e1",
+            "hold-semantic-dashboard-identity-e2"
+          ],
+          "top5_document_ids": [
+            "hold-semantic-cold-archive-e1",
+            "hold-ambiguous-lease-e3",
+            "hold-ambiguous-lease-e2",
+            "hold-semantic-dashboard-identity-e1",
+            "hold-semantic-dashboard-identity-e2"
+          ],
+          "channel_counts": {
+            "structured": 0,
+            "fts5": 13,
+            "vector": 30
+          },
+          "stage_timings_ms": {
+            "structured": 4.615,
+            "fts5": 29.961,
+            "vector": 33.965,
+            "ranking_deduplication": 2.888,
+            "context": 0.213,
+            "total": 76.014
+          }
+        },
+        {
+          "query_id": "hold-ambiguous-mirror",
+          "split": "heldout_evaluation",
+          "category": "ambiguous",
+          "relevant_document_ids": [
+            "hold-ambiguous-mirror-e1",
+            "hold-ambiguous-mirror-e2"
+          ],
+          "hard_negative_document_ids": [
+            "hold-decoy-route-lease",
+            "hold-decoy-canary-alarm"
+          ],
+          "ranked_document_ids": [
+            "hold-ambiguous-mirror-e1",
+            "hold-semantic-dashboard-identity-e2",
+            "hold-semantic-dashboard-identity-e1",
+            "hold-term-bgp-reflector-e1",
+            "hold-ambiguous-mirror-e2"
+          ],
+          "top5_document_ids": [
+            "hold-ambiguous-mirror-e1",
+            "hold-semantic-dashboard-identity-e2",
+            "hold-semantic-dashboard-identity-e1",
+            "hold-term-bgp-reflector-e1",
+            "hold-ambiguous-mirror-e2"
+          ],
+          "channel_counts": {
+            "structured": 0,
+            "fts5": 11,
+            "vector": 30
+          },
+          "stage_timings_ms": {
+            "structured": 4.063,
+            "fts5": 23.531,
+            "vector": 44.32,
+            "ranking_deduplication": 2.949,
+            "context": 0.127,
+            "total": 79.75
+          }
+        },
+        {
+          "query_id": "hold-detail-request-timeout",
+          "split": "heldout_evaluation",
+          "category": "specific_detail",
+          "relevant_document_ids": [
+            "hold-detail-request-timeout-e1",
+            "hold-detail-request-timeout-e2"
+          ],
+          "hard_negative_document_ids": [
+            "hold-decoy-timeout-batch",
+            "hold-decoy-quorum-ack"
+          ],
+          "ranked_document_ids": [
+            "hold-detail-request-timeout-e1",
+            "hold-detail-request-timeout-e2",
+            "hold-decoy-timeout-batch",
+            "hold-ambiguous-canary-e1",
+            "hold-ambiguous-canary-e2"
+          ],
+          "top5_document_ids": [
+            "hold-detail-request-timeout-e1",
+            "hold-detail-request-timeout-e2",
+            "hold-decoy-timeout-batch",
+            "hold-ambiguous-canary-e1",
+            "hold-ambiguous-canary-e2"
+          ],
+          "channel_counts": {
+            "structured": 0,
+            "fts5": 23,
+            "vector": 30
+          },
+          "stage_timings_ms": {
+            "structured": 4.075,
+            "fts5": 38.32,
+            "vector": 37.673,
+            "ranking_deduplication": 3.525,
+            "context": 0.131,
+            "total": 88.069
+          }
+        },
+        {
+          "query_id": "hold-detail-sensor-cutoff",
+          "split": "heldout_evaluation",
+          "category": "specific_detail",
+          "relevant_document_ids": [
+            "hold-detail-sensor-cutoff-e1",
+            "hold-detail-sensor-cutoff-e2",
+            "hold-detail-sensor-cutoff-e3"
+          ],
+          "hard_negative_document_ids": [
+            "hold-decoy-canary-alarm"
+          ],
+          "ranked_document_ids": [
+            "hold-detail-sensor-cutoff-e1",
+            "hold-detail-sensor-cutoff-e3",
+            "hold-ambiguous-canary-e2",
+            "hold-detail-sensor-cutoff-e2",
+            "hold-exact-rack-reserve-e2"
+          ],
+          "top5_document_ids": [
+            "hold-detail-sensor-cutoff-e1",
+            "hold-detail-sensor-cutoff-e3",
+            "hold-ambiguous-canary-e2",
+            "hold-detail-sensor-cutoff-e2",
+            "hold-exact-rack-reserve-e2"
+          ],
+          "channel_counts": {
+            "structured": 0,
+            "fts5": 23,
+            "vector": 30
+          },
+          "stage_timings_ms": {
+            "structured": 4.628,
+            "fts5": 41.933,
+            "vector": 39.131,
+            "ranking_deduplication": 4.201,
+            "context": 0.322,
+            "total": 94.424
+          }
+        },
+        {
+          "query_id": "hold-detail-telemetry-window",
+          "split": "heldout_evaluation",
+          "category": "specific_detail",
+          "relevant_document_ids": [
+            "hold-detail-telemetry-window-e1",
+            "hold-detail-telemetry-window-e2"
+          ],
+          "hard_negative_document_ids": [
+            "hold-decoy-timeout-batch"
+          ],
+          "ranked_document_ids": [
+            "hold-detail-telemetry-window-e1",
+            "hold-semantic-cold-archive-e1",
+            "hold-semantic-cold-archive-e2",
+            "hold-semantic-dashboard-identity-e1",
+            "hold-detail-telemetry-window-e2"
+          ],
+          "top5_document_ids": [
+            "hold-detail-telemetry-window-e1",
+            "hold-semantic-cold-archive-e1",
+            "hold-semantic-cold-archive-e2",
+            "hold-semantic-dashboard-identity-e1",
+            "hold-detail-telemetry-window-e2"
+          ],
+          "channel_counts": {
+            "structured": 0,
+            "fts5": 27,
+            "vector": 30
+          },
+          "stage_timings_ms": {
+            "structured": 4.253,
+            "fts5": 42.539,
+            "vector": 38.567,
+            "ranking_deduplication": 3.979,
+            "context": 0.223,
+            "total": 93.475
+          }
+        },
+        {
+          "query_id": "hold-exact-pulse-threshold",
+          "split": "heldout_evaluation",
+          "category": "exact_match",
+          "relevant_document_ids": [
+            "hold-exact-pulse-threshold-e1",
+            "hold-exact-pulse-threshold-e2",
+            "hold-exact-pulse-threshold-e3"
+          ],
+          "hard_negative_document_ids": [
+            "hold-decoy-timeout-batch",
+            "hold-decoy-canary-alarm"
+          ],
+          "ranked_document_ids": [
+            "hold-exact-pulse-threshold-e2",
+            "hold-exact-pulse-threshold-e3",
+            "hold-exact-pulse-threshold-e1",
+            "hold-semantic-cold-archive-e1",
+            "hold-semantic-dashboard-identity-e1"
+          ],
+          "top5_document_ids": [
+            "hold-exact-pulse-threshold-e2",
+            "hold-exact-pulse-threshold-e3",
+            "hold-exact-pulse-threshold-e1",
+            "hold-semantic-cold-archive-e1",
+            "hold-semantic-dashboard-identity-e1"
+          ],
+          "channel_counts": {
+            "structured": 0,
+            "fts5": 15,
+            "vector": 30
+          },
+          "stage_timings_ms": {
+            "structured": 3.748,
+            "fts5": 40.308,
+            "vector": 40.255,
+            "ranking_deduplication": 3.093,
+            "context": 0.173,
+            "total": 90.694
+          }
+        },
+        {
+          "query_id": "hold-exact-rack-reserve",
+          "split": "heldout_evaluation",
+          "category": "exact_match",
+          "relevant_document_ids": [
+            "hold-exact-rack-reserve-e1",
+            "hold-exact-rack-reserve-e2"
+          ],
+          "hard_negative_document_ids": [
+            "hold-decoy-timeout-batch"
+          ],
+          "ranked_document_ids": [
+            "hold-exact-rack-reserve-e2",
+            "hold-exact-rack-reserve-e1",
+            "hold-semantic-cold-archive-e1",
+            "hold-detail-sensor-cutoff-e1",
+            "hold-paraphrase-maintenance-window-e2"
+          ],
+          "top5_document_ids": [
+            "hold-exact-rack-reserve-e2",
+            "hold-exact-rack-reserve-e1",
+            "hold-semantic-cold-archive-e1",
+            "hold-detail-sensor-cutoff-e1",
+            "hold-paraphrase-maintenance-window-e2"
+          ],
+          "channel_counts": {
+            "structured": 0,
+            "fts5": 22,
+            "vector": 30
+          },
+          "stage_timings_ms": {
+            "structured": 5.903,
+            "fts5": 39.167,
+            "vector": 40.999,
+            "ranking_deduplication": 3.895,
+            "context": 0.208,
+            "total": 94.35
+          }
+        },
+        {
+          "query_id": "hold-exact-stream-identity",
+          "split": "heldout_evaluation",
+          "category": "exact_match",
+          "relevant_document_ids": [
+            "hold-exact-stream-identity-e1",
+            "hold-exact-stream-identity-e2"
+          ],
+          "hard_negative_document_ids": [
+            "hold-decoy-quorum-ack"
+          ],
+          "ranked_document_ids": [
+            "hold-exact-stream-identity-e1",
+            "hold-exact-stream-identity-e2",
+            "hold-semantic-cold-archive-e1",
+            "hold-multi-regional-failover-e3",
+            "hold-semantic-dashboard-identity-e1"
+          ],
+          "top5_document_ids": [
+            "hold-exact-stream-identity-e1",
+            "hold-exact-stream-identity-e2",
+            "hold-semantic-cold-archive-e1",
+            "hold-multi-regional-failover-e3",
+            "hold-semantic-dashboard-identity-e1"
+          ],
+          "channel_counts": {
+            "structured": 0,
+            "fts5": 18,
+            "vector": 30
+          },
+          "stage_timings_ms": {
+            "structured": 5.89,
+            "fts5": 43.035,
+            "vector": 45.44,
+            "ranking_deduplication": 3.269,
+            "context": 0.233,
+            "total": 102.03
+          }
+        },
+        {
+          "query_id": "hold-multi-audit-provenance",
+          "split": "heldout_evaluation",
+          "category": "multi_document",
+          "relevant_document_ids": [
+            "hold-multi-audit-provenance-e1",
+            "hold-multi-audit-provenance-e2",
+            "hold-multi-audit-provenance-e3"
+          ],
+          "hard_negative_document_ids": [
+            "hold-decoy-timeout-batch"
+          ],
+          "ranked_document_ids": [
+            "hold-multi-audit-provenance-e3",
+            "hold-multi-audit-provenance-e1",
+            "hold-ambiguous-canary-e1",
+            "hold-semantic-dashboard-identity-e1",
+            "hold-ambiguous-canary-e2"
+          ],
+          "top5_document_ids": [
+            "hold-multi-audit-provenance-e3",
+            "hold-multi-audit-provenance-e1",
+            "hold-ambiguous-canary-e1",
+            "hold-semantic-dashboard-identity-e1",
+            "hold-ambiguous-canary-e2"
+          ],
+          "channel_counts": {
+            "structured": 0,
+            "fts5": 21,
+            "vector": 30
+          },
+          "stage_timings_ms": {
+            "structured": 3.907,
+            "fts5": 45.423,
+            "vector": 44.691,
+            "ranking_deduplication": 4.31,
+            "context": 0.223,
+            "total": 104.382
+          }
+        },
+        {
+          "query_id": "hold-multi-change-approval",
+          "split": "heldout_evaluation",
+          "category": "multi_document",
+          "relevant_document_ids": [
+            "hold-multi-change-approval-e1",
+            "hold-multi-change-approval-e2",
+            "hold-multi-change-approval-e3"
+          ],
+          "hard_negative_document_ids": [
+            "hold-decoy-canary-alarm",
+            "hold-decoy-route-lease"
+          ],
+          "ranked_document_ids": [
+            "hold-multi-change-approval-e1",
+            "hold-multi-change-approval-e2",
+            "hold-multi-change-approval-e3",
+            "hold-semantic-dashboard-identity-e2",
+            "hold-semantic-dashboard-identity-e1"
+          ],
+          "top5_document_ids": [
+            "hold-multi-change-approval-e1",
+            "hold-multi-change-approval-e2",
+            "hold-multi-change-approval-e3",
+            "hold-semantic-dashboard-identity-e2",
+            "hold-semantic-dashboard-identity-e1"
+          ],
+          "channel_counts": {
+            "structured": 0,
+            "fts5": 16,
+            "vector": 30
+          },
+          "stage_timings_ms": {
+            "structured": 4.529,
+            "fts5": 44.969,
+            "vector": 42.474,
+            "ranking_deduplication": 3.113,
+            "context": 0.183,
+            "total": 99.841
+          }
+        },
+        {
+          "query_id": "hold-multi-regional-failover",
+          "split": "heldout_evaluation",
+          "category": "multi_document",
+          "relevant_document_ids": [
+            "hold-multi-regional-failover-e1",
+            "hold-multi-regional-failover-e2",
+            "hold-multi-regional-failover-e3"
+          ],
+          "hard_negative_document_ids": [
+            "hold-decoy-route-lease",
+            "hold-decoy-timeout-batch"
+          ],
+          "ranked_document_ids": [
+            "hold-multi-regional-failover-e3",
+            "hold-semantic-cold-archive-e1",
+            "hold-semantic-dashboard-identity-e1",
+            "hold-detail-telemetry-window-e1",
+            "hold-multi-regional-failover-e2"
+          ],
+          "top5_document_ids": [
+            "hold-multi-regional-failover-e3",
+            "hold-semantic-cold-archive-e1",
+            "hold-semantic-dashboard-identity-e1",
+            "hold-detail-telemetry-window-e1",
+            "hold-multi-regional-failover-e2"
+          ],
+          "channel_counts": {
+            "structured": 0,
+            "fts5": 28,
+            "vector": 30
+          },
+          "stage_timings_ms": {
+            "structured": 4.354,
+            "fts5": 40.269,
+            "vector": 42.529,
+            "ranking_deduplication": 4.779,
+            "context": 0.232,
+            "total": 95.854
+          }
+        },
+        {
+          "query_id": "hold-paraphrase-canary-rollout",
+          "split": "heldout_evaluation",
+          "category": "paraphrase",
+          "relevant_document_ids": [
+            "hold-paraphrase-canary-rollout-e1",
+            "hold-paraphrase-canary-rollout-e2"
+          ],
+          "hard_negative_document_ids": [
+            "hold-decoy-canary-alarm",
+            "hold-decoy-canary-alarm-copy"
+          ],
+          "ranked_document_ids": [
+            "hold-paraphrase-canary-rollout-e1",
+            "hold-ambiguous-canary-e1",
+            "hold-semantic-dashboard-identity-e1",
+            "hold-detail-request-timeout-e1",
+            "hold-term-bgp-reflector-e1"
+          ],
+          "top5_document_ids": [
+            "hold-paraphrase-canary-rollout-e1",
+            "hold-ambiguous-canary-e1",
+            "hold-semantic-dashboard-identity-e1",
+            "hold-detail-request-timeout-e1",
+            "hold-term-bgp-reflector-e1"
+          ],
+          "channel_counts": {
+            "structured": 0,
+            "fts5": 23,
+            "vector": 30
+          },
+          "stage_timings_ms": {
+            "structured": 4.101,
+            "fts5": 37.537,
+            "vector": 44.963,
+            "ranking_deduplication": 5.489,
+            "context": 0.255,
+            "total": 95.176
+          }
+        },
+        {
+          "query_id": "hold-paraphrase-maintenance-window",
+          "split": "heldout_evaluation",
+          "category": "paraphrase",
+          "relevant_document_ids": [
+            "hold-paraphrase-maintenance-window-e1",
+            "hold-paraphrase-maintenance-window-e2",
+            "hold-paraphrase-maintenance-window-e3"
+          ],
+          "hard_negative_document_ids": [
+            "hold-decoy-timeout-batch",
+            "hold-decoy-route-lease"
+          ],
+          "ranked_document_ids": [
+            "hold-paraphrase-maintenance-window-e1",
+            "hold-paraphrase-maintenance-window-e3",
+            "hold-paraphrase-maintenance-window-e2",
+            "hold-ambiguous-lease-e1",
+            "hold-semantic-dashboard-identity-e1"
+          ],
+          "top5_document_ids": [
+            "hold-paraphrase-maintenance-window-e1",
+            "hold-paraphrase-maintenance-window-e3",
+            "hold-paraphrase-maintenance-window-e2",
+            "hold-ambiguous-lease-e1",
+            "hold-semantic-dashboard-identity-e1"
+          ],
+          "channel_counts": {
+            "structured": 0,
+            "fts5": 19,
+            "vector": 30
+          },
+          "stage_timings_ms": {
+            "structured": 5.09,
+            "fts5": 46.958,
+            "vector": 63.291,
+            "ranking_deduplication": 2.85,
+            "context": 0.238,
+            "total": 122.66
+          }
+        },
+        {
+          "query_id": "hold-paraphrase-temporary-access",
+          "split": "heldout_evaluation",
+          "category": "paraphrase",
+          "relevant_document_ids": [
+            "hold-paraphrase-temporary-access-e1",
+            "hold-paraphrase-temporary-access-e2"
+          ],
+          "hard_negative_document_ids": [
+            "hold-decoy-quorum-ack",
+            "hold-decoy-route-lease"
+          ],
+          "ranked_document_ids": [
+            "hold-paraphrase-temporary-access-e1",
+            "hold-paraphrase-temporary-access-e2",
+            "hold-semantic-dashboard-identity-e1",
+            "hold-semantic-cold-archive-e1",
+            "hold-ambiguous-mirror-e1"
+          ],
+          "top5_document_ids": [
+            "hold-paraphrase-temporary-access-e1",
+            "hold-paraphrase-temporary-access-e2",
+            "hold-semantic-dashboard-identity-e1",
+            "hold-semantic-cold-archive-e1",
+            "hold-ambiguous-mirror-e1"
+          ],
+          "channel_counts": {
+            "structured": 0,
+            "fts5": 14,
+            "vector": 30
+          },
+          "stage_timings_ms": {
+            "structured": 4.2,
+            "fts5": 44.607,
+            "vector": 41.812,
+            "ranking_deduplication": 3.052,
+            "context": 0.223,
+            "total": 99.485
+          }
+        },
+        {
+          "query_id": "hold-semantic-backpressure",
+          "split": "heldout_evaluation",
+          "category": "semantic_match",
+          "relevant_document_ids": [
+            "hold-semantic-backpressure-e1",
+            "hold-semantic-backpressure-e2",
+            "hold-semantic-backpressure-e3"
+          ],
+          "hard_negative_document_ids": [
+            "hold-decoy-quorum-ack",
+            "hold-decoy-timeout-batch"
+          ],
+          "ranked_document_ids": [
+            "hold-semantic-backpressure-e3",
+            "hold-semantic-backpressure-e1",
+            "hold-semantic-cold-archive-e1",
+            "hold-semantic-dashboard-identity-e1",
+            "hold-ambiguous-mirror-e1"
+          ],
+          "top5_document_ids": [
+            "hold-semantic-backpressure-e3",
+            "hold-semantic-backpressure-e1",
+            "hold-semantic-cold-archive-e1",
+            "hold-semantic-dashboard-identity-e1",
+            "hold-ambiguous-mirror-e1"
+          ],
+          "channel_counts": {
+            "structured": 0,
+            "fts5": 16,
+            "vector": 30
+          },
+          "stage_timings_ms": {
+            "structured": 4.57,
+            "fts5": 39.515,
+            "vector": 38.538,
+            "ranking_deduplication": 2.007,
+            "context": 0.116,
+            "total": 88.921
+          }
+        },
+        {
+          "query_id": "hold-semantic-cold-archive",
+          "split": "heldout_evaluation",
+          "category": "semantic_match",
+          "relevant_document_ids": [
+            "hold-semantic-cold-archive-e1",
+            "hold-semantic-cold-archive-e2"
+          ],
+          "hard_negative_document_ids": [
+            "hold-decoy-timeout-batch"
+          ],
+          "ranked_document_ids": [
+            "hold-semantic-cold-archive-e1",
+            "hold-detail-telemetry-window-e1",
+            "hold-semantic-dashboard-identity-e1",
+            "hold-ambiguous-mirror-e1",
+            "hold-semantic-dashboard-identity-e2"
+          ],
+          "top5_document_ids": [
+            "hold-semantic-cold-archive-e1",
+            "hold-detail-telemetry-window-e1",
+            "hold-semantic-dashboard-identity-e1",
+            "hold-ambiguous-mirror-e1",
+            "hold-semantic-dashboard-identity-e2"
+          ],
+          "channel_counts": {
+            "structured": 0,
+            "fts5": 22,
+            "vector": 30
+          },
+          "stage_timings_ms": {
+            "structured": 6.721,
+            "fts5": 38.648,
+            "vector": 41.732,
+            "ranking_deduplication": 4.775,
+            "context": 0.273,
+            "total": 95.691
+          }
+        },
+        {
+          "query_id": "hold-semantic-dashboard-identity",
+          "split": "heldout_evaluation",
+          "category": "semantic_match",
+          "relevant_document_ids": [
+            "hold-semantic-dashboard-identity-e1",
+            "hold-semantic-dashboard-identity-e2"
+          ],
+          "hard_negative_document_ids": [
+            "hold-decoy-mirror-capture",
+            "hold-decoy-canary-alarm"
+          ],
+          "ranked_document_ids": [
+            "hold-semantic-dashboard-identity-e1",
+            "hold-semantic-cold-archive-e1",
+            "hold-semantic-dashboard-identity-e2",
+            "hold-term-bgp-reflector-e1",
+            "hold-ambiguous-mirror-e1"
+          ],
+          "top5_document_ids": [
+            "hold-semantic-dashboard-identity-e1",
+            "hold-semantic-cold-archive-e1",
+            "hold-semantic-dashboard-identity-e2",
+            "hold-term-bgp-reflector-e1",
+            "hold-ambiguous-mirror-e1"
+          ],
+          "channel_counts": {
+            "structured": 0,
+            "fts5": 23,
+            "vector": 30
+          },
+          "stage_timings_ms": {
+            "structured": 7.034,
+            "fts5": 44.606,
+            "vector": 41.125,
+            "ranking_deduplication": 1.983,
+            "context": 0.123,
+            "total": 99.501
+          }
+        },
+        {
+          "query_id": "hold-term-bgp-reflector",
+          "split": "heldout_evaluation",
+          "category": "technical_terminology",
+          "relevant_document_ids": [
+            "hold-term-bgp-reflector-e1",
+            "hold-term-bgp-reflector-e2"
+          ],
+          "hard_negative_document_ids": [
+            "hold-decoy-route-lease"
+          ],
+          "ranked_document_ids": [
+            "hold-ambiguous-mirror-e1",
+            "hold-term-bgp-reflector-e2",
+            "hold-term-bgp-reflector-e1",
+            "hold-ambiguous-mirror-e2",
+            "hold-semantic-dashboard-identity-e1"
+          ],
+          "top5_document_ids": [
+            "hold-ambiguous-mirror-e1",
+            "hold-term-bgp-reflector-e2",
+            "hold-term-bgp-reflector-e1",
+            "hold-ambiguous-mirror-e2",
+            "hold-semantic-dashboard-identity-e1"
+          ],
+          "channel_counts": {
+            "structured": 0,
+            "fts5": 22,
+            "vector": 30
+          },
+          "stage_timings_ms": {
+            "structured": 3.948,
+            "fts5": 42.332,
+            "vector": 42.603,
+            "ranking_deduplication": 5.678,
+            "context": 0.22,
+            "total": 98.731
+          }
+        },
+        {
+          "query_id": "hold-term-idempotency-key",
+          "split": "heldout_evaluation",
+          "category": "technical_terminology",
+          "relevant_document_ids": [
+            "hold-term-idempotency-key-e1",
+            "hold-term-idempotency-key-e2"
+          ],
+          "hard_negative_document_ids": [
+            "hold-decoy-quorum-ack",
+            "hold-decoy-timeout-batch"
+          ],
+          "ranked_document_ids": [
+            "hold-term-idempotency-key-e1",
+            "hold-term-idempotency-key-e2",
+            "hold-decoy-quorum-ack",
+            "hold-semantic-dashboard-identity-e1",
+            "hold-semantic-cold-archive-e1"
+          ],
+          "top5_document_ids": [
+            "hold-term-idempotency-key-e1",
+            "hold-term-idempotency-key-e2",
+            "hold-decoy-quorum-ack",
+            "hold-semantic-dashboard-identity-e1",
+            "hold-semantic-cold-archive-e1"
+          ],
+          "channel_counts": {
+            "structured": 0,
+            "fts5": 14,
+            "vector": 30
+          },
+          "stage_timings_ms": {
+            "structured": 5.386,
+            "fts5": 38.791,
+            "vector": 42.361,
+            "ranking_deduplication": 2.988,
+            "context": 0.198,
+            "total": 95.042
+          }
+        },
+        {
+          "query_id": "hold-term-quorum",
+          "split": "heldout_evaluation",
+          "category": "technical_terminology",
+          "relevant_document_ids": [
+            "hold-term-quorum-e1",
+            "hold-term-quorum-e2",
+            "hold-term-quorum-e3"
+          ],
+          "hard_negative_document_ids": [
+            "hold-decoy-quorum-ack"
+          ],
+          "ranked_document_ids": [
+            "hold-term-quorum-e1",
+            "hold-semantic-dashboard-identity-e1",
+            "hold-term-quorum-e2",
+            "hold-semantic-cold-archive-e1",
+            "hold-semantic-dashboard-identity-e2"
+          ],
+          "top5_document_ids": [
+            "hold-term-quorum-e1",
+            "hold-semantic-dashboard-identity-e1",
+            "hold-term-quorum-e2",
+            "hold-semantic-cold-archive-e1",
+            "hold-semantic-dashboard-identity-e2"
+          ],
+          "channel_counts": {
+            "structured": 0,
+            "fts5": 21,
+            "vector": 30
+          },
+          "stage_timings_ms": {
+            "structured": 4.06,
+            "fts5": 41.038,
+            "vector": 43.118,
+            "ranking_deduplication": 2.401,
+            "context": 0.13,
+            "total": 93.879
+          }
+        },
+        {
+          "query_id": "hold-unanswerable-clinical-trial",
+          "split": "heldout_evaluation",
+          "category": "unanswerable",
+          "relevant_document_ids": [],
+          "hard_negative_document_ids": [
+            "hold-decoy-canary-alarm"
+          ],
+          "ranked_document_ids": [
+            "hold-semantic-cold-archive-e1",
+            "hold-exact-pulse-threshold-e2",
+            "hold-semantic-dashboard-identity-e1",
+            "hold-semantic-backpressure-e1",
+            "hold-semantic-dashboard-identity-e2"
+          ],
+          "top5_document_ids": [
+            "hold-semantic-cold-archive-e1",
+            "hold-exact-pulse-threshold-e2",
+            "hold-semantic-dashboard-identity-e1",
+            "hold-semantic-backpressure-e1",
+            "hold-semantic-dashboard-identity-e2"
+          ],
+          "channel_counts": {
+            "structured": 0,
+            "fts5": 15,
+            "vector": 30
+          },
+          "stage_timings_ms": {
+            "structured": 4.447,
+            "fts5": 43.447,
+            "vector": 37.009,
+            "ranking_deduplication": 3.349,
+            "context": 0.203,
+            "total": 91.407
+          }
+        },
+        {
+          "query_id": "hold-unanswerable-satellite-image",
+          "split": "heldout_evaluation",
+          "category": "unanswerable",
+          "relevant_document_ids": [],
+          "hard_negative_document_ids": [
+            "hold-decoy-mirror-capture"
+          ],
+          "ranked_document_ids": [
+            "hold-semantic-dashboard-identity-e1",
+            "hold-term-bgp-reflector-e1",
+            "hold-ambiguous-mirror-e1",
+            "hold-semantic-cold-archive-e1",
+            "hold-semantic-backpressure-e1"
+          ],
+          "top5_document_ids": [
+            "hold-semantic-dashboard-identity-e1",
+            "hold-term-bgp-reflector-e1",
+            "hold-ambiguous-mirror-e1",
+            "hold-semantic-cold-archive-e1",
+            "hold-semantic-backpressure-e1"
+          ],
+          "channel_counts": {
+            "structured": 0,
+            "fts5": 10,
+            "vector": 30
+          },
+          "stage_timings_ms": {
+            "structured": 3.582,
+            "fts5": 36.736,
+            "vector": 40.912,
+            "ranking_deduplication": 1.934,
+            "context": 0.127,
+            "total": 87.203
+          }
+        },
+        {
+          "query_id": "hold-unanswerable-tax-record",
+          "split": "heldout_evaluation",
+          "category": "unanswerable",
+          "relevant_document_ids": [],
+          "hard_negative_document_ids": [
+            "hold-decoy-timeout-batch"
+          ],
+          "ranked_document_ids": [
+            "hold-ambiguous-mirror-e1",
+            "hold-semantic-dashboard-identity-e1",
+            "hold-term-bgp-reflector-e1",
+            "hold-semantic-backpressure-e1",
+            "hold-semantic-dashboard-identity-e2"
+          ],
+          "top5_document_ids": [
+            "hold-ambiguous-mirror-e1",
+            "hold-semantic-dashboard-identity-e1",
+            "hold-term-bgp-reflector-e1",
+            "hold-semantic-backpressure-e1",
+            "hold-semantic-dashboard-identity-e2"
+          ],
+          "channel_counts": {
+            "structured": 0,
+            "fts5": 13,
+            "vector": 30
+          },
+          "stage_timings_ms": {
+            "structured": 4.092,
+            "fts5": 42.361,
+            "vector": 39.351,
+            "ranking_deduplication": 2.235,
+            "context": 0.283,
+            "total": 90.949
+          }
+        }
+      ],
+      "bootstrap_vs_baseline": {
+        "resamples": 10000,
+        "seed": 20261213,
+        "undefined_relative_reduction_resamples": 0,
+        "effects": {
+          "precision_at_5": {
+            "lower_95": 0.0,
+            "upper_95": 0.025000000000000022
+          },
+          "recall_at_5": {
+            "lower_95": 0.0,
+            "upper_95": 0.07500000000000007
+          },
+          "mrr_at_5": {
+            "lower_95": 0.0,
+            "upper_95": 0.0
+          },
+          "miss_rate_at_5_reduction": {
+            "lower_95": 0.0,
+            "upper_95": 0.07500000000000007
+          },
+          "relative_miss_rate_reduction": {
+            "lower_95": 0.0,
+            "upper_95": 0.40000000000000036
+          }
+        }
+      },
+      "latency": {
+        "median_ms": 104.56055000031483,
+        "p95_ms": 136.9469149978613,
+        "median_delta_ms": 0.9435500014660647,
+        "p95_delta_ms": 11.946630000966252,
+        "median_relative_increase": 0.009106131247541782,
+        "p95_relative_increase": 0.0955728221040697,
+        "paired_bootstrap_95_ci": {
+          "median_delta_ms": {
+            "lower_95": -4.787949999808916,
+            "upper_95": 5.155599999852711
+          },
+          "p95_delta_ms": {
+            "lower_95": -8.10177000166729,
+            "upper_95": 99.06010000486276
+          },
+          "median_relative_increase": {
+            "lower_95": -0.04523196028317611,
+            "upper_95": 0.050524109637005044
+          },
+          "p95_relative_increase": {
+            "lower_95": -0.060655238232997455,
+            "upper_95": 0.7932264329073992
+          }
+        },
+        "median_guardrail": "pass",
+        "p95_guardrail": "inconclusive"
+      },
+      "latency_components": {
+        "additional_reranking": {
+          "median_ms": 1.7839499978435924,
+          "p95_ms": 2.720145000057528
+        },
+        "cross_encoder_inference": {
+          "median_ms": 0.0,
+          "p95_ms": 0.0
+        },
+        "paired_rounds": 5,
+        "warm_query_observations_per_scenario": 120
+      }
+    },
+    {
+      "config_id": "stage5-cross-encoder-top10-v1",
+      "scenario": "C-cross-encoder-R10",
+      "metrics": {
+        "k": 5,
+        "query_count": 24,
+        "answerable_query_count": 21,
+        "no_relevant_query_count": 3,
+        "relevant_pair_count": 51,
+        "retrieved_relevant_count": 48,
+        "precision_denominator": 120,
+        "precision_at_5": 0.39999999999999997,
+        "recall_at_5": 0.9444444444444444,
+        "mrr_at_5": 0.9761904761904762,
+        "miss_rate_at_5": 0.05555555555555558,
+        "complete_answerable_query_rate": 0.8571428571428571,
+        "multi_document_completeness": 0.8571428571428571,
+        "answerable_query_failure_rate": 0.0,
+        "unanswerable_query_count": 3,
+        "unanswerable_empty_result_count": 0,
+        "unanswerable_hard_negative_hit_count": 0,
+        "relative_miss_rate_reduction": 0.72,
+        "target_30_percent_met": true
+      },
+      "delta_vs_baseline": {
+        "precision_at_5": 0.05833333333333324,
+        "recall_at_5": 0.1428571428571429,
+        "mrr_at_5": 0.0714285714285714,
+        "miss_rate_reduction": 0.1428571428571429
+      },
+      "query_changes_vs_baseline": {
+        "improved": 6,
+        "degraded": 0,
+        "unchanged": 15,
+        "top5_ranking_changed": 24
+      },
+      "query_level_results": [
+        {
+          "query_id": "hold-ambiguous-canary",
+          "split": "heldout_evaluation",
+          "category": "ambiguous",
+          "relevant_document_ids": [
+            "hold-ambiguous-canary-e1",
+            "hold-ambiguous-canary-e2"
+          ],
+          "hard_negative_document_ids": [
+            "hold-decoy-canary-alarm",
+            "hold-decoy-timeout-batch"
+          ],
+          "ranked_document_ids": [
+            "hold-ambiguous-canary-e2",
+            "hold-decoy-canary-alarm",
+            "hold-ambiguous-canary-e1",
+            "hold-semantic-cold-archive-e1",
+            "hold-term-bgp-reflector-e1"
+          ],
+          "top5_document_ids": [
+            "hold-ambiguous-canary-e2",
+            "hold-decoy-canary-alarm",
+            "hold-ambiguous-canary-e1",
+            "hold-semantic-cold-archive-e1",
+            "hold-term-bgp-reflector-e1"
+          ],
+          "channel_counts": {
+            "structured": 0,
+            "fts5": 17,
+            "vector": 30
+          },
+          "stage_timings_ms": {
+            "structured": 5.175,
+            "fts5": 21.807,
+            "vector": 37.153,
+            "ranking_deduplication": 337.364,
+            "context": 0.232,
+            "total": 404.798
+          }
+        },
+        {
+          "query_id": "hold-ambiguous-lease",
+          "split": "heldout_evaluation",
+          "category": "ambiguous",
+          "relevant_document_ids": [
+            "hold-ambiguous-lease-e1",
+            "hold-ambiguous-lease-e2",
+            "hold-ambiguous-lease-e3"
+          ],
+          "hard_negative_document_ids": [
+            "hold-decoy-route-lease",
+            "hold-decoy-timeout-batch"
+          ],
+          "ranked_document_ids": [
+            "hold-ambiguous-lease-e2",
+            "hold-ambiguous-lease-e1",
+            "hold-semantic-cold-archive-e1",
+            "hold-ambiguous-lease-e3",
+            "hold-exact-pulse-threshold-e2"
+          ],
+          "top5_document_ids": [
+            "hold-ambiguous-lease-e2",
+            "hold-ambiguous-lease-e1",
+            "hold-semantic-cold-archive-e1",
+            "hold-ambiguous-lease-e3",
+            "hold-exact-pulse-threshold-e2"
+          ],
+          "channel_counts": {
+            "structured": 0,
+            "fts5": 13,
+            "vector": 30
+          },
+          "stage_timings_ms": {
+            "structured": 5.048,
+            "fts5": 30.353,
+            "vector": 37.818,
+            "ranking_deduplication": 375.415,
+            "context": 0.141,
+            "total": 452.843
+          }
+        },
+        {
+          "query_id": "hold-ambiguous-mirror",
+          "split": "heldout_evaluation",
+          "category": "ambiguous",
+          "relevant_document_ids": [
+            "hold-ambiguous-mirror-e1",
+            "hold-ambiguous-mirror-e2"
+          ],
+          "hard_negative_document_ids": [
+            "hold-decoy-route-lease",
+            "hold-decoy-canary-alarm"
+          ],
+          "ranked_document_ids": [
+            "hold-ambiguous-mirror-e1",
+            "hold-decoy-mirror-capture",
+            "hold-ambiguous-mirror-e2",
+            "hold-term-bgp-reflector-e1",
+            "hold-semantic-backpressure-e1"
+          ],
+          "top5_document_ids": [
+            "hold-ambiguous-mirror-e1",
+            "hold-decoy-mirror-capture",
+            "hold-ambiguous-mirror-e2",
+            "hold-term-bgp-reflector-e1",
+            "hold-semantic-backpressure-e1"
+          ],
+          "channel_counts": {
+            "structured": 0,
+            "fts5": 11,
+            "vector": 30
+          },
+          "stage_timings_ms": {
+            "structured": 4.317,
+            "fts5": 23.377,
+            "vector": 35.39,
+            "ranking_deduplication": 317.968,
+            "context": 0.319,
+            "total": 386.444
+          }
+        },
+        {
+          "query_id": "hold-detail-request-timeout",
+          "split": "heldout_evaluation",
+          "category": "specific_detail",
+          "relevant_document_ids": [
+            "hold-detail-request-timeout-e1",
+            "hold-detail-request-timeout-e2"
+          ],
+          "hard_negative_document_ids": [
+            "hold-decoy-timeout-batch",
+            "hold-decoy-quorum-ack"
+          ],
+          "ranked_document_ids": [
+            "hold-detail-request-timeout-e1",
+            "hold-detail-request-timeout-e2",
+            "hold-decoy-timeout-batch",
+            "hold-ambiguous-canary-e1",
+            "hold-paraphrase-canary-rollout-e1"
+          ],
+          "top5_document_ids": [
+            "hold-detail-request-timeout-e1",
+            "hold-detail-request-timeout-e2",
+            "hold-decoy-timeout-batch",
+            "hold-ambiguous-canary-e1",
+            "hold-paraphrase-canary-rollout-e1"
+          ],
+          "channel_counts": {
+            "structured": 0,
+            "fts5": 23,
+            "vector": 30
+          },
+          "stage_timings_ms": {
+            "structured": 6.453,
+            "fts5": 49.364,
+            "vector": 56.424,
+            "ranking_deduplication": 390.817,
+            "context": 0.367,
+            "total": 507.951
+          }
+        },
+        {
+          "query_id": "hold-detail-sensor-cutoff",
+          "split": "heldout_evaluation",
+          "category": "specific_detail",
+          "relevant_document_ids": [
+            "hold-detail-sensor-cutoff-e1",
+            "hold-detail-sensor-cutoff-e2",
+            "hold-detail-sensor-cutoff-e3"
+          ],
+          "hard_negative_document_ids": [
+            "hold-decoy-canary-alarm"
+          ],
+          "ranked_document_ids": [
+            "hold-detail-sensor-cutoff-e1",
+            "hold-detail-sensor-cutoff-e2",
+            "hold-detail-sensor-cutoff-e3",
+            "hold-exact-rack-reserve-e1",
+            "hold-paraphrase-maintenance-window-e1"
+          ],
+          "top5_document_ids": [
+            "hold-detail-sensor-cutoff-e1",
+            "hold-detail-sensor-cutoff-e2",
+            "hold-detail-sensor-cutoff-e3",
+            "hold-exact-rack-reserve-e1",
+            "hold-paraphrase-maintenance-window-e1"
+          ],
+          "channel_counts": {
+            "structured": 0,
+            "fts5": 23,
+            "vector": 30
+          },
+          "stage_timings_ms": {
+            "structured": 4.378,
+            "fts5": 40.335,
+            "vector": 37.558,
+            "ranking_deduplication": 372.523,
+            "context": 0.2,
+            "total": 460.421
+          }
+        },
+        {
+          "query_id": "hold-detail-telemetry-window",
+          "split": "heldout_evaluation",
+          "category": "specific_detail",
+          "relevant_document_ids": [
+            "hold-detail-telemetry-window-e1",
+            "hold-detail-telemetry-window-e2"
+          ],
+          "hard_negative_document_ids": [
+            "hold-decoy-timeout-batch"
+          ],
+          "ranked_document_ids": [
+            "hold-detail-telemetry-window-e1",
+            "hold-semantic-cold-archive-e1",
+            "hold-detail-telemetry-window-e2",
+            "hold-semantic-cold-archive-e2",
+            "hold-multi-regional-failover-e2"
+          ],
+          "top5_document_ids": [
+            "hold-detail-telemetry-window-e1",
+            "hold-semantic-cold-archive-e1",
+            "hold-detail-telemetry-window-e2",
+            "hold-semantic-cold-archive-e2",
+            "hold-multi-regional-failover-e2"
+          ],
+          "channel_counts": {
+            "structured": 0,
+            "fts5": 27,
+            "vector": 30
+          },
+          "stage_timings_ms": {
+            "structured": 5.151,
+            "fts5": 40.449,
+            "vector": 38.443,
+            "ranking_deduplication": 370.232,
+            "context": 0.151,
+            "total": 459.631
+          }
+        },
+        {
+          "query_id": "hold-exact-pulse-threshold",
+          "split": "heldout_evaluation",
+          "category": "exact_match",
+          "relevant_document_ids": [
+            "hold-exact-pulse-threshold-e1",
+            "hold-exact-pulse-threshold-e2",
+            "hold-exact-pulse-threshold-e3"
+          ],
+          "hard_negative_document_ids": [
+            "hold-decoy-timeout-batch",
+            "hold-decoy-canary-alarm"
+          ],
+          "ranked_document_ids": [
+            "hold-exact-pulse-threshold-e2",
+            "hold-exact-pulse-threshold-e1",
+            "hold-exact-pulse-threshold-e3",
+            "hold-paraphrase-temporary-access-e1",
+            "hold-semantic-cold-archive-e1"
+          ],
+          "top5_document_ids": [
+            "hold-exact-pulse-threshold-e2",
+            "hold-exact-pulse-threshold-e1",
+            "hold-exact-pulse-threshold-e3",
+            "hold-paraphrase-temporary-access-e1",
+            "hold-semantic-cold-archive-e1"
+          ],
+          "channel_counts": {
+            "structured": 0,
+            "fts5": 15,
+            "vector": 30
+          },
+          "stage_timings_ms": {
+            "structured": 5.451,
+            "fts5": 39.914,
+            "vector": 42.595,
+            "ranking_deduplication": 367.667,
+            "context": 0.192,
+            "total": 459.772
+          }
+        },
+        {
+          "query_id": "hold-exact-rack-reserve",
+          "split": "heldout_evaluation",
+          "category": "exact_match",
+          "relevant_document_ids": [
+            "hold-exact-rack-reserve-e1",
+            "hold-exact-rack-reserve-e2"
+          ],
+          "hard_negative_document_ids": [
+            "hold-decoy-timeout-batch"
+          ],
+          "ranked_document_ids": [
+            "hold-exact-rack-reserve-e1",
+            "hold-exact-rack-reserve-e2",
+            "hold-detail-sensor-cutoff-e1",
+            "hold-ambiguous-lease-e1",
+            "hold-detail-sensor-cutoff-e2"
+          ],
+          "top5_document_ids": [
+            "hold-exact-rack-reserve-e1",
+            "hold-exact-rack-reserve-e2",
+            "hold-detail-sensor-cutoff-e1",
+            "hold-ambiguous-lease-e1",
+            "hold-detail-sensor-cutoff-e2"
+          ],
+          "channel_counts": {
+            "structured": 0,
+            "fts5": 22,
+            "vector": 30
+          },
+          "stage_timings_ms": {
+            "structured": 3.923,
+            "fts5": 48.299,
+            "vector": 41.377,
+            "ranking_deduplication": 424.54,
+            "context": 0.263,
+            "total": 521.619
+          }
+        },
+        {
+          "query_id": "hold-exact-stream-identity",
+          "split": "heldout_evaluation",
+          "category": "exact_match",
+          "relevant_document_ids": [
+            "hold-exact-stream-identity-e1",
+            "hold-exact-stream-identity-e2"
+          ],
+          "hard_negative_document_ids": [
+            "hold-decoy-quorum-ack"
+          ],
+          "ranked_document_ids": [
+            "hold-exact-stream-identity-e1",
+            "hold-exact-stream-identity-e2",
+            "hold-multi-regional-failover-e2",
+            "hold-multi-regional-failover-e3",
+            "hold-detail-telemetry-window-e1"
+          ],
+          "top5_document_ids": [
+            "hold-exact-stream-identity-e1",
+            "hold-exact-stream-identity-e2",
+            "hold-multi-regional-failover-e2",
+            "hold-multi-regional-failover-e3",
+            "hold-detail-telemetry-window-e1"
+          ],
+          "channel_counts": {
+            "structured": 0,
+            "fts5": 18,
+            "vector": 30
+          },
+          "stage_timings_ms": {
+            "structured": 4.787,
+            "fts5": 46.031,
+            "vector": 47.462,
+            "ranking_deduplication": 404.563,
+            "context": 0.169,
+            "total": 507.591
+          }
+        },
+        {
+          "query_id": "hold-multi-audit-provenance",
+          "split": "heldout_evaluation",
+          "category": "multi_document",
+          "relevant_document_ids": [
+            "hold-multi-audit-provenance-e1",
+            "hold-multi-audit-provenance-e2",
+            "hold-multi-audit-provenance-e3"
+          ],
+          "hard_negative_document_ids": [
+            "hold-decoy-timeout-batch"
+          ],
+          "ranked_document_ids": [
+            "hold-multi-audit-provenance-e3",
+            "hold-multi-audit-provenance-e1",
+            "hold-ambiguous-canary-e1",
+            "hold-multi-audit-provenance-e2",
+            "hold-detail-request-timeout-e1"
+          ],
+          "top5_document_ids": [
+            "hold-multi-audit-provenance-e3",
+            "hold-multi-audit-provenance-e1",
+            "hold-ambiguous-canary-e1",
+            "hold-multi-audit-provenance-e2",
+            "hold-detail-request-timeout-e1"
+          ],
+          "channel_counts": {
+            "structured": 0,
+            "fts5": 21,
+            "vector": 30
+          },
+          "stage_timings_ms": {
+            "structured": 4.685,
+            "fts5": 43.687,
+            "vector": 44.48,
+            "ranking_deduplication": 428.359,
+            "context": 0.173,
+            "total": 525.117
+          }
+        },
+        {
+          "query_id": "hold-multi-change-approval",
+          "split": "heldout_evaluation",
+          "category": "multi_document",
+          "relevant_document_ids": [
+            "hold-multi-change-approval-e1",
+            "hold-multi-change-approval-e2",
+            "hold-multi-change-approval-e3"
+          ],
+          "hard_negative_document_ids": [
+            "hold-decoy-canary-alarm",
+            "hold-decoy-route-lease"
+          ],
+          "ranked_document_ids": [
+            "hold-multi-change-approval-e1",
+            "hold-multi-change-approval-e3",
+            "hold-multi-change-approval-e2",
+            "hold-multi-audit-provenance-e2",
+            "hold-paraphrase-maintenance-window-e1"
+          ],
+          "top5_document_ids": [
+            "hold-multi-change-approval-e1",
+            "hold-multi-change-approval-e3",
+            "hold-multi-change-approval-e2",
+            "hold-multi-audit-provenance-e2",
+            "hold-paraphrase-maintenance-window-e1"
+          ],
+          "channel_counts": {
+            "structured": 0,
+            "fts5": 16,
+            "vector": 30
+          },
+          "stage_timings_ms": {
+            "structured": 4.678,
+            "fts5": 45.049,
+            "vector": 42.106,
+            "ranking_deduplication": 359.71,
+            "context": 0.215,
+            "total": 456.115
+          }
+        },
+        {
+          "query_id": "hold-multi-regional-failover",
+          "split": "heldout_evaluation",
+          "category": "multi_document",
+          "relevant_document_ids": [
+            "hold-multi-regional-failover-e1",
+            "hold-multi-regional-failover-e2",
+            "hold-multi-regional-failover-e3"
+          ],
+          "hard_negative_document_ids": [
+            "hold-decoy-route-lease",
+            "hold-decoy-timeout-batch"
+          ],
+          "ranked_document_ids": [
+            "hold-multi-regional-failover-e3",
+            "hold-multi-regional-failover-e2",
+            "hold-paraphrase-maintenance-window-e2",
+            "hold-semantic-cold-archive-e1",
+            "hold-detail-telemetry-window-e1"
+          ],
+          "top5_document_ids": [
+            "hold-multi-regional-failover-e3",
+            "hold-multi-regional-failover-e2",
+            "hold-paraphrase-maintenance-window-e2",
+            "hold-semantic-cold-archive-e1",
+            "hold-detail-telemetry-window-e1"
+          ],
+          "channel_counts": {
+            "structured": 0,
+            "fts5": 28,
+            "vector": 30
+          },
+          "stage_timings_ms": {
+            "structured": 3.571,
+            "fts5": 38.642,
+            "vector": 39.985,
+            "ranking_deduplication": 383.268,
+            "context": 0.242,
+            "total": 470.172
+          }
+        },
+        {
+          "query_id": "hold-paraphrase-canary-rollout",
+          "split": "heldout_evaluation",
+          "category": "paraphrase",
+          "relevant_document_ids": [
+            "hold-paraphrase-canary-rollout-e1",
+            "hold-paraphrase-canary-rollout-e2"
+          ],
+          "hard_negative_document_ids": [
+            "hold-decoy-canary-alarm",
+            "hold-decoy-canary-alarm-copy"
+          ],
+          "ranked_document_ids": [
+            "hold-paraphrase-canary-rollout-e1",
+            "hold-ambiguous-canary-e1",
+            "hold-multi-audit-provenance-e3",
+            "hold-detail-request-timeout-e1",
+            "hold-ambiguous-canary-e2"
+          ],
+          "top5_document_ids": [
+            "hold-paraphrase-canary-rollout-e1",
+            "hold-ambiguous-canary-e1",
+            "hold-multi-audit-provenance-e3",
+            "hold-detail-request-timeout-e1",
+            "hold-ambiguous-canary-e2"
+          ],
+          "channel_counts": {
+            "structured": 0,
+            "fts5": 23,
+            "vector": 30
+          },
+          "stage_timings_ms": {
+            "structured": 5.076,
+            "fts5": 47.732,
+            "vector": 56.101,
+            "ranking_deduplication": 458.171,
+            "context": 0.218,
+            "total": 571.529
+          }
+        },
+        {
+          "query_id": "hold-paraphrase-maintenance-window",
+          "split": "heldout_evaluation",
+          "category": "paraphrase",
+          "relevant_document_ids": [
+            "hold-paraphrase-maintenance-window-e1",
+            "hold-paraphrase-maintenance-window-e2",
+            "hold-paraphrase-maintenance-window-e3"
+          ],
+          "hard_negative_document_ids": [
+            "hold-decoy-timeout-batch",
+            "hold-decoy-route-lease"
+          ],
+          "ranked_document_ids": [
+            "hold-paraphrase-maintenance-window-e2",
+            "hold-paraphrase-maintenance-window-e1",
+            "hold-paraphrase-maintenance-window-e3",
+            "hold-ambiguous-lease-e1",
+            "hold-exact-rack-reserve-e2"
+          ],
+          "top5_document_ids": [
+            "hold-paraphrase-maintenance-window-e2",
+            "hold-paraphrase-maintenance-window-e1",
+            "hold-paraphrase-maintenance-window-e3",
+            "hold-ambiguous-lease-e1",
+            "hold-exact-rack-reserve-e2"
+          ],
+          "channel_counts": {
+            "structured": 0,
+            "fts5": 19,
+            "vector": 30
+          },
+          "stage_timings_ms": {
+            "structured": 5.898,
+            "fts5": 44.103,
+            "vector": 42.132,
+            "ranking_deduplication": 367.044,
+            "context": 0.241,
+            "total": 464.807
+          }
+        },
+        {
+          "query_id": "hold-paraphrase-temporary-access",
+          "split": "heldout_evaluation",
+          "category": "paraphrase",
+          "relevant_document_ids": [
+            "hold-paraphrase-temporary-access-e1",
+            "hold-paraphrase-temporary-access-e2"
+          ],
+          "hard_negative_document_ids": [
+            "hold-decoy-quorum-ack",
+            "hold-decoy-route-lease"
+          ],
+          "ranked_document_ids": [
+            "hold-paraphrase-temporary-access-e1",
+            "hold-paraphrase-temporary-access-e2",
+            "hold-multi-audit-provenance-e2",
+            "hold-semantic-cold-archive-e2",
+            "hold-semantic-cold-archive-e1"
+          ],
+          "top5_document_ids": [
+            "hold-paraphrase-temporary-access-e1",
+            "hold-paraphrase-temporary-access-e2",
+            "hold-multi-audit-provenance-e2",
+            "hold-semantic-cold-archive-e2",
+            "hold-semantic-cold-archive-e1"
+          ],
+          "channel_counts": {
+            "structured": 0,
+            "fts5": 14,
+            "vector": 30
+          },
+          "stage_timings_ms": {
+            "structured": 5.595,
+            "fts5": 44.148,
+            "vector": 46.038,
+            "ranking_deduplication": 543.486,
+            "context": 0.241,
+            "total": 644.455
+          }
+        },
+        {
+          "query_id": "hold-semantic-backpressure",
+          "split": "heldout_evaluation",
+          "category": "semantic_match",
+          "relevant_document_ids": [
+            "hold-semantic-backpressure-e1",
+            "hold-semantic-backpressure-e2",
+            "hold-semantic-backpressure-e3"
+          ],
+          "hard_negative_document_ids": [
+            "hold-decoy-quorum-ack",
+            "hold-decoy-timeout-batch"
+          ],
+          "ranked_document_ids": [
+            "hold-semantic-backpressure-e3",
+            "hold-semantic-backpressure-e1",
+            "hold-exact-stream-identity-e2",
+            "hold-detail-sensor-cutoff-e3",
+            "hold-exact-pulse-threshold-e2"
+          ],
+          "top5_document_ids": [
+            "hold-semantic-backpressure-e3",
+            "hold-semantic-backpressure-e1",
+            "hold-exact-stream-identity-e2",
+            "hold-detail-sensor-cutoff-e3",
+            "hold-exact-pulse-threshold-e2"
+          ],
+          "channel_counts": {
+            "structured": 0,
+            "fts5": 16,
+            "vector": 30
+          },
+          "stage_timings_ms": {
+            "structured": 5.689,
+            "fts5": 54.769,
+            "vector": 61.544,
+            "ranking_deduplication": 475.745,
+            "context": 0.293,
+            "total": 603.299
+          }
+        },
+        {
+          "query_id": "hold-semantic-cold-archive",
+          "split": "heldout_evaluation",
+          "category": "semantic_match",
+          "relevant_document_ids": [
+            "hold-semantic-cold-archive-e1",
+            "hold-semantic-cold-archive-e2"
+          ],
+          "hard_negative_document_ids": [
+            "hold-decoy-timeout-batch"
+          ],
+          "ranked_document_ids": [
+            "hold-detail-telemetry-window-e1",
+            "hold-semantic-cold-archive-e1",
+            "hold-semantic-cold-archive-e2",
+            "hold-detail-telemetry-window-e2",
+            "hold-multi-regional-failover-e3"
+          ],
+          "top5_document_ids": [
+            "hold-detail-telemetry-window-e1",
+            "hold-semantic-cold-archive-e1",
+            "hold-semantic-cold-archive-e2",
+            "hold-detail-telemetry-window-e2",
+            "hold-multi-regional-failover-e3"
+          ],
+          "channel_counts": {
+            "structured": 0,
+            "fts5": 22,
+            "vector": 30
+          },
+          "stage_timings_ms": {
+            "structured": 4.459,
+            "fts5": 47.879,
+            "vector": 47.354,
+            "ranking_deduplication": 523.009,
+            "context": 0.222,
+            "total": 626.838
+          }
+        },
+        {
+          "query_id": "hold-semantic-dashboard-identity",
+          "split": "heldout_evaluation",
+          "category": "semantic_match",
+          "relevant_document_ids": [
+            "hold-semantic-dashboard-identity-e1",
+            "hold-semantic-dashboard-identity-e2"
+          ],
+          "hard_negative_document_ids": [
+            "hold-decoy-mirror-capture",
+            "hold-decoy-canary-alarm"
+          ],
+          "ranked_document_ids": [
+            "hold-semantic-dashboard-identity-e1",
+            "hold-term-quorum-e2",
+            "hold-ambiguous-mirror-e2",
+            "hold-semantic-dashboard-identity-e2",
+            "hold-semantic-cold-archive-e1"
+          ],
+          "top5_document_ids": [
+            "hold-semantic-dashboard-identity-e1",
+            "hold-term-quorum-e2",
+            "hold-ambiguous-mirror-e2",
+            "hold-semantic-dashboard-identity-e2",
+            "hold-semantic-cold-archive-e1"
+          ],
+          "channel_counts": {
+            "structured": 0,
+            "fts5": 23,
+            "vector": 30
+          },
+          "stage_timings_ms": {
+            "structured": 5.321,
+            "fts5": 46.886,
+            "vector": 58.095,
+            "ranking_deduplication": 600.618,
+            "context": 0.225,
+            "total": 716.326
+          }
+        },
+        {
+          "query_id": "hold-term-bgp-reflector",
+          "split": "heldout_evaluation",
+          "category": "technical_terminology",
+          "relevant_document_ids": [
+            "hold-term-bgp-reflector-e1",
+            "hold-term-bgp-reflector-e2"
+          ],
+          "hard_negative_document_ids": [
+            "hold-decoy-route-lease"
+          ],
+          "ranked_document_ids": [
+            "hold-term-bgp-reflector-e1",
+            "hold-ambiguous-mirror-e1",
+            "hold-term-bgp-reflector-e2",
+            "hold-ambiguous-mirror-e2",
+            "hold-decoy-mirror-capture"
+          ],
+          "top5_document_ids": [
+            "hold-term-bgp-reflector-e1",
+            "hold-ambiguous-mirror-e1",
+            "hold-term-bgp-reflector-e2",
+            "hold-ambiguous-mirror-e2",
+            "hold-decoy-mirror-capture"
+          ],
+          "channel_counts": {
+            "structured": 0,
+            "fts5": 22,
+            "vector": 30
+          },
+          "stage_timings_ms": {
+            "structured": 3.61,
+            "fts5": 44.773,
+            "vector": 47.593,
+            "ranking_deduplication": 383.181,
+            "context": 0.262,
+            "total": 483.579
+          }
+        },
+        {
+          "query_id": "hold-term-idempotency-key",
+          "split": "heldout_evaluation",
+          "category": "technical_terminology",
+          "relevant_document_ids": [
+            "hold-term-idempotency-key-e1",
+            "hold-term-idempotency-key-e2"
+          ],
+          "hard_negative_document_ids": [
+            "hold-decoy-quorum-ack",
+            "hold-decoy-timeout-batch"
+          ],
+          "ranked_document_ids": [
+            "hold-term-idempotency-key-e1",
+            "hold-term-idempotency-key-e2",
+            "hold-exact-stream-identity-e2",
+            "hold-decoy-quorum-ack",
+            "hold-term-bgp-reflector-e1"
+          ],
+          "top5_document_ids": [
+            "hold-term-idempotency-key-e1",
+            "hold-term-idempotency-key-e2",
+            "hold-exact-stream-identity-e2",
+            "hold-decoy-quorum-ack",
+            "hold-term-bgp-reflector-e1"
+          ],
+          "channel_counts": {
+            "structured": 0,
+            "fts5": 14,
+            "vector": 30
+          },
+          "stage_timings_ms": {
+            "structured": 3.749,
+            "fts5": 43.992,
+            "vector": 41.245,
+            "ranking_deduplication": 423.323,
+            "context": 0.191,
+            "total": 516.341
+          }
+        },
+        {
+          "query_id": "hold-term-quorum",
+          "split": "heldout_evaluation",
+          "category": "technical_terminology",
+          "relevant_document_ids": [
+            "hold-term-quorum-e1",
+            "hold-term-quorum-e2",
+            "hold-term-quorum-e3"
+          ],
+          "hard_negative_document_ids": [
+            "hold-decoy-quorum-ack"
+          ],
+          "ranked_document_ids": [
+            "hold-term-quorum-e1",
+            "hold-term-quorum-e3",
+            "hold-term-quorum-e2",
+            "hold-multi-change-approval-e2",
+            "hold-ambiguous-mirror-e1"
+          ],
+          "top5_document_ids": [
+            "hold-term-quorum-e1",
+            "hold-term-quorum-e3",
+            "hold-term-quorum-e2",
+            "hold-multi-change-approval-e2",
+            "hold-ambiguous-mirror-e1"
+          ],
+          "channel_counts": {
+            "structured": 0,
+            "fts5": 21,
+            "vector": 30
+          },
+          "stage_timings_ms": {
+            "structured": 5.683,
+            "fts5": 46.545,
+            "vector": 52.164,
+            "ranking_deduplication": 426.687,
+            "context": 0.25,
+            "total": 535.546
+          }
+        },
+        {
+          "query_id": "hold-unanswerable-clinical-trial",
+          "split": "heldout_evaluation",
+          "category": "unanswerable",
+          "relevant_document_ids": [],
+          "hard_negative_document_ids": [
+            "hold-decoy-canary-alarm"
+          ],
+          "ranked_document_ids": [
+            "hold-semantic-cold-archive-e1",
+            "hold-multi-regional-failover-e1",
+            "hold-term-quorum-e3",
+            "hold-multi-change-approval-e3",
+            "hold-exact-pulse-threshold-e2"
+          ],
+          "top5_document_ids": [
+            "hold-semantic-cold-archive-e1",
+            "hold-multi-regional-failover-e1",
+            "hold-term-quorum-e3",
+            "hold-multi-change-approval-e3",
+            "hold-exact-pulse-threshold-e2"
+          ],
+          "channel_counts": {
+            "structured": 0,
+            "fts5": 15,
+            "vector": 30
+          },
+          "stage_timings_ms": {
+            "structured": 5.002,
+            "fts5": 48.203,
+            "vector": 60.514,
+            "ranking_deduplication": 374.391,
+            "context": 0.176,
+            "total": 494.258
+          }
+        },
+        {
+          "query_id": "hold-unanswerable-satellite-image",
+          "split": "heldout_evaluation",
+          "category": "unanswerable",
+          "relevant_document_ids": [],
+          "hard_negative_document_ids": [
+            "hold-decoy-mirror-capture"
+          ],
+          "ranked_document_ids": [
+            "hold-semantic-cold-archive-e1",
+            "hold-exact-pulse-threshold-e2",
+            "hold-multi-audit-provenance-e2",
+            "hold-ambiguous-mirror-e2",
+            "hold-semantic-backpressure-e1"
+          ],
+          "top5_document_ids": [
+            "hold-semantic-cold-archive-e1",
+            "hold-exact-pulse-threshold-e2",
+            "hold-multi-audit-provenance-e2",
+            "hold-ambiguous-mirror-e2",
+            "hold-semantic-backpressure-e1"
+          ],
+          "channel_counts": {
+            "structured": 0,
+            "fts5": 10,
+            "vector": 30
+          },
+          "stage_timings_ms": {
+            "structured": 4.489,
+            "fts5": 37.455,
+            "vector": 39.596,
+            "ranking_deduplication": 332.852,
+            "context": 0.243,
+            "total": 419.402
+          }
+        },
+        {
+          "query_id": "hold-unanswerable-tax-record",
+          "split": "heldout_evaluation",
+          "category": "unanswerable",
+          "relevant_document_ids": [],
+          "hard_negative_document_ids": [
+            "hold-decoy-timeout-batch"
+          ],
+          "ranked_document_ids": [
+            "hold-term-idempotency-key-e1",
+            "hold-multi-audit-provenance-e2",
+            "hold-semantic-backpressure-e1",
+            "hold-exact-pulse-threshold-e2",
+            "hold-semantic-cold-archive-e1"
+          ],
+          "top5_document_ids": [
+            "hold-term-idempotency-key-e1",
+            "hold-multi-audit-provenance-e2",
+            "hold-semantic-backpressure-e1",
+            "hold-exact-pulse-threshold-e2",
+            "hold-semantic-cold-archive-e1"
+          ],
+          "channel_counts": {
+            "structured": 0,
+            "fts5": 13,
+            "vector": 30
+          },
+          "stage_timings_ms": {
+            "structured": 3.422,
+            "fts5": 36.409,
+            "vector": 40.468,
+            "ranking_deduplication": 334.096,
+            "context": 0.249,
+            "total": 418.681
+          }
+        }
+      ],
+      "bootstrap_vs_baseline": {
+        "resamples": 10000,
+        "seed": 20261213,
+        "undefined_relative_reduction_resamples": 0,
+        "effects": {
+          "precision_at_5": {
+            "lower_95": 0.01666666666666672,
+            "upper_95": 0.10833333333333328
+          },
+          "recall_at_5": {
+            "lower_95": 0.045454545454545414,
+            "upper_95": 0.26515151515151525
+          },
+          "mrr_at_5": {
+            "lower_95": -0.04347826086956519,
+            "upper_95": 0.20454545454545459
+          },
+          "miss_rate_at_5_reduction": {
+            "lower_95": 0.045454545454545414,
+            "upper_95": 0.26515151515151525
+          },
+          "relative_miss_rate_reduction": {
+            "lower_95": 0.3529411764705887,
+            "upper_95": 1.0
+          }
+        }
+      },
+      "latency": {
+        "median_ms": 494.7001000000455,
+        "p95_ms": 626.0797949988046,
+        "median_delta_ms": 393.46335000118415,
+        "p95_delta_ms": 499.0861649985163,
+        "median_relative_increase": 3.8865663902249885,
+        "p95_relative_increase": 3.930009442185277,
+        "paired_bootstrap_95_ci": {
+          "median_delta_ms": {
+            "lower_95": 376.51200000254903,
+            "upper_95": 406.9743000000017
+          },
+          "p95_delta_ms": {
+            "lower_95": 432.456564998756,
+            "upper_95": 580.0676700004259
+          },
+          "median_relative_increase": {
+            "lower_95": 3.6847001007643954,
+            "upper_95": 4.0000029301748015
+          },
+          "p95_relative_increase": {
+            "lower_95": 3.0966864351012386,
+            "upper_95": 4.654302871114081
+          }
+        },
+        "median_guardrail": "fail",
+        "p95_guardrail": "fail"
+      },
+      "latency_components": {
+        "additional_reranking": {
+          "median_ms": 388.56154999848513,
+          "p95_ms": 500.66195999916084
+        },
+        "cross_encoder_inference": {
+          "median_ms": 388.50805000220134,
+          "p95_ms": 500.6286800000452
+        },
+        "paired_rounds": 5,
+        "warm_query_observations_per_scenario": 120
+      }
+    },
+    {
+      "config_id": "stage5-cross-encoder-top20-v1",
+      "scenario": "D-cross-encoder-R20",
+      "metrics": {
+        "k": 5,
+        "query_count": 24,
+        "answerable_query_count": 21,
+        "no_relevant_query_count": 3,
+        "relevant_pair_count": 51,
+        "retrieved_relevant_count": 48,
+        "precision_denominator": 120,
+        "precision_at_5": 0.39999999999999997,
+        "recall_at_5": 0.9444444444444444,
+        "mrr_at_5": 0.9761904761904762,
+        "miss_rate_at_5": 0.05555555555555558,
+        "complete_answerable_query_rate": 0.8571428571428571,
+        "multi_document_completeness": 0.8571428571428571,
+        "answerable_query_failure_rate": 0.0,
+        "unanswerable_query_count": 3,
+        "unanswerable_empty_result_count": 0,
+        "unanswerable_hard_negative_hit_count": 0,
+        "relative_miss_rate_reduction": 0.72,
+        "target_30_percent_met": true
+      },
+      "delta_vs_baseline": {
+        "precision_at_5": 0.05833333333333324,
+        "recall_at_5": 0.1428571428571429,
+        "mrr_at_5": 0.0714285714285714,
+        "miss_rate_reduction": 0.1428571428571429
+      },
+      "query_changes_vs_baseline": {
+        "improved": 7,
+        "degraded": 1,
+        "unchanged": 13,
+        "top5_ranking_changed": 24
+      },
+      "query_level_results": [
+        {
+          "query_id": "hold-ambiguous-canary",
+          "split": "heldout_evaluation",
+          "category": "ambiguous",
+          "relevant_document_ids": [
+            "hold-ambiguous-canary-e1",
+            "hold-ambiguous-canary-e2"
+          ],
+          "hard_negative_document_ids": [
+            "hold-decoy-canary-alarm",
+            "hold-decoy-timeout-batch"
+          ],
+          "ranked_document_ids": [
+            "hold-ambiguous-canary-e2",
+            "hold-decoy-canary-alarm",
+            "hold-ambiguous-canary-e1",
+            "hold-paraphrase-canary-rollout-e1",
+            "hold-paraphrase-canary-rollout-e2"
+          ],
+          "top5_document_ids": [
+            "hold-ambiguous-canary-e2",
+            "hold-decoy-canary-alarm",
+            "hold-ambiguous-canary-e1",
+            "hold-paraphrase-canary-rollout-e1",
+            "hold-paraphrase-canary-rollout-e2"
+          ],
+          "channel_counts": {
+            "structured": 0,
+            "fts5": 17,
+            "vector": 30
+          },
+          "stage_timings_ms": {
+            "structured": 4.816,
+            "fts5": 29.95,
+            "vector": 35.69,
+            "ranking_deduplication": 642.386,
+            "context": 0.522,
+            "total": 716.227
+          }
+        },
+        {
+          "query_id": "hold-ambiguous-lease",
+          "split": "heldout_evaluation",
+          "category": "ambiguous",
+          "relevant_document_ids": [
+            "hold-ambiguous-lease-e1",
+            "hold-ambiguous-lease-e2",
+            "hold-ambiguous-lease-e3"
+          ],
+          "hard_negative_document_ids": [
+            "hold-decoy-route-lease",
+            "hold-decoy-timeout-batch"
+          ],
+          "ranked_document_ids": [
+            "hold-ambiguous-lease-e2",
+            "hold-ambiguous-lease-e1",
+            "hold-decoy-route-lease",
+            "hold-term-idempotency-key-e2",
+            "hold-semantic-cold-archive-e1"
+          ],
+          "top5_document_ids": [
+            "hold-ambiguous-lease-e2",
+            "hold-ambiguous-lease-e1",
+            "hold-decoy-route-lease",
+            "hold-term-idempotency-key-e2",
+            "hold-semantic-cold-archive-e1"
+          ],
+          "channel_counts": {
+            "structured": 0,
+            "fts5": 13,
+            "vector": 30
+          },
+          "stage_timings_ms": {
+            "structured": 4.901,
+            "fts5": 24.847,
+            "vector": 35.707,
+            "ranking_deduplication": 639.454,
+            "context": 0.957,
+            "total": 709.392
+          }
+        },
+        {
+          "query_id": "hold-ambiguous-mirror",
+          "split": "heldout_evaluation",
+          "category": "ambiguous",
+          "relevant_document_ids": [
+            "hold-ambiguous-mirror-e1",
+            "hold-ambiguous-mirror-e2"
+          ],
+          "hard_negative_document_ids": [
+            "hold-decoy-route-lease",
+            "hold-decoy-canary-alarm"
+          ],
+          "ranked_document_ids": [
+            "hold-ambiguous-mirror-e1",
+            "hold-decoy-mirror-capture",
+            "hold-ambiguous-mirror-e2",
+            "hold-term-bgp-reflector-e1",
+            "hold-semantic-backpressure-e1"
+          ],
+          "top5_document_ids": [
+            "hold-ambiguous-mirror-e1",
+            "hold-decoy-mirror-capture",
+            "hold-ambiguous-mirror-e2",
+            "hold-term-bgp-reflector-e1",
+            "hold-semantic-backpressure-e1"
+          ],
+          "channel_counts": {
+            "structured": 0,
+            "fts5": 11,
+            "vector": 30
+          },
+          "stage_timings_ms": {
+            "structured": 4.389,
+            "fts5": 27.879,
+            "vector": 42.556,
+            "ranking_deduplication": 603.46,
+            "context": 0.195,
+            "total": 681.479
+          }
+        },
+        {
+          "query_id": "hold-detail-request-timeout",
+          "split": "heldout_evaluation",
+          "category": "specific_detail",
+          "relevant_document_ids": [
+            "hold-detail-request-timeout-e1",
+            "hold-detail-request-timeout-e2"
+          ],
+          "hard_negative_document_ids": [
+            "hold-decoy-timeout-batch",
+            "hold-decoy-quorum-ack"
+          ],
+          "ranked_document_ids": [
+            "hold-detail-request-timeout-e1",
+            "hold-detail-request-timeout-e2",
+            "hold-decoy-timeout-batch",
+            "hold-ambiguous-canary-e1",
+            "hold-decoy-route-lease"
+          ],
+          "top5_document_ids": [
+            "hold-detail-request-timeout-e1",
+            "hold-detail-request-timeout-e2",
+            "hold-decoy-timeout-batch",
+            "hold-ambiguous-canary-e1",
+            "hold-decoy-route-lease"
+          ],
+          "channel_counts": {
+            "structured": 0,
+            "fts5": 23,
+            "vector": 30
+          },
+          "stage_timings_ms": {
+            "structured": 4.024,
+            "fts5": 38.004,
+            "vector": 46.451,
+            "ranking_deduplication": 778.217,
+            "context": 0.265,
+            "total": 870.058
+          }
+        },
+        {
+          "query_id": "hold-detail-sensor-cutoff",
+          "split": "heldout_evaluation",
+          "category": "specific_detail",
+          "relevant_document_ids": [
+            "hold-detail-sensor-cutoff-e1",
+            "hold-detail-sensor-cutoff-e2",
+            "hold-detail-sensor-cutoff-e3"
+          ],
+          "hard_negative_document_ids": [
+            "hold-decoy-canary-alarm"
+          ],
+          "ranked_document_ids": [
+            "hold-detail-sensor-cutoff-e1",
+            "hold-detail-sensor-cutoff-e2",
+            "hold-detail-sensor-cutoff-e3",
+            "hold-exact-pulse-threshold-e2",
+            "hold-exact-pulse-threshold-e1"
+          ],
+          "top5_document_ids": [
+            "hold-detail-sensor-cutoff-e1",
+            "hold-detail-sensor-cutoff-e2",
+            "hold-detail-sensor-cutoff-e3",
+            "hold-exact-pulse-threshold-e2",
+            "hold-exact-pulse-threshold-e1"
+          ],
+          "channel_counts": {
+            "structured": 0,
+            "fts5": 23,
+            "vector": 30
+          },
+          "stage_timings_ms": {
+            "structured": 3.639,
+            "fts5": 41.855,
+            "vector": 41.868,
+            "ranking_deduplication": 784.406,
+            "context": 0.443,
+            "total": 876.574
+          }
+        },
+        {
+          "query_id": "hold-detail-telemetry-window",
+          "split": "heldout_evaluation",
+          "category": "specific_detail",
+          "relevant_document_ids": [
+            "hold-detail-telemetry-window-e1",
+            "hold-detail-telemetry-window-e2"
+          ],
+          "hard_negative_document_ids": [
+            "hold-decoy-timeout-batch"
+          ],
+          "ranked_document_ids": [
+            "hold-detail-telemetry-window-e1",
+            "hold-semantic-cold-archive-e1",
+            "hold-detail-telemetry-window-e2",
+            "hold-semantic-cold-archive-e2",
+            "hold-paraphrase-maintenance-window-e2"
+          ],
+          "top5_document_ids": [
+            "hold-detail-telemetry-window-e1",
+            "hold-semantic-cold-archive-e1",
+            "hold-detail-telemetry-window-e2",
+            "hold-semantic-cold-archive-e2",
+            "hold-paraphrase-maintenance-window-e2"
+          ],
+          "channel_counts": {
+            "structured": 0,
+            "fts5": 27,
+            "vector": 30
+          },
+          "stage_timings_ms": {
+            "structured": 5.536,
+            "fts5": 43.206,
+            "vector": 49.373,
+            "ranking_deduplication": 811.394,
+            "context": 0.42,
+            "total": 914.373
+          }
+        },
+        {
+          "query_id": "hold-exact-pulse-threshold",
+          "split": "heldout_evaluation",
+          "category": "exact_match",
+          "relevant_document_ids": [
+            "hold-exact-pulse-threshold-e1",
+            "hold-exact-pulse-threshold-e2",
+            "hold-exact-pulse-threshold-e3"
+          ],
+          "hard_negative_document_ids": [
+            "hold-decoy-timeout-batch",
+            "hold-decoy-canary-alarm"
+          ],
+          "ranked_document_ids": [
+            "hold-exact-pulse-threshold-e2",
+            "hold-exact-pulse-threshold-e1",
+            "hold-exact-pulse-threshold-e3",
+            "hold-multi-regional-failover-e1",
+            "hold-ambiguous-canary-e1"
+          ],
+          "top5_document_ids": [
+            "hold-exact-pulse-threshold-e2",
+            "hold-exact-pulse-threshold-e1",
+            "hold-exact-pulse-threshold-e3",
+            "hold-multi-regional-failover-e1",
+            "hold-ambiguous-canary-e1"
+          ],
+          "channel_counts": {
+            "structured": 0,
+            "fts5": 15,
+            "vector": 30
+          },
+          "stage_timings_ms": {
+            "structured": 4.782,
+            "fts5": 45.927,
+            "vector": 39.407,
+            "ranking_deduplication": 697.179,
+            "context": 0.229,
+            "total": 790.894
+          }
+        },
+        {
+          "query_id": "hold-exact-rack-reserve",
+          "split": "heldout_evaluation",
+          "category": "exact_match",
+          "relevant_document_ids": [
+            "hold-exact-rack-reserve-e1",
+            "hold-exact-rack-reserve-e2"
+          ],
+          "hard_negative_document_ids": [
+            "hold-decoy-timeout-batch"
+          ],
+          "ranked_document_ids": [
+            "hold-exact-rack-reserve-e1",
+            "hold-exact-rack-reserve-e2",
+            "hold-exact-pulse-threshold-e2",
+            "hold-detail-sensor-cutoff-e1",
+            "hold-ambiguous-lease-e1"
+          ],
+          "top5_document_ids": [
+            "hold-exact-rack-reserve-e1",
+            "hold-exact-rack-reserve-e2",
+            "hold-exact-pulse-threshold-e2",
+            "hold-detail-sensor-cutoff-e1",
+            "hold-ambiguous-lease-e1"
+          ],
+          "channel_counts": {
+            "structured": 0,
+            "fts5": 22,
+            "vector": 30
+          },
+          "stage_timings_ms": {
+            "structured": 6.155,
+            "fts5": 48.653,
+            "vector": 73.679,
+            "ranking_deduplication": 760.625,
+            "context": 0.485,
+            "total": 894.594
+          }
+        },
+        {
+          "query_id": "hold-exact-stream-identity",
+          "split": "heldout_evaluation",
+          "category": "exact_match",
+          "relevant_document_ids": [
+            "hold-exact-stream-identity-e1",
+            "hold-exact-stream-identity-e2"
+          ],
+          "hard_negative_document_ids": [
+            "hold-decoy-quorum-ack"
+          ],
+          "ranked_document_ids": [
+            "hold-exact-stream-identity-e1",
+            "hold-exact-stream-identity-e2",
+            "hold-multi-regional-failover-e2",
+            "hold-multi-regional-failover-e3",
+            "hold-semantic-backpressure-e1"
+          ],
+          "top5_document_ids": [
+            "hold-exact-stream-identity-e1",
+            "hold-exact-stream-identity-e2",
+            "hold-multi-regional-failover-e2",
+            "hold-multi-regional-failover-e3",
+            "hold-semantic-backpressure-e1"
+          ],
+          "channel_counts": {
+            "structured": 0,
+            "fts5": 18,
+            "vector": 30
+          },
+          "stage_timings_ms": {
+            "structured": 4.653,
+            "fts5": 42.57,
+            "vector": 58.765,
+            "ranking_deduplication": 825.453,
+            "context": 0.353,
+            "total": 936.461
+          }
+        },
+        {
+          "query_id": "hold-multi-audit-provenance",
+          "split": "heldout_evaluation",
+          "category": "multi_document",
+          "relevant_document_ids": [
+            "hold-multi-audit-provenance-e1",
+            "hold-multi-audit-provenance-e2",
+            "hold-multi-audit-provenance-e3"
+          ],
+          "hard_negative_document_ids": [
+            "hold-decoy-timeout-batch"
+          ],
+          "ranked_document_ids": [
+            "hold-multi-audit-provenance-e3",
+            "hold-multi-audit-provenance-e1",
+            "hold-ambiguous-canary-e1",
+            "hold-multi-audit-provenance-e2",
+            "hold-paraphrase-canary-rollout-e1"
+          ],
+          "top5_document_ids": [
+            "hold-multi-audit-provenance-e3",
+            "hold-multi-audit-provenance-e1",
+            "hold-ambiguous-canary-e1",
+            "hold-multi-audit-provenance-e2",
+            "hold-paraphrase-canary-rollout-e1"
+          ],
+          "channel_counts": {
+            "structured": 0,
+            "fts5": 21,
+            "vector": 30
+          },
+          "stage_timings_ms": {
+            "structured": 4.804,
+            "fts5": 37.052,
+            "vector": 41.191,
+            "ranking_deduplication": 861.999,
+            "context": 0.581,
+            "total": 950.319
+          }
+        },
+        {
+          "query_id": "hold-multi-change-approval",
+          "split": "heldout_evaluation",
+          "category": "multi_document",
+          "relevant_document_ids": [
+            "hold-multi-change-approval-e1",
+            "hold-multi-change-approval-e2",
+            "hold-multi-change-approval-e3"
+          ],
+          "hard_negative_document_ids": [
+            "hold-decoy-canary-alarm",
+            "hold-decoy-route-lease"
+          ],
+          "ranked_document_ids": [
+            "hold-multi-change-approval-e1",
+            "hold-multi-change-approval-e3",
+            "hold-multi-change-approval-e2",
+            "hold-multi-audit-provenance-e2",
+            "hold-term-quorum-e3"
+          ],
+          "top5_document_ids": [
+            "hold-multi-change-approval-e1",
+            "hold-multi-change-approval-e3",
+            "hold-multi-change-approval-e2",
+            "hold-multi-audit-provenance-e2",
+            "hold-term-quorum-e3"
+          ],
+          "channel_counts": {
+            "structured": 0,
+            "fts5": 16,
+            "vector": 30
+          },
+          "stage_timings_ms": {
+            "structured": 4.467,
+            "fts5": 44.889,
+            "vector": 49.955,
+            "ranking_deduplication": 720.429,
+            "context": 0.347,
+            "total": 824.893
+          }
+        },
+        {
+          "query_id": "hold-multi-regional-failover",
+          "split": "heldout_evaluation",
+          "category": "multi_document",
+          "relevant_document_ids": [
+            "hold-multi-regional-failover-e1",
+            "hold-multi-regional-failover-e2",
+            "hold-multi-regional-failover-e3"
+          ],
+          "hard_negative_document_ids": [
+            "hold-decoy-route-lease",
+            "hold-decoy-timeout-batch"
+          ],
+          "ranked_document_ids": [
+            "hold-multi-regional-failover-e3",
+            "hold-multi-regional-failover-e2",
+            "hold-multi-regional-failover-e1",
+            "hold-paraphrase-maintenance-window-e2",
+            "hold-semantic-cold-archive-e1"
+          ],
+          "top5_document_ids": [
+            "hold-multi-regional-failover-e3",
+            "hold-multi-regional-failover-e2",
+            "hold-multi-regional-failover-e1",
+            "hold-paraphrase-maintenance-window-e2",
+            "hold-semantic-cold-archive-e1"
+          ],
+          "channel_counts": {
+            "structured": 0,
+            "fts5": 28,
+            "vector": 30
+          },
+          "stage_timings_ms": {
+            "structured": 4.027,
+            "fts5": 40.244,
+            "vector": 48.175,
+            "ranking_deduplication": 728.79,
+            "context": 0.24,
+            "total": 825.983
+          }
+        },
+        {
+          "query_id": "hold-paraphrase-canary-rollout",
+          "split": "heldout_evaluation",
+          "category": "paraphrase",
+          "relevant_document_ids": [
+            "hold-paraphrase-canary-rollout-e1",
+            "hold-paraphrase-canary-rollout-e2"
+          ],
+          "hard_negative_document_ids": [
+            "hold-decoy-canary-alarm",
+            "hold-decoy-canary-alarm-copy"
+          ],
+          "ranked_document_ids": [
+            "hold-paraphrase-canary-rollout-e1",
+            "hold-ambiguous-canary-e1",
+            "hold-paraphrase-canary-rollout-e2",
+            "hold-multi-audit-provenance-e3",
+            "hold-detail-request-timeout-e1"
+          ],
+          "top5_document_ids": [
+            "hold-paraphrase-canary-rollout-e1",
+            "hold-ambiguous-canary-e1",
+            "hold-paraphrase-canary-rollout-e2",
+            "hold-multi-audit-provenance-e3",
+            "hold-detail-request-timeout-e1"
+          ],
+          "channel_counts": {
+            "structured": 0,
+            "fts5": 23,
+            "vector": 30
+          },
+          "stage_timings_ms": {
+            "structured": 4.442,
+            "fts5": 55.261,
+            "vector": 55.954,
+            "ranking_deduplication": 757.622,
+            "context": 0.334,
+            "total": 878.436
+          }
+        },
+        {
+          "query_id": "hold-paraphrase-maintenance-window",
+          "split": "heldout_evaluation",
+          "category": "paraphrase",
+          "relevant_document_ids": [
+            "hold-paraphrase-maintenance-window-e1",
+            "hold-paraphrase-maintenance-window-e2",
+            "hold-paraphrase-maintenance-window-e3"
+          ],
+          "hard_negative_document_ids": [
+            "hold-decoy-timeout-batch",
+            "hold-decoy-route-lease"
+          ],
+          "ranked_document_ids": [
+            "hold-paraphrase-maintenance-window-e2",
+            "hold-paraphrase-maintenance-window-e1",
+            "hold-paraphrase-maintenance-window-e3",
+            "hold-ambiguous-lease-e1",
+            "hold-exact-rack-reserve-e2"
+          ],
+          "top5_document_ids": [
+            "hold-paraphrase-maintenance-window-e2",
+            "hold-paraphrase-maintenance-window-e1",
+            "hold-paraphrase-maintenance-window-e3",
+            "hold-ambiguous-lease-e1",
+            "hold-exact-rack-reserve-e2"
+          ],
+          "channel_counts": {
+            "structured": 0,
+            "fts5": 19,
+            "vector": 30
+          },
+          "stage_timings_ms": {
+            "structured": 6.156,
+            "fts5": 43.692,
+            "vector": 39.624,
+            "ranking_deduplication": 753.828,
+            "context": 0.212,
+            "total": 847.725
+          }
+        },
+        {
+          "query_id": "hold-paraphrase-temporary-access",
+          "split": "heldout_evaluation",
+          "category": "paraphrase",
+          "relevant_document_ids": [
+            "hold-paraphrase-temporary-access-e1",
+            "hold-paraphrase-temporary-access-e2"
+          ],
+          "hard_negative_document_ids": [
+            "hold-decoy-quorum-ack",
+            "hold-decoy-route-lease"
+          ],
+          "ranked_document_ids": [
+            "hold-paraphrase-temporary-access-e1",
+            "hold-paraphrase-temporary-access-e2",
+            "hold-multi-audit-provenance-e2",
+            "hold-semantic-cold-archive-e2",
+            "hold-ambiguous-lease-e1"
+          ],
+          "top5_document_ids": [
+            "hold-paraphrase-temporary-access-e1",
+            "hold-paraphrase-temporary-access-e2",
+            "hold-multi-audit-provenance-e2",
+            "hold-semantic-cold-archive-e2",
+            "hold-ambiguous-lease-e1"
+          ],
+          "channel_counts": {
+            "structured": 0,
+            "fts5": 14,
+            "vector": 30
+          },
+          "stage_timings_ms": {
+            "structured": 4.24,
+            "fts5": 42.009,
+            "vector": 51.746,
+            "ranking_deduplication": 786.64,
+            "context": 0.471,
+            "total": 889.337
+          }
+        },
+        {
+          "query_id": "hold-semantic-backpressure",
+          "split": "heldout_evaluation",
+          "category": "semantic_match",
+          "relevant_document_ids": [
+            "hold-semantic-backpressure-e1",
+            "hold-semantic-backpressure-e2",
+            "hold-semantic-backpressure-e3"
+          ],
+          "hard_negative_document_ids": [
+            "hold-decoy-quorum-ack",
+            "hold-decoy-timeout-batch"
+          ],
+          "ranked_document_ids": [
+            "hold-semantic-backpressure-e3",
+            "hold-semantic-backpressure-e1",
+            "hold-exact-stream-identity-e2",
+            "hold-detail-sensor-cutoff-e3",
+            "hold-ambiguous-canary-e2"
+          ],
+          "top5_document_ids": [
+            "hold-semantic-backpressure-e3",
+            "hold-semantic-backpressure-e1",
+            "hold-exact-stream-identity-e2",
+            "hold-detail-sensor-cutoff-e3",
+            "hold-ambiguous-canary-e2"
+          ],
+          "channel_counts": {
+            "structured": 0,
+            "fts5": 16,
+            "vector": 30
+          },
+          "stage_timings_ms": {
+            "structured": 3.989,
+            "fts5": 49.126,
+            "vector": 60.566,
+            "ranking_deduplication": 742.85,
+            "context": 0.449,
+            "total": 862.015
+          }
+        },
+        {
+          "query_id": "hold-semantic-cold-archive",
+          "split": "heldout_evaluation",
+          "category": "semantic_match",
+          "relevant_document_ids": [
+            "hold-semantic-cold-archive-e1",
+            "hold-semantic-cold-archive-e2"
+          ],
+          "hard_negative_document_ids": [
+            "hold-decoy-timeout-batch"
+          ],
+          "ranked_document_ids": [
+            "hold-detail-telemetry-window-e1",
+            "hold-semantic-cold-archive-e1",
+            "hold-semantic-cold-archive-e2",
+            "hold-detail-telemetry-window-e2",
+            "hold-paraphrase-canary-rollout-e1"
+          ],
+          "top5_document_ids": [
+            "hold-detail-telemetry-window-e1",
+            "hold-semantic-cold-archive-e1",
+            "hold-semantic-cold-archive-e2",
+            "hold-detail-telemetry-window-e2",
+            "hold-paraphrase-canary-rollout-e1"
+          ],
+          "channel_counts": {
+            "structured": 0,
+            "fts5": 22,
+            "vector": 30
+          },
+          "stage_timings_ms": {
+            "structured": 3.354,
+            "fts5": 39.4,
+            "vector": 38.334,
+            "ranking_deduplication": 731.931,
+            "context": 0.676,
+            "total": 818.199
+          }
+        },
+        {
+          "query_id": "hold-semantic-dashboard-identity",
+          "split": "heldout_evaluation",
+          "category": "semantic_match",
+          "relevant_document_ids": [
+            "hold-semantic-dashboard-identity-e1",
+            "hold-semantic-dashboard-identity-e2"
+          ],
+          "hard_negative_document_ids": [
+            "hold-decoy-mirror-capture",
+            "hold-decoy-canary-alarm"
+          ],
+          "ranked_document_ids": [
+            "hold-semantic-dashboard-identity-e1",
+            "hold-term-quorum-e2",
+            "hold-detail-request-timeout-e1",
+            "hold-ambiguous-canary-e1",
+            "hold-ambiguous-mirror-e2"
+          ],
+          "top5_document_ids": [
+            "hold-semantic-dashboard-identity-e1",
+            "hold-term-quorum-e2",
+            "hold-detail-request-timeout-e1",
+            "hold-ambiguous-canary-e1",
+            "hold-ambiguous-mirror-e2"
+          ],
+          "channel_counts": {
+            "structured": 0,
+            "fts5": 23,
+            "vector": 30
+          },
+          "stage_timings_ms": {
+            "structured": 5.941,
+            "fts5": 49.902,
+            "vector": 43.311,
+            "ranking_deduplication": 704.179,
+            "context": 0.233,
+            "total": 809.26
+          }
+        },
+        {
+          "query_id": "hold-term-bgp-reflector",
+          "split": "heldout_evaluation",
+          "category": "technical_terminology",
+          "relevant_document_ids": [
+            "hold-term-bgp-reflector-e1",
+            "hold-term-bgp-reflector-e2"
+          ],
+          "hard_negative_document_ids": [
+            "hold-decoy-route-lease"
+          ],
+          "ranked_document_ids": [
+            "hold-term-bgp-reflector-e1",
+            "hold-ambiguous-mirror-e1",
+            "hold-term-bgp-reflector-e2",
+            "hold-ambiguous-mirror-e2",
+            "hold-decoy-mirror-capture"
+          ],
+          "top5_document_ids": [
+            "hold-term-bgp-reflector-e1",
+            "hold-ambiguous-mirror-e1",
+            "hold-term-bgp-reflector-e2",
+            "hold-ambiguous-mirror-e2",
+            "hold-decoy-mirror-capture"
+          ],
+          "channel_counts": {
+            "structured": 0,
+            "fts5": 22,
+            "vector": 30
+          },
+          "stage_timings_ms": {
+            "structured": 5.194,
+            "fts5": 44.981,
+            "vector": 49.69,
+            "ranking_deduplication": 750.75,
+            "context": 0.546,
+            "total": 856.036
+          }
+        },
+        {
+          "query_id": "hold-term-idempotency-key",
+          "split": "heldout_evaluation",
+          "category": "technical_terminology",
+          "relevant_document_ids": [
+            "hold-term-idempotency-key-e1",
+            "hold-term-idempotency-key-e2"
+          ],
+          "hard_negative_document_ids": [
+            "hold-decoy-quorum-ack",
+            "hold-decoy-timeout-batch"
+          ],
+          "ranked_document_ids": [
+            "hold-term-idempotency-key-e1",
+            "hold-term-idempotency-key-e2",
+            "hold-term-quorum-e3",
+            "hold-exact-stream-identity-e2",
+            "hold-decoy-quorum-ack"
+          ],
+          "top5_document_ids": [
+            "hold-term-idempotency-key-e1",
+            "hold-term-idempotency-key-e2",
+            "hold-term-quorum-e3",
+            "hold-exact-stream-identity-e2",
+            "hold-decoy-quorum-ack"
+          ],
+          "channel_counts": {
+            "structured": 0,
+            "fts5": 14,
+            "vector": 30
+          },
+          "stage_timings_ms": {
+            "structured": 5.677,
+            "fts5": 46.062,
+            "vector": 47.632,
+            "ranking_deduplication": 781.757,
+            "context": 0.388,
+            "total": 885.208
+          }
+        },
+        {
+          "query_id": "hold-term-quorum",
+          "split": "heldout_evaluation",
+          "category": "technical_terminology",
+          "relevant_document_ids": [
+            "hold-term-quorum-e1",
+            "hold-term-quorum-e2",
+            "hold-term-quorum-e3"
+          ],
+          "hard_negative_document_ids": [
+            "hold-decoy-quorum-ack"
+          ],
+          "ranked_document_ids": [
+            "hold-term-quorum-e1",
+            "hold-term-quorum-e3",
+            "hold-term-quorum-e2",
+            "hold-multi-change-approval-e2",
+            "hold-paraphrase-maintenance-window-e2"
+          ],
+          "top5_document_ids": [
+            "hold-term-quorum-e1",
+            "hold-term-quorum-e3",
+            "hold-term-quorum-e2",
+            "hold-multi-change-approval-e2",
+            "hold-paraphrase-maintenance-window-e2"
+          ],
+          "channel_counts": {
+            "structured": 0,
+            "fts5": 21,
+            "vector": 30
+          },
+          "stage_timings_ms": {
+            "structured": 4.606,
+            "fts5": 42.811,
+            "vector": 45.662,
+            "ranking_deduplication": 736.071,
+            "context": 0.257,
+            "total": 833.59
+          }
+        },
+        {
+          "query_id": "hold-unanswerable-clinical-trial",
+          "split": "heldout_evaluation",
+          "category": "unanswerable",
+          "relevant_document_ids": [],
+          "hard_negative_document_ids": [
+            "hold-decoy-canary-alarm"
+          ],
+          "ranked_document_ids": [
+            "hold-semantic-cold-archive-e1",
+            "hold-paraphrase-canary-rollout-e1",
+            "hold-multi-regional-failover-e1",
+            "hold-multi-audit-provenance-e2",
+            "hold-term-quorum-e3"
+          ],
+          "top5_document_ids": [
+            "hold-semantic-cold-archive-e1",
+            "hold-paraphrase-canary-rollout-e1",
+            "hold-multi-regional-failover-e1",
+            "hold-multi-audit-provenance-e2",
+            "hold-term-quorum-e3"
+          ],
+          "channel_counts": {
+            "structured": 0,
+            "fts5": 15,
+            "vector": 30
+          },
+          "stage_timings_ms": {
+            "structured": 5.739,
+            "fts5": 39.079,
+            "vector": 40.647,
+            "ranking_deduplication": 793.426,
+            "context": 0.286,
+            "total": 884.07
+          }
+        },
+        {
+          "query_id": "hold-unanswerable-satellite-image",
+          "split": "heldout_evaluation",
+          "category": "unanswerable",
+          "relevant_document_ids": [],
+          "hard_negative_document_ids": [
+            "hold-decoy-mirror-capture"
+          ],
+          "ranked_document_ids": [
+            "hold-semantic-cold-archive-e1",
+            "hold-multi-audit-provenance-e3",
+            "hold-exact-pulse-threshold-e2",
+            "hold-semantic-cold-archive-e2",
+            "hold-multi-regional-failover-e2"
+          ],
+          "top5_document_ids": [
+            "hold-semantic-cold-archive-e1",
+            "hold-multi-audit-provenance-e3",
+            "hold-exact-pulse-threshold-e2",
+            "hold-semantic-cold-archive-e2",
+            "hold-multi-regional-failover-e2"
+          ],
+          "channel_counts": {
+            "structured": 0,
+            "fts5": 10,
+            "vector": 30
+          },
+          "stage_timings_ms": {
+            "structured": 4.152,
+            "fts5": 38.207,
+            "vector": 37.834,
+            "ranking_deduplication": 666.491,
+            "context": 0.5,
+            "total": 751.459
+          }
+        },
+        {
+          "query_id": "hold-unanswerable-tax-record",
+          "split": "heldout_evaluation",
+          "category": "unanswerable",
+          "relevant_document_ids": [],
+          "hard_negative_document_ids": [
+            "hold-decoy-timeout-batch"
+          ],
+          "ranked_document_ids": [
+            "hold-detail-request-timeout-e1",
+            "hold-term-idempotency-key-e1",
+            "hold-ambiguous-lease-e1",
+            "hold-term-idempotency-key-e2",
+            "hold-term-quorum-e2"
+          ],
+          "top5_document_ids": [
+            "hold-detail-request-timeout-e1",
+            "hold-term-idempotency-key-e1",
+            "hold-ambiguous-lease-e1",
+            "hold-term-idempotency-key-e2",
+            "hold-term-quorum-e2"
+          ],
+          "channel_counts": {
+            "structured": 0,
+            "fts5": 13,
+            "vector": 30
+          },
+          "stage_timings_ms": {
+            "structured": 4.699,
+            "fts5": 39.86,
+            "vector": 38.437,
+            "ranking_deduplication": 834.735,
+            "context": 0.382,
+            "total": 923.169
+          }
+        }
+      ],
+      "bootstrap_vs_baseline": {
+        "resamples": 10000,
+        "seed": 20261213,
+        "undefined_relative_reduction_resamples": 0,
+        "effects": {
+          "precision_at_5": {
+            "lower_95": 0.016666666666666607,
+            "upper_95": 0.10833333333333334
+          },
+          "recall_at_5": {
+            "lower_95": 0.021739130434782594,
+            "upper_95": 0.2777777777777778
+          },
+          "mrr_at_5": {
+            "lower_95": -0.04347826086956519,
+            "upper_95": 0.20454545454545459
+          },
+          "miss_rate_at_5_reduction": {
+            "lower_95": 0.021739130434782594,
+            "upper_95": 0.2777777777777778
+          },
+          "relative_miss_rate_reduction": {
+            "lower_95": 0.1818181818181805,
+            "upper_95": 1.0
+          }
+        }
+      },
+      "latency": {
+        "median_ms": 847.4304000010306,
+        "p95_ms": 1015.0313899996036,
+        "median_delta_ms": 742.301000002044,
+        "p95_delta_ms": 890.3925399979926,
+        "median_relative_increase": 7.06083169892722,
+        "p95_relative_increase": 7.143780129441856,
+        "paired_bootstrap_95_ci": {
+          "median_delta_ms": {
+            "lower_95": 718.6317500018049,
+            "upper_95": 760.4236500010302
+          },
+          "p95_delta_ms": {
+            "lower_95": 827.7209000007133,
+            "upper_95": 1009.0721999986272
+          },
+          "median_relative_increase": {
+            "lower_95": 6.804820635510703,
+            "upper_95": 7.454596751093646
+          },
+          "p95_relative_increase": {
+            "lower_95": 6.351633953123365,
+            "upper_95": 8.512875021130748
+          }
+        },
+        "median_guardrail": "fail",
+        "p95_guardrail": "fail"
+      },
+      "latency_components": {
+        "additional_reranking": {
+          "median_ms": 739.5283000005293,
+          "p95_ms": 886.5819900012866
+        },
+        "cross_encoder_inference": {
+          "median_ms": 739.4710999997187,
+          "p95_ms": 886.5084649985874
+        },
+        "paired_rounds": 5,
+        "warm_query_observations_per_scenario": 120
+      }
+    }
+  ]
+}

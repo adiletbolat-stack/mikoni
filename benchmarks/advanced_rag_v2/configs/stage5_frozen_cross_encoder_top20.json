@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "stage": "5",
+  "split": "heldout_evaluation",
+  "candidate_generator": "original hybrid baseline",
+  "retrieval_config": {
+    "name": "v2-baseline",
+    "description": "Unmodified hybrid retrieval defaults; vectors are enabled only for this isolated evaluation.",
+    "rrf_weights": {
+      "structured": 1.5,
+      "fts5": 1.0,
+      "vector": 0.8
+    },
+    "rrf_k": 60,
+    "max_cosine_distance": null,
+    "allow_uncalibrated_vectors": true,
+    "rerank_coverage_weight": 0.02,
+    "query_expansion_enabled": false
+  },
+  "model": {
+    "repo_id": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+    "revision": "1427fd652930e4ba29e8149678df786c240d8825",
+    "device": "cpu"
+  },
+  "input": {
+    "document_text": "stripped title + two newlines + stripped body; body only if title empty",
+    "max_length": 512,
+    "truncation": "longest_first",
+    "batch_size": 8,
+    "candidate_identity_deduplication": "first candidate_id occurrence before shortlist"
+  },
+  "ranking": {
+    "score": "raw finite scalar model logit; descending",
+    "tie_break": [
+      "rrf_score_desc",
+      "candidate_id_asc"
+    ],
+    "returned_depth": 5
+  },
+  "model_loading": {
+    "local_files_only": true,
+    "trust_remote_code": false,
+    "use_safetensors": true
+  },
+  "implementation_sha256": {
+    "benchmarks/advanced_rag_v2/stage5_secondary_evaluation.py": "1CA10A99BFBB8656C175E784EAFE487C6E9906AF3A1DD0BA56384CB946DE7794",
+    "benchmarks/advanced_rag_v2/cross_encoder_reranker.py": "0144C0A236717434FA90CE6FE56C50A509E73DBBF3067486749453882F5BECB5",
+    "benchmarks/advanced_rag_v2/stage4_cross_encoder_experiments.py": "0BE64D4C95CDB3F8DF92462CD99F0F30500B7A8C7AFFD19E14BCA69073273DC3",
+    "benchmarks/advanced_rag_v2/stage4_experiments.py": "0FFB28AC54E766D487FE1B323B7106CFB2594605617ADE263764D9127796A139",
+    "benchmarks/advanced_rag_v2/evaluate.py": "C1700443032978CEE573CC872F6EA16DE99CD644FF76A27AE6FEA7877FA4D2D9",
+    "mikoni_retrieval.py": "43C8F970C1E91405BBCD4C954D5353E60DD31347296E6852C480CA7AB9F21EC8"
+  },
+  "config_id": "stage5-cross-encoder-top20-v1",
+  "candidate_depth": 20,
+  "research_role": "predefined primary research comparison"
+}
