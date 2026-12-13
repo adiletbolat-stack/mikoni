@@ -1,0 +1,1523 @@
+{
+  "candidate_depth": 10,
+  "candidate_retrieval_latency": {
+    "median_ms": 167.52705000180868,
+    "p95_ms": 347.4253650014361
+  },
+  "cross_encoder_inference_latency": {
+    "median_ms": 0.0,
+    "p95_ms": 0.0
+  },
+  "delta_vs_original_baseline": {
+    "miss_rate_at_5": 0.0,
+    "mrr_at_5": -0.10317460317460325,
+    "precision_at_5": 0.0,
+    "recall_at_5": 0.0
+  },
+  "experiment_id": "E-depth-only-10",
+  "guardrails": {
+    "all_quality_and_latency_guardrails_pass": false,
+    "median_latency_within_10_percent": "inconclusive",
+    "mrr_at_5": false,
+    "p95_latency_within_20_percent": "inconclusive",
+    "precision_at_5": true
+  },
+  "latency": {
+    "median_ms": 167.53945000164094,
+    "median_relative_increase": 0.04940467355633049,
+    "p95_ms": 347.4414400003297,
+    "p95_relative_increase": 0.16032850479003047,
+    "paired_bootstrap_95_ci": {
+      "median_delta_ms": {
+        "lower_95": -23.281300002054195,
+        "upper_95": 66.14915000136534
+      },
+      "median_relative_increase": {
+        "lower_95": -0.11870983750854969,
+        "upper_95": 0.6564431059383611
+      },
+      "p95_delta_ms": {
+        "lower_95": -87.42209999763872,
+        "upper_95": 1002.2697549966324
+      },
+      "p95_relative_increase": {
+        "lower_95": -0.20672255165765419,
+        "upper_95": 3.945712881749202
+      }
+    },
+    "vs_frozen_lightweight": {
+      "interpretation": "paired by round and query identity; secondary latency comparison",
+      "median_delta_ms": -12.8633499971329,
+      "p95_delta_ms": 57.16147499842913,
+      "paired_bootstrap_95_ci": {
+        "median_delta_ms": {
+          "lower_95": -45.40705000363232,
+          "upper_95": 20.601599997462472
+        },
+        "median_relative_increase": {
+          "lower_95": -0.2323502736900257,
+          "upper_95": 0.12306687665820926
+        },
+        "p95_delta_ms": {
+          "lower_95": -51.499799996236106,
+          "upper_95": 928.1894999985525
+        },
+        "p95_relative_increase": {
+          "lower_95": -0.14904799248859568,
+          "upper_95": 3.135512982845163
+        }
+      }
+    }
+  },
+  "metrics": {
+    "answerable_query_count": 21,
+    "answerable_query_failure_rate": 0.047619047619047616,
+    "complete_answerable_query_rate": 0.5714285714285714,
+    "k": 5,
+    "miss_rate_at_5": 0.24603174603174605,
+    "mrr_at_5": 0.8015873015873015,
+    "multi_document_completeness": 0.5714285714285714,
+    "no_relevant_query_count": 3,
+    "precision_at_5": 0.30833333333333335,
+    "precision_denominator": 120,
+    "query_count": 24,
+    "recall_at_5": 0.753968253968254,
+    "relative_miss_rate_reduction_vs_original": 0.0,
+    "relevant_pair_count": 49,
+    "retrieved_relevant_count": 37,
+    "target_30_percent_met": false,
+    "unanswerable_empty_result_queries": 0,
+    "unanswerable_hard_negative_hit_queries": 2,
+    "unanswerable_hard_negative_hit_rate": 0.6666666666666666,
+    "unanswerable_query_count": 3
+  },
+  "paired_bootstrap_vs_frozen_lightweight": {
+    "effects": {
+      "miss_rate_at_5_reduction": {
+        "lower_95": -0.07500000000000007,
+        "upper_95": 0.0
+      },
+      "mrr_at_5": {
+        "lower_95": -0.21052631578947367,
+        "upper_95": -0.023809523809523725
+      },
+      "precision_at_5": {
+        "lower_95": -0.025000000000000022,
+        "upper_95": 0.0
+      },
+      "recall_at_5": {
+        "lower_95": -0.07500000000000007,
+        "upper_95": 0.0
+      },
+      "relative_miss_rate_reduction": {
+        "lower_95": -0.4999999999999997,
+        "upper_95": 0.0
+      }
+    },
+    "resamples": 10000,
+    "seed": 20261213,
+    "undefined_relative_reduction_resamples": 0
+  },
+  "paired_bootstrap_vs_original": {
+    "effects": {
+      "miss_rate_at_5_reduction": {
+        "lower_95": -0.06818181818181823,
+        "upper_95": 0.07142857142857129
+      },
+      "mrr_at_5": {
+        "lower_95": -0.2058823529411764,
+        "upper_95": -0.007936507936507908
+      },
+      "precision_at_5": {
+        "lower_95": -0.025000000000000022,
+        "upper_95": 0.025000000000000022
+      },
+      "recall_at_5": {
+        "lower_95": -0.06818181818181823,
+        "upper_95": 0.07142857142857129
+      },
+      "relative_miss_rate_reduction": {
+        "lower_95": -0.40909090909090884,
+        "upper_95": 0.23076923076923056
+      }
+    },
+    "resamples": 10000,
+    "seed": 20261213,
+    "undefined_relative_reduction_resamples": 0
+  },
+  "query_analysis_vs_original": {
+    "exact_or_technical_query_changes": [],
+    "hard_negative_suppressed_query_ids": [
+      "dev-ambiguous-mirror",
+      "dev-term-bloom-filter"
+    ],
+    "newly_promoted_relevant_candidates": [
+      {
+        "promoted_relevant_ids": [
+          "dev-ambiguous-standby-e2"
+        ],
+        "query_id": "dev-ambiguous-standby"
+      }
+    ],
+    "recall_degraded_query_ids": [
+      "dev-detail-alert-window"
+    ],
+    "recall_improved_query_ids": [
+      "dev-ambiguous-standby"
+    ],
+    "top5_changed_queries": [
+      {
+        "after_top5": [
+          "dev-decoy-cache-mirror",
+          "dev-ambiguous-mirror-e2",
+          "dev-ambiguous-mirror-e1",
+          "dev-exact-offset-marker-e1",
+          "dev-multi-certificate-rotation-e1"
+        ],
+        "before_top5": [
+          "dev-ambiguous-mirror-e2",
+          "dev-decoy-cache-mirror",
+          "dev-ambiguous-mirror-e1",
+          "dev-decoy-token-log",
+          "dev-multi-certificate-rotation-e3"
+        ],
+        "query_id": "dev-ambiguous-mirror"
+      },
+      {
+        "after_top5": [
+          "dev-semantic-failover-e3",
+          "dev-decoy-standby-snapshot",
+          "dev-ambiguous-standby-e2",
+          "dev-ambiguous-mirror-e1",
+          "dev-decoy-token-log"
+        ],
+        "before_top5": [
+          "dev-semantic-failover-e3",
+          "dev-decoy-standby-snapshot",
+          "dev-semantic-failover-e1",
+          "dev-decoy-token-log",
+          "dev-ambiguous-mirror-e2"
+        ],
+        "query_id": "dev-ambiguous-standby"
+      },
+      {
+        "after_top5": [
+          "dev-decoy-token-log",
+          "dev-ambiguous-mirror-e1",
+          "dev-multi-certificate-rotation-e1",
+          "dev-exact-offset-marker-e1",
+          "dev-decoy-network-window"
+        ],
+        "before_top5": [
+          "dev-decoy-token-log",
+          "dev-ambiguous-mirror-e2",
+          "dev-semantic-failover-e3",
+          "dev-ambiguous-mirror-e1",
+          "dev-multi-certificate-rotation-e1"
+        ],
+        "query_id": "dev-ambiguous-token-lifetime"
+      },
+      {
+        "after_top5": [
+          "dev-exact-readiness-probe-e1",
+          "dev-detail-alert-window-e1",
+          "dev-multi-network-diagnostic-e2",
+          "dev-ambiguous-token-lifetime-e1",
+          "dev-semantic-latency-budget-e1"
+        ],
+        "before_top5": [
+          "dev-detail-alert-window-e1",
+          "dev-exact-readiness-probe-e1",
+          "dev-detail-alert-window-e2",
+          "dev-multi-certificate-rotation-e1",
+          "dev-ambiguous-token-lifetime-e1"
+        ],
+        "query_id": "dev-detail-alert-window"
+      },
+      {
+        "after_top5": [
+          "dev-detail-retention-period-e1",
+          "dev-detail-retention-period-e2",
+          "dev-decoy-token-log",
+          "dev-ambiguous-token-lifetime-e1",
+          "dev-detail-alert-window-e2"
+        ],
+        "before_top5": [
+          "dev-detail-retention-period-e1",
+          "dev-decoy-token-log",
+          "dev-detail-retention-period-e2",
+          "dev-semantic-failover-e3",
+          "dev-ambiguous-token-lifetime-e1"
+        ],
+        "query_id": "dev-detail-retention-period"
+      },
+      {
+        "after_top5": [
+          "dev-detail-retry-curve-e1",
+          "dev-decoy-network-window",
+          "dev-detail-retry-curve-e2",
+          "dev-decoy-retry-batch",
+          "dev-semantic-resolver-expiry-e2"
+        ],
+        "before_top5": [
+          "dev-detail-retry-curve-e1",
+          "dev-decoy-network-window",
+          "dev-detail-retry-curve-e2",
+          "dev-decoy-retry-batch",
+          "dev-decoy-token-log"
+        ],
+        "query_id": "dev-detail-retry-curve"
+      },
+      {
+        "after_top5": [
+          "dev-exact-nimbus-threshold-e3",
+          "dev-exact-nimbus-threshold-e1",
+          "dev-exact-nimbus-threshold-e2",
+          "dev-semantic-failover-e3",
+          "dev-exact-offset-marker-e1"
+        ],
+        "before_top5": [
+          "dev-exact-nimbus-threshold-e1",
+          "dev-exact-nimbus-threshold-e2",
+          "dev-semantic-failover-e3",
+          "dev-exact-nimbus-threshold-e3",
+          "dev-decoy-token-log"
+        ],
+        "query_id": "dev-exact-nimbus-threshold"
+      },
+      {
+        "after_top5": [
+          "dev-exact-offset-marker-e1",
+          "dev-exact-offset-marker-e2",
+          "dev-term-wal-checkpoint-e2",
+          "dev-term-wal-checkpoint-e1",
+          "dev-ambiguous-standby-e2"
+        ],
+        "before_top5": [
+          "dev-exact-offset-marker-e1",
+          "dev-exact-offset-marker-e2",
+          "dev-term-wal-checkpoint-e2",
+          "dev-term-wal-checkpoint-e1",
+          "dev-decoy-token-log"
+        ],
+        "query_id": "dev-exact-offset-marker"
+      },
+      {
+        "after_top5": [
+          "dev-multi-certificate-rotation-e1",
+          "dev-exact-readiness-probe-e1",
+          "dev-term-slo-e1",
+          "dev-multi-network-diagnostic-e2",
+          "dev-exact-nimbus-threshold-e2"
+        ],
+        "before_top5": [
+          "dev-exact-readiness-probe-e1",
+          "dev-term-slo-e1",
+          "dev-multi-network-diagnostic-e2",
+          "dev-multi-certificate-rotation-e1",
+          "dev-exact-nimbus-threshold-e2"
+        ],
+        "query_id": "dev-exact-readiness-probe"
+      },
+      {
+        "after_top5": [
+          "dev-multi-certificate-rotation-e1",
+          "dev-multi-certificate-rotation-e3",
+          "dev-multi-certificate-rotation-e2",
+          "dev-decoy-network-window",
+          "dev-decoy-cache-mirror"
+        ],
+        "before_top5": [
+          "dev-multi-certificate-rotation-e3",
+          "dev-multi-certificate-rotation-e1",
+          "dev-exact-readiness-probe-e1",
+          "dev-decoy-cache-mirror",
+          "dev-multi-certificate-rotation-e2"
+        ],
+        "query_id": "dev-multi-certificate-rotation"
+      },
+      {
+        "after_top5": [
+          "dev-multi-network-diagnostic-e2",
+          "dev-exact-readiness-probe-e1",
+          "dev-multi-certificate-rotation-e1",
+          "dev-semantic-latency-budget-e1",
+          "dev-detail-retry-curve-e3"
+        ],
+        "before_top5": [
+          "dev-multi-network-diagnostic-e2",
+          "dev-multi-certificate-rotation-e1",
+          "dev-exact-readiness-probe-e1",
+          "dev-semantic-latency-budget-e1",
+          "dev-decoy-cache-mirror"
+        ],
+        "query_id": "dev-multi-network-diagnostic"
+      },
+      {
+        "after_top5": [
+          "dev-multi-restore-drill-e1",
+          "dev-multi-restore-drill-e3",
+          "dev-multi-restore-drill-e2",
+          "dev-semantic-failover-e3",
+          "dev-paraphrase-worker-drain-e2"
+        ],
+        "before_top5": [
+          "dev-multi-restore-drill-e3",
+          "dev-multi-restore-drill-e1",
+          "dev-multi-restore-drill-e2",
+          "dev-semantic-failover-e3",
+          "dev-ambiguous-standby-e1"
+        ],
+        "query_id": "dev-multi-restore-drill"
+      },
+      {
+        "after_top5": [
+          "dev-multi-certificate-rotation-e1",
+          "dev-paraphrase-secret-refresh-e1",
+          "dev-decoy-credential-reset",
+          "dev-ambiguous-token-lifetime-e1",
+          "dev-paraphrase-secret-refresh-e2"
+        ],
+        "before_top5": [
+          "dev-paraphrase-secret-refresh-e1",
+          "dev-decoy-credential-reset",
+          "dev-multi-certificate-rotation-e1",
+          "dev-paraphrase-secret-refresh-e2",
+          "dev-decoy-cache-mirror"
+        ],
+        "query_id": "dev-paraphrase-secret-refresh"
+      },
+      {
+        "after_top5": [
+          "dev-paraphrase-worker-drain-e1",
+          "dev-semantic-failover-e3",
+          "dev-ambiguous-token-lifetime-e1",
+          "dev-paraphrase-worker-drain-e2",
+          "dev-decoy-token-log"
+        ],
+        "before_top5": [
+          "dev-paraphrase-worker-drain-e1",
+          "dev-paraphrase-worker-drain-e2",
+          "dev-exact-readiness-probe-e2",
+          "dev-semantic-failover-e3",
+          "dev-multi-certificate-rotation-e1"
+        ],
+        "query_id": "dev-paraphrase-worker-drain"
+      },
+      {
+        "after_top5": [
+          "dev-semantic-failover-e3",
+          "dev-decoy-standby-snapshot",
+          "dev-ambiguous-mirror-e2",
+          "dev-ambiguous-mirror-e1",
+          "dev-exact-offset-marker-e1"
+        ],
+        "before_top5": [
+          "dev-semantic-failover-e3",
+          "dev-decoy-standby-snapshot",
+          "dev-ambiguous-mirror-e2",
+          "dev-ambiguous-mirror-e1",
+          "dev-decoy-token-log"
+        ],
+        "query_id": "dev-semantic-failover"
+      },
+      {
+        "after_top5": [
+          "dev-term-slo-e3",
+          "dev-semantic-latency-budget-e1",
+          "dev-exact-readiness-probe-e2",
+          "dev-semantic-resolver-expiry-e2",
+          "dev-multi-network-diagnostic-e2"
+        ],
+        "before_top5": [
+          "dev-semantic-latency-budget-e1",
+          "dev-term-slo-e3",
+          "dev-exact-readiness-probe-e2",
+          "dev-semantic-resolver-expiry-e2",
+          "dev-exact-nimbus-threshold-e1"
+        ],
+        "query_id": "dev-semantic-latency-budget"
+      },
+      {
+        "after_top5": [
+          "dev-semantic-resolver-expiry-e2",
+          "dev-ambiguous-token-lifetime-e1",
+          "dev-ambiguous-mirror-e1",
+          "dev-decoy-cache-mirror",
+          "dev-multi-network-diagnostic-e2"
+        ],
+        "before_top5": [
+          "dev-semantic-resolver-expiry-e2",
+          "dev-ambiguous-mirror-e1",
+          "dev-multi-network-diagnostic-e2",
+          "dev-decoy-cache-mirror",
+          "dev-ambiguous-token-lifetime-e1"
+        ],
+        "query_id": "dev-semantic-resolver-expiry"
+      },
+      {
+        "after_top5": [
+          "dev-term-bloom-filter-e1",
+          "dev-term-bloom-filter-e2",
+          "dev-multi-certificate-rotation-e1",
+          "dev-ambiguous-mirror-e1",
+          "dev-ambiguous-mirror-e2"
+        ],
+        "before_top5": [
+          "dev-term-bloom-filter-e1",
+          "dev-term-bloom-filter-e2",
+          "dev-ambiguous-mirror-e2",
+          "dev-decoy-token-log",
+          "dev-multi-certificate-rotation-e1"
+        ],
+        "query_id": "dev-term-bloom-filter"
+      },
+      {
+        "after_top5": [
+          "dev-term-slo-e1",
+          "dev-term-slo-e2",
+          "dev-exact-readiness-probe-e1",
+          "dev-term-slo-e3",
+          "dev-multi-certificate-rotation-e1"
+        ],
+        "before_top5": [
+          "dev-term-slo-e1",
+          "dev-term-slo-e2",
+          "dev-term-slo-e3",
+          "dev-exact-readiness-probe-e1",
+          "dev-multi-certificate-rotation-e1"
+        ],
+        "query_id": "dev-term-slo"
+      },
+      {
+        "after_top5": [
+          "dev-term-wal-checkpoint-e1",
+          "dev-exact-offset-marker-e1",
+          "dev-term-wal-checkpoint-e2",
+          "dev-multi-certificate-rotation-e1",
+          "dev-decoy-standby-snapshot"
+        ],
+        "before_top5": [
+          "dev-term-wal-checkpoint-e1",
+          "dev-term-wal-checkpoint-e2",
+          "dev-decoy-standby-snapshot",
+          "dev-exact-offset-marker-e1",
+          "dev-decoy-token-log"
+        ],
+        "query_id": "dev-term-wal-checkpoint"
+      },
+      {
+        "after_top5": [
+          "dev-decoy-network-window",
+          "dev-ambiguous-mirror-e2",
+          "dev-ambiguous-mirror-e1",
+          "dev-exact-offset-marker-e1",
+          "dev-semantic-failover-e3"
+        ],
+        "before_top5": [
+          "dev-ambiguous-mirror-e2",
+          "dev-decoy-token-log",
+          "dev-semantic-failover-e3",
+          "dev-decoy-network-window",
+          "dev-ambiguous-mirror-e1"
+        ],
+        "query_id": "dev-unanswerable-clinical-dose"
+      },
+      {
+        "after_top5": [
+          "dev-exact-offset-marker-e1",
+          "dev-decoy-network-window",
+          "dev-ambiguous-mirror-e2",
+          "dev-decoy-retry-batch",
+          "dev-decoy-cache-mirror"
+        ],
+        "before_top5": [
+          "dev-exact-offset-marker-e1",
+          "dev-decoy-token-log",
+          "dev-ambiguous-mirror-e2",
+          "dev-decoy-retry-batch",
+          "dev-decoy-cache-mirror"
+        ],
+        "query_id": "dev-unanswerable-orbit-schedule"
+      },
+      {
+        "after_top5": [
+          "dev-multi-network-diagnostic-e2",
+          "dev-multi-certificate-rotation-e1",
+          "dev-ambiguous-mirror-e1",
+          "dev-multi-restore-drill-e1",
+          "dev-decoy-token-log"
+        ],
+        "before_top5": [
+          "dev-multi-network-diagnostic-e2",
+          "dev-multi-certificate-rotation-e1",
+          "dev-multi-restore-drill-e1",
+          "dev-semantic-resolver-expiry-e2",
+          "dev-multi-certificate-rotation-e3"
+        ],
+        "query_id": "dev-unanswerable-payroll-export"
+      }
+    ]
+  },
+  "query_changes_vs_frozen_lightweight": {
+    "degraded": 1,
+    "improved": 0,
+    "top5_ranking_changed": 23,
+    "unchanged": 20
+  },
+  "query_changes_vs_original": {
+    "degraded": 1,
+    "improved": 1,
+    "top5_ranking_changed": 23,
+    "unchanged": 19
+  },
+  "query_results": [
+    {
+      "category": "ambiguous",
+      "channel_counts": {
+        "fts5": 10,
+        "structured": 0,
+        "vector": 30
+      },
+      "hard_negative_document_ids": [
+        "dev-decoy-network-window",
+        "dev-decoy-token-log"
+      ],
+      "query_id": "dev-ambiguous-mirror",
+      "ranked_document_ids": [
+        "dev-decoy-cache-mirror",
+        "dev-ambiguous-mirror-e2",
+        "dev-ambiguous-mirror-e1",
+        "dev-exact-offset-marker-e1",
+        "dev-multi-certificate-rotation-e1"
+      ],
+      "relevant_document_ids": [
+        "dev-ambiguous-mirror-e1",
+        "dev-ambiguous-mirror-e2"
+      ],
+      "split": "development",
+      "stage_timings_ms": {
+        "context": 0.571,
+        "fts5": 48.246,
+        "ranking_deduplication": 2.333,
+        "structured": 11.263,
+        "total": 188.319,
+        "vector": 121.519
+      },
+      "top5_document_ids": [
+        "dev-decoy-cache-mirror",
+        "dev-ambiguous-mirror-e2",
+        "dev-ambiguous-mirror-e1",
+        "dev-exact-offset-marker-e1",
+        "dev-multi-certificate-rotation-e1"
+      ]
+    },
+    {
+      "category": "ambiguous",
+      "channel_counts": {
+        "fts5": 21,
+        "structured": 0,
+        "vector": 30
+      },
+      "hard_negative_document_ids": [
+        "dev-decoy-standby-snapshot",
+        "dev-decoy-retry-batch"
+      ],
+      "query_id": "dev-ambiguous-standby",
+      "ranked_document_ids": [
+        "dev-semantic-failover-e3",
+        "dev-decoy-standby-snapshot",
+        "dev-ambiguous-standby-e2",
+        "dev-ambiguous-mirror-e1",
+        "dev-decoy-token-log"
+      ],
+      "relevant_document_ids": [
+        "dev-ambiguous-standby-e1",
+        "dev-ambiguous-standby-e2"
+      ],
+      "split": "development",
+      "stage_timings_ms": {
+        "context": 0.355,
+        "fts5": 69.226,
+        "ranking_deduplication": 2.456,
+        "structured": 4.987,
+        "total": 148.035,
+        "vector": 64.854
+      },
+      "top5_document_ids": [
+        "dev-semantic-failover-e3",
+        "dev-decoy-standby-snapshot",
+        "dev-ambiguous-standby-e2",
+        "dev-ambiguous-mirror-e1",
+        "dev-decoy-token-log"
+      ]
+    },
+    {
+      "category": "ambiguous",
+      "channel_counts": {
+        "fts5": 13,
+        "structured": 0,
+        "vector": 30
+      },
+      "hard_negative_document_ids": [
+        "dev-decoy-token-log",
+        "dev-decoy-credential-reset"
+      ],
+      "query_id": "dev-ambiguous-token-lifetime",
+      "ranked_document_ids": [
+        "dev-decoy-token-log",
+        "dev-ambiguous-mirror-e1",
+        "dev-multi-certificate-rotation-e1",
+        "dev-exact-offset-marker-e1",
+        "dev-decoy-network-window"
+      ],
+      "relevant_document_ids": [
+        "dev-ambiguous-token-lifetime-e1",
+        "dev-ambiguous-token-lifetime-e2"
+      ],
+      "split": "development",
+      "stage_timings_ms": {
+        "context": 0.255,
+        "fts5": 40.607,
+        "ranking_deduplication": 1.899,
+        "structured": 5.882,
+        "total": 109.1,
+        "vector": 56.258
+      },
+      "top5_document_ids": [
+        "dev-decoy-token-log",
+        "dev-ambiguous-mirror-e1",
+        "dev-multi-certificate-rotation-e1",
+        "dev-exact-offset-marker-e1",
+        "dev-decoy-network-window"
+      ]
+    },
+    {
+      "category": "specific_detail",
+      "channel_counts": {
+        "fts5": 28,
+        "structured": 0,
+        "vector": 30
+      },
+      "hard_negative_document_ids": [
+        "dev-decoy-network-window"
+      ],
+      "query_id": "dev-detail-alert-window",
+      "ranked_document_ids": [
+        "dev-exact-readiness-probe-e1",
+        "dev-detail-alert-window-e1",
+        "dev-multi-network-diagnostic-e2",
+        "dev-ambiguous-token-lifetime-e1",
+        "dev-semantic-latency-budget-e1"
+      ],
+      "relevant_document_ids": [
+        "dev-detail-alert-window-e1",
+        "dev-detail-alert-window-e2"
+      ],
+      "split": "development",
+      "stage_timings_ms": {
+        "context": 0.27,
+        "fts5": 61.928,
+        "ranking_deduplication": 1.561,
+        "structured": 5.075,
+        "total": 132.488,
+        "vector": 59.731
+      },
+      "top5_document_ids": [
+        "dev-exact-readiness-probe-e1",
+        "dev-detail-alert-window-e1",
+        "dev-multi-network-diagnostic-e2",
+        "dev-ambiguous-token-lifetime-e1",
+        "dev-semantic-latency-budget-e1"
+      ]
+    },
+    {
+      "category": "specific_detail",
+      "channel_counts": {
+        "fts5": 13,
+        "structured": 0,
+        "vector": 30
+      },
+      "hard_negative_document_ids": [
+        "dev-decoy-token-log"
+      ],
+      "query_id": "dev-detail-retention-period",
+      "ranked_document_ids": [
+        "dev-detail-retention-period-e1",
+        "dev-detail-retention-period-e2",
+        "dev-decoy-token-log",
+        "dev-ambiguous-token-lifetime-e1",
+        "dev-detail-alert-window-e2"
+      ],
+      "relevant_document_ids": [
+        "dev-detail-retention-period-e1",
+        "dev-detail-retention-period-e2"
+      ],
+      "split": "development",
+      "stage_timings_ms": {
+        "context": 0.119,
+        "fts5": 54.303,
+        "ranking_deduplication": 0.756,
+        "structured": 7.666,
+        "total": 120.822,
+        "vector": 55.217
+      },
+      "top5_document_ids": [
+        "dev-detail-retention-period-e1",
+        "dev-detail-retention-period-e2",
+        "dev-decoy-token-log",
+        "dev-ambiguous-token-lifetime-e1",
+        "dev-detail-alert-window-e2"
+      ]
+    },
+    {
+      "category": "specific_detail",
+      "channel_counts": {
+        "fts5": 4,
+        "structured": 0,
+        "vector": 30
+      },
+      "hard_negative_document_ids": [
+        "dev-decoy-retry-batch",
+        "dev-decoy-credential-reset"
+      ],
+      "query_id": "dev-detail-retry-curve",
+      "ranked_document_ids": [
+        "dev-detail-retry-curve-e1",
+        "dev-decoy-network-window",
+        "dev-detail-retry-curve-e2",
+        "dev-decoy-retry-batch",
+        "dev-semantic-resolver-expiry-e2"
+      ],
+      "relevant_document_ids": [
+        "dev-detail-retry-curve-e1",
+        "dev-detail-retry-curve-e2",
+        "dev-detail-retry-curve-e3"
+      ],
+      "split": "development",
+      "stage_timings_ms": {
+        "context": 0.131,
+        "fts5": 50.857,
+        "ranking_deduplication": 0.931,
+        "structured": 4.11,
+        "total": 126.307,
+        "vector": 65.157
+      },
+      "top5_document_ids": [
+        "dev-detail-retry-curve-e1",
+        "dev-decoy-network-window",
+        "dev-detail-retry-curve-e2",
+        "dev-decoy-retry-batch",
+        "dev-semantic-resolver-expiry-e2"
+      ]
+    },
+    {
+      "category": "exact_match",
+      "channel_counts": {
+        "fts5": 19,
+        "structured": 0,
+        "vector": 30
+      },
+      "hard_negative_document_ids": [
+        "dev-decoy-retry-batch",
+        "dev-decoy-network-window"
+      ],
+      "query_id": "dev-exact-nimbus-threshold",
+      "ranked_document_ids": [
+        "dev-exact-nimbus-threshold-e3",
+        "dev-exact-nimbus-threshold-e1",
+        "dev-exact-nimbus-threshold-e2",
+        "dev-semantic-failover-e3",
+        "dev-exact-offset-marker-e1"
+      ],
+      "relevant_document_ids": [
+        "dev-exact-nimbus-threshold-e1",
+        "dev-exact-nimbus-threshold-e2",
+        "dev-exact-nimbus-threshold-e3"
+      ],
+      "split": "development",
+      "stage_timings_ms": {
+        "context": 0.557,
+        "fts5": 68.271,
+        "ranking_deduplication": 2.262,
+        "structured": 6.345,
+        "total": 166.508,
+        "vector": 83.063
+      },
+      "top5_document_ids": [
+        "dev-exact-nimbus-threshold-e3",
+        "dev-exact-nimbus-threshold-e1",
+        "dev-exact-nimbus-threshold-e2",
+        "dev-semantic-failover-e3",
+        "dev-exact-offset-marker-e1"
+      ]
+    },
+    {
+      "category": "exact_match",
+      "channel_counts": {
+        "fts5": 5,
+        "structured": 0,
+        "vector": 30
+      },
+      "hard_negative_document_ids": [
+        "dev-decoy-retry-batch"
+      ],
+      "query_id": "dev-exact-offset-marker",
+      "ranked_document_ids": [
+        "dev-exact-offset-marker-e1",
+        "dev-exact-offset-marker-e2",
+        "dev-term-wal-checkpoint-e2",
+        "dev-term-wal-checkpoint-e1",
+        "dev-ambiguous-standby-e2"
+      ],
+      "relevant_document_ids": [
+        "dev-exact-offset-marker-e1",
+        "dev-exact-offset-marker-e2"
+      ],
+      "split": "development",
+      "stage_timings_ms": {
+        "context": 0.248,
+        "fts5": 68.097,
+        "ranking_deduplication": 1.673,
+        "structured": 4.109,
+        "total": 148.62,
+        "vector": 69.09
+      },
+      "top5_document_ids": [
+        "dev-exact-offset-marker-e1",
+        "dev-exact-offset-marker-e2",
+        "dev-term-wal-checkpoint-e2",
+        "dev-term-wal-checkpoint-e1",
+        "dev-ambiguous-standby-e2"
+      ]
+    },
+    {
+      "category": "exact_match",
+      "channel_counts": {
+        "fts5": 16,
+        "structured": 0,
+        "vector": 30
+      },
+      "hard_negative_document_ids": [
+        "dev-decoy-network-window"
+      ],
+      "query_id": "dev-exact-readiness-probe",
+      "ranked_document_ids": [
+        "dev-multi-certificate-rotation-e1",
+        "dev-exact-readiness-probe-e1",
+        "dev-term-slo-e1",
+        "dev-multi-network-diagnostic-e2",
+        "dev-exact-nimbus-threshold-e2"
+      ],
+      "relevant_document_ids": [
+        "dev-exact-readiness-probe-e1",
+        "dev-exact-readiness-probe-e2"
+      ],
+      "split": "development",
+      "stage_timings_ms": {
+        "context": 0.149,
+        "fts5": 58.894,
+        "ranking_deduplication": 1.423,
+        "structured": 6.006,
+        "total": 144.414,
+        "vector": 71.14
+      },
+      "top5_document_ids": [
+        "dev-multi-certificate-rotation-e1",
+        "dev-exact-readiness-probe-e1",
+        "dev-term-slo-e1",
+        "dev-multi-network-diagnostic-e2",
+        "dev-exact-nimbus-threshold-e2"
+      ]
+    },
+    {
+      "category": "multi_document",
+      "channel_counts": {
+        "fts5": 20,
+        "structured": 0,
+        "vector": 30
+      },
+      "hard_negative_document_ids": [
+        "dev-decoy-cache-mirror",
+        "dev-decoy-network-window"
+      ],
+      "query_id": "dev-multi-certificate-rotation",
+      "ranked_document_ids": [
+        "dev-multi-certificate-rotation-e1",
+        "dev-multi-certificate-rotation-e3",
+        "dev-multi-certificate-rotation-e2",
+        "dev-decoy-network-window",
+        "dev-decoy-cache-mirror"
+      ],
+      "relevant_document_ids": [
+        "dev-multi-certificate-rotation-e1",
+        "dev-multi-certificate-rotation-e2",
+        "dev-multi-certificate-rotation-e3"
+      ],
+      "split": "development",
+      "stage_timings_ms": {
+        "context": 0.305,
+        "fts5": 65.556,
+        "ranking_deduplication": 7.161,
+        "structured": 3.131,
+        "total": 201.493,
+        "vector": 122.301
+      },
+      "top5_document_ids": [
+        "dev-multi-certificate-rotation-e1",
+        "dev-multi-certificate-rotation-e3",
+        "dev-multi-certificate-rotation-e2",
+        "dev-decoy-network-window",
+        "dev-decoy-cache-mirror"
+      ]
+    },
+    {
+      "category": "multi_document",
+      "channel_counts": {
+        "fts5": 12,
+        "structured": 0,
+        "vector": 30
+      },
+      "hard_negative_document_ids": [
+        "dev-decoy-network-window",
+        "dev-decoy-retry-batch"
+      ],
+      "query_id": "dev-multi-network-diagnostic",
+      "ranked_document_ids": [
+        "dev-multi-network-diagnostic-e2",
+        "dev-exact-readiness-probe-e1",
+        "dev-multi-certificate-rotation-e1",
+        "dev-semantic-latency-budget-e1",
+        "dev-detail-retry-curve-e3"
+      ],
+      "relevant_document_ids": [
+        "dev-multi-network-diagnostic-e1",
+        "dev-multi-network-diagnostic-e2",
+        "dev-multi-network-diagnostic-e3"
+      ],
+      "split": "development",
+      "stage_timings_ms": {
+        "context": 0.321,
+        "fts5": 90.856,
+        "ranking_deduplication": 2.776,
+        "structured": 10.437,
+        "total": 215.629,
+        "vector": 103.274
+      },
+      "top5_document_ids": [
+        "dev-multi-network-diagnostic-e2",
+        "dev-exact-readiness-probe-e1",
+        "dev-multi-certificate-rotation-e1",
+        "dev-semantic-latency-budget-e1",
+        "dev-detail-retry-curve-e3"
+      ]
+    },
+    {
+      "category": "multi_document",
+      "channel_counts": {
+        "fts5": 14,
+        "structured": 0,
+        "vector": 30
+      },
+      "hard_negative_document_ids": [
+        "dev-decoy-standby-snapshot"
+      ],
+      "query_id": "dev-multi-restore-drill",
+      "ranked_document_ids": [
+        "dev-multi-restore-drill-e1",
+        "dev-multi-restore-drill-e3",
+        "dev-multi-restore-drill-e2",
+        "dev-semantic-failover-e3",
+        "dev-paraphrase-worker-drain-e2"
+      ],
+      "relevant_document_ids": [
+        "dev-multi-restore-drill-e1",
+        "dev-multi-restore-drill-e2",
+        "dev-multi-restore-drill-e3"
+      ],
+      "split": "development",
+      "stage_timings_ms": {
+        "context": 0.171,
+        "fts5": 82.057,
+        "ranking_deduplication": 0.858,
+        "structured": 6.578,
+        "total": 207.124,
+        "vector": 110.079
+      },
+      "top5_document_ids": [
+        "dev-multi-restore-drill-e1",
+        "dev-multi-restore-drill-e3",
+        "dev-multi-restore-drill-e2",
+        "dev-semantic-failover-e3",
+        "dev-paraphrase-worker-drain-e2"
+      ]
+    },
+    {
+      "category": "paraphrase",
+      "channel_counts": {
+        "fts5": 9,
+        "structured": 0,
+        "vector": 30
+      },
+      "hard_negative_document_ids": [
+        "dev-decoy-credential-reset"
+      ],
+      "query_id": "dev-paraphrase-config-rollback",
+      "ranked_document_ids": [
+        "dev-paraphrase-config-rollback-e1",
+        "dev-paraphrase-config-rollback-e2",
+        "dev-exact-readiness-probe-e1",
+        "dev-detail-retry-curve-e3",
+        "dev-exact-nimbus-threshold-e3"
+      ],
+      "relevant_document_ids": [
+        "dev-paraphrase-config-rollback-e1",
+        "dev-paraphrase-config-rollback-e2"
+      ],
+      "split": "development",
+      "stage_timings_ms": {
+        "context": 0.172,
+        "fts5": 79.925,
+        "ranking_deduplication": 0.778,
+        "structured": 8.504,
+        "total": 186.058,
+        "vector": 87.857
+      },
+      "top5_document_ids": [
+        "dev-paraphrase-config-rollback-e1",
+        "dev-paraphrase-config-rollback-e2",
+        "dev-exact-readiness-probe-e1",
+        "dev-detail-retry-curve-e3",
+        "dev-exact-nimbus-threshold-e3"
+      ]
+    },
+    {
+      "category": "paraphrase",
+      "channel_counts": {
+        "fts5": 18,
+        "structured": 0,
+        "vector": 30
+      },
+      "hard_negative_document_ids": [
+        "dev-decoy-credential-reset",
+        "dev-decoy-token-log"
+      ],
+      "query_id": "dev-paraphrase-secret-refresh",
+      "ranked_document_ids": [
+        "dev-multi-certificate-rotation-e1",
+        "dev-paraphrase-secret-refresh-e1",
+        "dev-decoy-credential-reset",
+        "dev-ambiguous-token-lifetime-e1",
+        "dev-paraphrase-secret-refresh-e2"
+      ],
+      "relevant_document_ids": [
+        "dev-paraphrase-secret-refresh-e1",
+        "dev-paraphrase-secret-refresh-e2"
+      ],
+      "split": "development",
+      "stage_timings_ms": {
+        "context": 0.161,
+        "fts5": 82.824,
+        "ranking_deduplication": 1.007,
+        "structured": 4.929,
+        "total": 161.841,
+        "vector": 66.179
+      },
+      "top5_document_ids": [
+        "dev-multi-certificate-rotation-e1",
+        "dev-paraphrase-secret-refresh-e1",
+        "dev-decoy-credential-reset",
+        "dev-ambiguous-token-lifetime-e1",
+        "dev-paraphrase-secret-refresh-e2"
+      ]
+    },
+    {
+      "category": "paraphrase",
+      "channel_counts": {
+        "fts5": 21,
+        "structured": 0,
+        "vector": 30
+      },
+      "hard_negative_document_ids": [
+        "dev-decoy-retry-batch"
+      ],
+      "query_id": "dev-paraphrase-worker-drain",
+      "ranked_document_ids": [
+        "dev-paraphrase-worker-drain-e1",
+        "dev-semantic-failover-e3",
+        "dev-ambiguous-token-lifetime-e1",
+        "dev-paraphrase-worker-drain-e2",
+        "dev-decoy-token-log"
+      ],
+      "relevant_document_ids": [
+        "dev-paraphrase-worker-drain-e1",
+        "dev-paraphrase-worker-drain-e2"
+      ],
+      "split": "development",
+      "stage_timings_ms": {
+        "context": 0.211,
+        "fts5": 61.945,
+        "ranking_deduplication": 2.36,
+        "structured": 4.571,
+        "total": 160.334,
+        "vector": 85.411
+      },
+      "top5_document_ids": [
+        "dev-paraphrase-worker-drain-e1",
+        "dev-semantic-failover-e3",
+        "dev-ambiguous-token-lifetime-e1",
+        "dev-paraphrase-worker-drain-e2",
+        "dev-decoy-token-log"
+      ]
+    },
+    {
+      "category": "semantic_match",
+      "channel_counts": {
+        "fts5": 15,
+        "structured": 0,
+        "vector": 30
+      },
+      "hard_negative_document_ids": [
+        "dev-decoy-standby-snapshot",
+        "dev-decoy-retry-batch"
+      ],
+      "query_id": "dev-semantic-failover",
+      "ranked_document_ids": [
+        "dev-semantic-failover-e3",
+        "dev-decoy-standby-snapshot",
+        "dev-ambiguous-mirror-e2",
+        "dev-ambiguous-mirror-e1",
+        "dev-exact-offset-marker-e1"
+      ],
+      "relevant_document_ids": [
+        "dev-semantic-failover-e1",
+        "dev-semantic-failover-e2",
+        "dev-semantic-failover-e3"
+      ],
+      "split": "development",
+      "stage_timings_ms": {
+        "context": 0.232,
+        "fts5": 69.668,
+        "ranking_deduplication": 2.565,
+        "structured": 4.709,
+        "total": 214.266,
+        "vector": 132.411
+      },
+      "top5_document_ids": [
+        "dev-semantic-failover-e3",
+        "dev-decoy-standby-snapshot",
+        "dev-ambiguous-mirror-e2",
+        "dev-ambiguous-mirror-e1",
+        "dev-exact-offset-marker-e1"
+      ]
+    },
+    {
+      "category": "semantic_match",
+      "channel_counts": {
+        "fts5": 15,
+        "structured": 0,
+        "vector": 30
+      },
+      "hard_negative_document_ids": [
+        "dev-decoy-retry-batch"
+      ],
+      "query_id": "dev-semantic-latency-budget",
+      "ranked_document_ids": [
+        "dev-term-slo-e3",
+        "dev-semantic-latency-budget-e1",
+        "dev-exact-readiness-probe-e2",
+        "dev-semantic-resolver-expiry-e2",
+        "dev-multi-network-diagnostic-e2"
+      ],
+      "relevant_document_ids": [
+        "dev-semantic-latency-budget-e1",
+        "dev-semantic-latency-budget-e2"
+      ],
+      "split": "development",
+      "stage_timings_ms": {
+        "context": 0.535,
+        "fts5": 64.22,
+        "ranking_deduplication": 3.115,
+        "structured": 11.525,
+        "total": 177.104,
+        "vector": 90.265
+      },
+      "top5_document_ids": [
+        "dev-term-slo-e3",
+        "dev-semantic-latency-budget-e1",
+        "dev-exact-readiness-probe-e2",
+        "dev-semantic-resolver-expiry-e2",
+        "dev-multi-network-diagnostic-e2"
+      ]
+    },
+    {
+      "category": "semantic_match",
+      "channel_counts": {
+        "fts5": 21,
+        "structured": 0,
+        "vector": 30
+      },
+      "hard_negative_document_ids": [
+        "dev-decoy-network-window"
+      ],
+      "query_id": "dev-semantic-resolver-expiry",
+      "ranked_document_ids": [
+        "dev-semantic-resolver-expiry-e2",
+        "dev-ambiguous-token-lifetime-e1",
+        "dev-ambiguous-mirror-e1",
+        "dev-decoy-cache-mirror",
+        "dev-multi-network-diagnostic-e2"
+      ],
+      "relevant_document_ids": [
+        "dev-semantic-resolver-expiry-e1",
+        "dev-semantic-resolver-expiry-e2"
+      ],
+      "split": "development",
+      "stage_timings_ms": {
+        "context": 0.636,
+        "fts5": 73.747,
+        "ranking_deduplication": 2.785,
+        "structured": 7.462,
+        "total": 162.618,
+        "vector": 73.942
+      },
+      "top5_document_ids": [
+        "dev-semantic-resolver-expiry-e2",
+        "dev-ambiguous-token-lifetime-e1",
+        "dev-ambiguous-mirror-e1",
+        "dev-decoy-cache-mirror",
+        "dev-multi-network-diagnostic-e2"
+      ]
+    },
+    {
+      "category": "technical_terminology",
+      "channel_counts": {
+        "fts5": 12,
+        "structured": 0,
+        "vector": 30
+      },
+      "hard_negative_document_ids": [
+        "dev-decoy-token-log"
+      ],
+      "query_id": "dev-term-bloom-filter",
+      "ranked_document_ids": [
+        "dev-term-bloom-filter-e1",
+        "dev-term-bloom-filter-e2",
+        "dev-multi-certificate-rotation-e1",
+        "dev-ambiguous-mirror-e1",
+        "dev-ambiguous-mirror-e2"
+      ],
+      "relevant_document_ids": [
+        "dev-term-bloom-filter-e1",
+        "dev-term-bloom-filter-e2"
+      ],
+      "split": "development",
+      "stage_timings_ms": {
+        "context": 0.208,
+        "fts5": 77.94,
+        "ranking_deduplication": 1.713,
+        "structured": 14.28,
+        "total": 201.345,
+        "vector": 102.401
+      },
+      "top5_document_ids": [
+        "dev-term-bloom-filter-e1",
+        "dev-term-bloom-filter-e2",
+        "dev-multi-certificate-rotation-e1",
+        "dev-ambiguous-mirror-e1",
+        "dev-ambiguous-mirror-e2"
+      ]
+    },
+    {
+      "category": "technical_terminology",
+      "channel_counts": {
+        "fts5": 20,
+        "structured": 0,
+        "vector": 30
+      },
+      "hard_negative_document_ids": [
+        "dev-decoy-network-window"
+      ],
+      "query_id": "dev-term-slo",
+      "ranked_document_ids": [
+        "dev-term-slo-e1",
+        "dev-term-slo-e2",
+        "dev-exact-readiness-probe-e1",
+        "dev-term-slo-e3",
+        "dev-multi-certificate-rotation-e1"
+      ],
+      "relevant_document_ids": [
+        "dev-term-slo-e1",
+        "dev-term-slo-e2",
+        "dev-term-slo-e3"
+      ],
+      "split": "development",
+      "stage_timings_ms": {
+        "context": 0.157,
+        "fts5": 64.602,
+        "ranking_deduplication": 1.331,
+        "structured": 3.952,
+        "total": 149.875,
+        "vector": 67.436
+      },
+      "top5_document_ids": [
+        "dev-term-slo-e1",
+        "dev-term-slo-e2",
+        "dev-exact-readiness-probe-e1",
+        "dev-term-slo-e3",
+        "dev-multi-certificate-rotation-e1"
+      ]
+    },
+    {
+      "category": "technical_terminology",
+      "channel_counts": {
+        "fts5": 17,
+        "structured": 0,
+        "vector": 30
+      },
+      "hard_negative_document_ids": [
+        "dev-decoy-standby-snapshot"
+      ],
+      "query_id": "dev-term-wal-checkpoint",
+      "ranked_document_ids": [
+        "dev-term-wal-checkpoint-e1",
+        "dev-exact-offset-marker-e1",
+        "dev-term-wal-checkpoint-e2",
+        "dev-multi-certificate-rotation-e1",
+        "dev-decoy-standby-snapshot"
+      ],
+      "relevant_document_ids": [
+        "dev-term-wal-checkpoint-e1",
+        "dev-term-wal-checkpoint-e2"
+      ],
+      "split": "development",
+      "stage_timings_ms": {
+        "context": 0.146,
+        "fts5": 67.879,
+        "ranking_deduplication": 2.149,
+        "structured": 3.303,
+        "total": 162.472,
+        "vector": 82.888
+      },
+      "top5_document_ids": [
+        "dev-term-wal-checkpoint-e1",
+        "dev-exact-offset-marker-e1",
+        "dev-term-wal-checkpoint-e2",
+        "dev-multi-certificate-rotation-e1",
+        "dev-decoy-standby-snapshot"
+      ]
+    },
+    {
+      "category": "unanswerable",
+      "channel_counts": {
+        "fts5": 10,
+        "structured": 0,
+        "vector": 30
+      },
+      "hard_negative_document_ids": [
+        "dev-decoy-retry-batch"
+      ],
+      "query_id": "dev-unanswerable-clinical-dose",
+      "ranked_document_ids": [
+        "dev-decoy-network-window",
+        "dev-ambiguous-mirror-e2",
+        "dev-ambiguous-mirror-e1",
+        "dev-exact-offset-marker-e1",
+        "dev-semantic-failover-e3"
+      ],
+      "relevant_document_ids": [],
+      "split": "development",
+      "stage_timings_ms": {
+        "context": 0.713,
+        "fts5": 81.228,
+        "ranking_deduplication": 1.742,
+        "structured": 4.074,
+        "total": 162.22,
+        "vector": 69.715
+      },
+      "top5_document_ids": [
+        "dev-decoy-network-window",
+        "dev-ambiguous-mirror-e2",
+        "dev-ambiguous-mirror-e1",
+        "dev-exact-offset-marker-e1",
+        "dev-semantic-failover-e3"
+      ]
+    },
+    {
+      "category": "unanswerable",
+      "channel_counts": {
+        "fts5": 12,
+        "structured": 0,
+        "vector": 30
+      },
+      "hard_negative_document_ids": [
+        "dev-decoy-network-window"
+      ],
+      "query_id": "dev-unanswerable-orbit-schedule",
+      "ranked_document_ids": [
+        "dev-exact-offset-marker-e1",
+        "dev-decoy-network-window",
+        "dev-ambiguous-mirror-e2",
+        "dev-decoy-retry-batch",
+        "dev-decoy-cache-mirror"
+      ],
+      "relevant_document_ids": [],
+      "split": "development",
+      "stage_timings_ms": {
+        "context": 0.338,
+        "fts5": 62.424,
+        "ranking_deduplication": 2.129,
+        "structured": 7.462,
+        "total": 149.615,
+        "vector": 72.46
+      },
+      "top5_document_ids": [
+        "dev-exact-offset-marker-e1",
+        "dev-decoy-network-window",
+        "dev-ambiguous-mirror-e2",
+        "dev-decoy-retry-batch",
+        "dev-decoy-cache-mirror"
+      ]
+    },
+    {
+      "category": "unanswerable",
+      "channel_counts": {
+        "fts5": 1,
+        "structured": 0,
+        "vector": 30
+      },
+      "hard_negative_document_ids": [
+        "dev-decoy-token-log"
+      ],
+      "query_id": "dev-unanswerable-payroll-export",
+      "ranked_document_ids": [
+        "dev-multi-network-diagnostic-e2",
+        "dev-multi-certificate-rotation-e1",
+        "dev-ambiguous-mirror-e1",
+        "dev-multi-restore-drill-e1",
+        "dev-decoy-token-log"
+      ],
+      "relevant_document_ids": [],
+      "split": "development",
+      "stage_timings_ms": {
+        "context": 0.125,
+        "fts5": 62.365,
+        "ranking_deduplication": 0.632,
+        "structured": 8.517,
+        "total": 150.949,
+        "vector": 74.326
+      },
+      "top5_document_ids": [
+        "dev-multi-network-diagnostic-e2",
+        "dev-multi-certificate-rotation-e1",
+        "dev-ambiguous-mirror-e1",
+        "dev-multi-restore-drill-e1",
+        "dev-decoy-token-log"
+      ]
+    }
+  ],
+  "reranker_latency": {
+    "median_ms": 0.005599998985417187,
+    "p95_ms": 0.03135000024485633
+  }
+}

@@ -79,3 +79,29 @@ The v2 data hashes recorded at preflight are corpus `b2da458343752ca423551bc1817
 1. **Approved:** user authorized the primary metric, quality guardrails, latency tolerances, and development-only experiment grid. This does not imply instructor acceptance.
 2. **Separate later checkpoint:** after approved development experiments and configuration freeze, present results, hashes, limitations, and independence audit, then request explicit authorization before any held-out evaluation.
 3. No production integration is in scope for Stage 4.
+
+## Stage 4.1 approved protocol: multilingual Cross-Encoder
+
+The user separately authorized development-only acquisition/evaluation of `cross-encoder/mmarco-mMiniLMv2-L12-H384-v1` at revision `1427fd652930e4ba29e8149678df786c240d8825`; held-out evaluation remains unauthorized. Use the unchanged development queries/labels, C0 baseline and Stage 4.0 frozen candidate as fixed references. The primary target, P@5/MRR@5 guardrails, latency tolerances, bootstrap sample count/seed, and evaluator definitions above remain unchanged.
+
+Before scoring, verify baseline and frozen-lightweight rankings, dataset/config hashes, and the pinned local model revision. The model is loaded once for the process, offline from a local snapshot, on CPU, with `trust_remote_code=False` and safetensors only. The fixed pair representation is document title, newline, document content; no labels, answers, judgment fields, or query-specific features enter model inputs. Tokenize query and document jointly, truncating the longest side first at 512 tokens. Record truncated pair count and maximum pre-truncation length.
+
+Predefined Stage 4.1 grid:
+
+| ID | Candidate generator | Reranker | Depth | Return |
+|---|---|---|---:|---:|
+| A | Original hybrid baseline | Existing baseline reranker | baseline | Top-5 |
+| B | Frozen baseline generator | Frozen deterministic R10-no-identifier | 10 | Top-5 |
+| C | Original hybrid baseline | Cross-Encoder | 10 | Top-5 |
+| D | Original hybrid baseline | Cross-Encoder | 20 | Top-5 |
+| E10/E20 | Same corresponding original candidate generator | Baseline ranking only, clipped at candidate depth | 10/20 | Top-5 |
+
+Use batch size 8 and max length 512 for the predeclared primary execution. Measure cold load separately; paired warm latency alternates baseline and candidate, five rounds, and reports retrieval, tokenization/inference, reranking, total latency, and memory. If model results justify a hybrid, the only allowed optional variant is equal-weight Reciprocal Rank Fusion of the baseline rank and Cross-Encoder rank (`1/(60+rank)` each); no raw-logit probability assumption or weight search. A distinct batch size or numerical setting that changes ranks is a separate configuration, not a silent performance tweak.
+
+Report P@5, R@5, MRR@5, MissRate@5, target reduction, complete/failure/multi-document rates, unanswerable hard-negative behavior, changed-query counts, and paired query-bootstrap 95% intervals (10,000 resamples, seed `20261213`). Latency is pass only if the CI upper bound is within +10% median and +20% P95; fail only if its lower bound exceeds the threshold; otherwise inconclusive. Do not inspect or execute held-out queries. If no configuration satisfies every approved criterion, report the best trade-offs and do not claim a selected production candidate.
+
+### Stage 4.1 development outcome
+
+The original baseline was reproduced at P/R/MRR/Miss `0.308333/0.753968/0.904762/0.246032`; the frozen lightweight candidate reproduced at `0.316667/0.777778/0.914286/0.222222` (9.68% relative reduction). Cross-Encoder Top-10 achieved `0.350000/0.865079/1.000000/0.134921` (45.16% point reduction; paired relative-reduction CI 0.00%–77.42%). Top-20 achieved `0.391667/0.960317/1.000000/0.039683` (83.87%; CI 52.63%–100%). Top-20 therefore met the 30% target on point estimate and its development bootstrap lower bound exceeded 30%. Both neural runs retained P@5/MRR point guardrails but failed latency decisively: Top-10 median/P95 relative increases were +423.73%/+484.89%; Top-20 +785.08%/+853.66%; all corresponding paired confidence intervals were above approved tolerances. Top-10/20 inference alone cost median 671/1463 ms per query. No configuration satisfies all requirements; no new configuration was selected or frozen, and the Stage 4.0 frozen lightweight config remains unchanged.
+
+Depth-only controls retaining the baseline reranker and then clipping at depth 10/20 exactly reproduced baseline quality. The first runner's E rows skipped the baseline reranker; those artifacts remain preserved but are superseded by the corrected-control run and excluded from conclusions. The automatic review initially rejected a runner invocation because its general loader materialized both splits before filtering. The runner was revised to materialize only development records before the authorized experiment. Stage 4.1 result summaries are linked from `docs/ADVANCED_RAG_CROSS_ENCODER_EXPERIMENT.md`. Held-out evaluation remains unauthorized; instructor acceptance of the engineering criterion remains unknown.
