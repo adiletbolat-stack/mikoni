@@ -24,6 +24,7 @@ from mikoni_retrieval import (
     RetrievalCandidate,
     classify_intent,
     deduplicate_candidates,
+    deterministic_query_expansions,
     main as retrieval_main,
     reciprocal_rank_fusion,
     rerank_candidates,
@@ -657,6 +658,61 @@ class RetrievalTests(unittest.TestCase):
         ranked = rerank_candidates([old, recent], query="maps", intent=intent)
         self.assertEqual(ranked[0].candidate_id, "fact:recent-event")
         self.assertIn("fact:recent-event", ranked[0].candidate_id)
+
+    def test_rerank_coverage_weight_can_change_a_close_candidate_order(self) -> None:
+        literal_match = RetrievalCandidate(
+            "candidate-b",
+            None,
+            "Project DNS TTL configuration",
+            "obsidian",
+            rrf_score=0.04,
+        )
+        higher_rrf = RetrievalCandidate(
+            "candidate-a",
+            None,
+            "Unrelated reference",
+            "obsidian",
+            rrf_score=0.06,
+        )
+        intent = classify_intent("Project DNS TTL")
+
+        default_order = rerank_candidates(
+            [literal_match, higher_rrf],
+            query="Project DNS TTL",
+            intent=intent,
+        )
+        stronger_coverage_order = rerank_candidates(
+            [literal_match, higher_rrf],
+            query="Project DNS TTL",
+            intent=intent,
+            coverage_weight=0.04,
+        )
+
+        self.assertEqual(default_order[0].candidate_id, "candidate-a")
+        self.assertEqual(stronger_coverage_order[0].candidate_id, "candidate-b")
+
+    def test_negative_rerank_coverage_weight_is_rejected(self) -> None:
+        with self.assertRaisesRegex(ValueError, "must not be negative"):
+            RetrievalConfig(rerank_coverage_weight=-0.01)
+
+    def test_query_expansion_is_bounded_and_opt_in(self) -> None:
+        query = "Project how long can a resolver reuse an old name lookup"
+        expansion = "DNS domain name resolution cache TTL"
+
+        self.assertEqual(deterministic_query_expansions(query), (expansion,))
+        self.assertEqual(deterministic_query_expansions("Project ask a question"), ())
+
+        engine = RetrievalEngine(
+            self.repository,
+            vector_store=self.vector_store,
+            config=RetrievalConfig(
+                max_cosine_distance=0.35,
+                query_expansion_enabled=True,
+            ),
+        )
+        engine.retrieve(query)
+
+        self.assertEqual(self.vector_store.calls, [query, expansion])
 
     def test_empty_query_is_safe_and_does_not_touch_channels(self) -> None:
         result = self.engine.retrieve("   ")

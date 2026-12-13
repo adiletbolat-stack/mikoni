@@ -1,0 +1,14 @@
+{
+  "name": "stage4-v1-best-candidate",
+  "description": "Stage 2 best-effort settings, reserved for development-only optimization in Stage 4; not run in Stage 3.",
+  "rrf_weights": {
+    "structured": 1.5,
+    "fts5": 1.0,
+    "vector": 0.8
+  },
+  "rrf_k": 60,
+  "max_cosine_distance": 0.6,
+  "allow_uncalibrated_vectors": false,
+  "rerank_coverage_weight": 0.02,
+  "query_expansion_enabled": true
+}

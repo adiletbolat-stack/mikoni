@@ -1,0 +1,14 @@
+{
+  "name": "v2-baseline",
+  "description": "Unmodified hybrid retrieval defaults; vectors are enabled only for this isolated evaluation.",
+  "rrf_weights": {
+    "structured": 1.5,
+    "fts5": 1.0,
+    "vector": 0.8
+  },
+  "rrf_k": 60,
+  "max_cosine_distance": null,
+  "allow_uncalibrated_vectors": true,
+  "rerank_coverage_weight": 0.02,
+  "query_expansion_enabled": false
+}

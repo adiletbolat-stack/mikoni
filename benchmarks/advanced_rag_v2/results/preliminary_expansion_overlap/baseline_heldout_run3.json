@@ -1,0 +1,1086 @@
+{
+  "benchmark": "advanced_rag_v2",
+  "category_metrics": {
+    "ambiguous": {
+      "answerable_query_count": 3,
+      "k": 5,
+      "mrr_at_5": 0.5,
+      "no_relevant_query_count": 0,
+      "precision_at_5": 0.20000000000000004,
+      "precision_denominator": 15,
+      "query_count": 3,
+      "recall_at_5": 0.38888888888888884,
+      "relevant_pair_count": 7,
+      "retrieved_relevant_count": 3
+    },
+    "exact_match": {
+      "answerable_query_count": 3,
+      "k": 5,
+      "mrr_at_5": 1.0,
+      "no_relevant_query_count": 0,
+      "precision_at_5": 0.4666666666666666,
+      "precision_denominator": 15,
+      "query_count": 3,
+      "recall_at_5": 1.0,
+      "relevant_pair_count": 7,
+      "retrieved_relevant_count": 7
+    },
+    "multi_document": {
+      "answerable_query_count": 3,
+      "k": 5,
+      "mrr_at_5": 1.0,
+      "no_relevant_query_count": 0,
+      "precision_at_5": 0.4666666666666666,
+      "precision_denominator": 15,
+      "query_count": 3,
+      "recall_at_5": 0.7777777777777777,
+      "relevant_pair_count": 9,
+      "retrieved_relevant_count": 7
+    },
+    "paraphrase": {
+      "answerable_query_count": 3,
+      "k": 5,
+      "mrr_at_5": 1.0,
+      "no_relevant_query_count": 0,
+      "precision_at_5": 0.39999999999999997,
+      "precision_denominator": 15,
+      "query_count": 3,
+      "recall_at_5": 0.8333333333333334,
+      "relevant_pair_count": 7,
+      "retrieved_relevant_count": 6
+    },
+    "semantic_match": {
+      "answerable_query_count": 3,
+      "k": 5,
+      "mrr_at_5": 1.0,
+      "no_relevant_query_count": 0,
+      "precision_at_5": 0.3333333333333333,
+      "precision_denominator": 15,
+      "query_count": 3,
+      "recall_at_5": 0.7222222222222222,
+      "relevant_pair_count": 7,
+      "retrieved_relevant_count": 5
+    },
+    "specific_detail": {
+      "answerable_query_count": 3,
+      "k": 5,
+      "mrr_at_5": 1.0,
+      "no_relevant_query_count": 0,
+      "precision_at_5": 0.4666666666666666,
+      "precision_denominator": 15,
+      "query_count": 3,
+      "recall_at_5": 1.0,
+      "relevant_pair_count": 7,
+      "retrieved_relevant_count": 7
+    },
+    "technical_terminology": {
+      "answerable_query_count": 3,
+      "k": 5,
+      "mrr_at_5": 0.8333333333333334,
+      "no_relevant_query_count": 0,
+      "precision_at_5": 0.4000000000000001,
+      "precision_denominator": 15,
+      "query_count": 3,
+      "recall_at_5": 0.8888888888888888,
+      "relevant_pair_count": 7,
+      "retrieved_relevant_count": 6
+    },
+    "unanswerable": {
+      "answerable_query_count": 0,
+      "k": 5,
+      "mrr_at_5": null,
+      "no_relevant_query_count": 3,
+      "precision_at_5": 0.0,
+      "precision_denominator": 15,
+      "query_count": 3,
+      "recall_at_5": null,
+      "relevant_pair_count": 0,
+      "retrieved_relevant_count": 0
+    }
+  },
+  "dataset": {
+    "corpus_kind": "synthetic",
+    "corpus_path": "benchmarks/advanced_rag_v2/corpus.json",
+    "corpus_sha256": "b2da458343752ca423551bc18177c190c56eec77ce342ad099a54f2bf511518d",
+    "document_count": 57,
+    "judgments_path": "benchmarks/advanced_rag_v2/queries.json",
+    "judgments_sha256": "87fd4676504c7ce2aec64f90f4bbb7b35d31eec93b55655cda7e50876e214219",
+    "query_count": 24,
+    "relevant_pair_count": 51,
+    "split": "heldout_evaluation",
+    "theoretical_precision_at_5_ceiling": 0.425,
+    "total_document_count": 112,
+    "total_query_count": 48
+  },
+  "environment": {
+    "chromadb": "1.3.7",
+    "huggingface_hub": "2.6.0",
+    "numpy": "2.5.5",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.4",
+    "sentence_transformers": "6.3.0",
+    "sqlite": "3.45.3",
+    "torch": "2.15.0",
+    "transformers": "5.27.0"
+  },
+  "generated_at": "2026-12-12T19:05:12.450096+00:00",
+  "method": {
+    "embedding_model": "paraphrase-multilingual-MiniLM-L12-v2",
+    "embedding_model_revision": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42",
+    "evaluation_only_uncalibrated_vectors": true,
+    "precision_denominator": "5 slots per query, including unanswerable queries",
+    "ranking_algorithm_modified": false,
+    "recall_and_mrr_denominator": "answerable queries only",
+    "retrieval_config": {
+      "allow_uncalibrated_vectors": true,
+      "description": "Unmodified hybrid retrieval defaults; vectors are enabled only for this isolated evaluation.",
+      "max_cosine_distance": null,
+      "name": "v2-baseline",
+      "query_expansion_enabled": false,
+      "rerank_coverage_weight": 0.02,
+      "rrf_k": 60,
+      "rrf_weights": {
+        "fts5": 1.0,
+        "structured": 1.5,
+        "vector": 0.8
+      }
+    },
+    "retrieval_engine": "mikoni_retrieval.RetrievalEngine",
+    "top_k": 5,
+    "unanswerable_query_precision": "included with zero relevant hits",
+    "unanswerable_query_recall_and_mrr": null
+  },
+  "metrics": {
+    "answerable_query_count": 21,
+    "k": 5,
+    "mrr_at_5": 0.9047619047619048,
+    "no_relevant_query_count": 3,
+    "precision_at_5": 0.34166666666666673,
+    "precision_denominator": 120,
+    "query_count": 24,
+    "recall_at_5": 0.8015873015873015,
+    "relevant_pair_count": 51,
+    "retrieved_relevant_count": 41,
+    "theoretical_precision_at_5_ceiling": 0.425
+  },
+  "query_results": [
+    {
+      "category": "ambiguous",
+      "channel_counts": {
+        "fts5": 17,
+        "structured": 0,
+        "vector": 30
+      },
+      "hard_negative_document_ids": [
+        "hold-decoy-canary-alarm",
+        "hold-decoy-timeout-batch"
+      ],
+      "precision_at_5": 0.0,
+      "query": "Project context: What does the Meridian canary monitor?",
+      "query_id": "hold-ambiguous-canary",
+      "ranked_document_ids": [
+        "hold-ambiguous-mirror-e1",
+        "hold-semantic-dashboard-identity-e1",
+        "hold-term-bgp-reflector-e1",
+        "hold-exact-pulse-threshold-e2",
+        "hold-decoy-canary-alarm-copy"
+      ],
+      "recall_at_5": 0.0,
+      "reciprocal_rank_at_5": 0.0,
+      "relevant_document_ids": [
+        "hold-ambiguous-canary-e1",
+        "hold-ambiguous-canary-e2"
+      ],
+      "relevant_ranks": [],
+      "retrieval_time_ms": 247.77429999085143,
+      "retrieved_relevant_document_ids": [],
+      "split": "heldout_evaluation",
+      "topic_id": "hold-ambiguous-canary"
+    },
+    {
+      "category": "ambiguous",
+      "channel_counts": {
+        "fts5": 13,
+        "structured": 0,
+        "vector": 30
+      },
+      "hard_negative_document_ids": [
+        "hold-decoy-route-lease",
+        "hold-decoy-timeout-batch"
+      ],
+      "precision_at_5": 0.4,
+      "query": "Project context: How long is the Meridian lease?",
+      "query_id": "hold-ambiguous-lease",
+      "ranked_document_ids": [
+        "hold-semantic-cold-archive-e1",
+        "hold-ambiguous-lease-e3",
+        "hold-semantic-dashboard-identity-e1",
+        "hold-semantic-dashboard-identity-e2",
+        "hold-ambiguous-lease-e2"
+      ],
+      "recall_at_5": 0.6666666666666666,
+      "reciprocal_rank_at_5": 0.5,
+      "relevant_document_ids": [
+        "hold-ambiguous-lease-e1",
+        "hold-ambiguous-lease-e2",
+        "hold-ambiguous-lease-e3"
+      ],
+      "relevant_ranks": [
+        2,
+        5
+      ],
+      "retrieval_time_ms": 180.3496000065934,
+      "retrieved_relevant_document_ids": [
+        "hold-ambiguous-lease-e3",
+        "hold-ambiguous-lease-e2"
+      ],
+      "split": "heldout_evaluation",
+      "topic_id": "hold-ambiguous-lease"
+    },
+    {
+      "category": "ambiguous",
+      "channel_counts": {
+        "fts5": 11,
+        "structured": 0,
+        "vector": 30
+      },
+      "hard_negative_document_ids": [
+        "hold-decoy-route-lease",
+        "hold-decoy-canary-alarm"
+      ],
+      "precision_at_5": 0.2,
+      "query": "Project context: What does the mirror do in the Meridian project?",
+      "query_id": "hold-ambiguous-mirror",
+      "ranked_document_ids": [
+        "hold-ambiguous-mirror-e1",
+        "hold-semantic-dashboard-identity-e2",
+        "hold-semantic-dashboard-identity-e1",
+        "hold-term-bgp-reflector-e1",
+        "hold-semantic-backpressure-e1"
+      ],
+      "recall_at_5": 0.5,
+      "reciprocal_rank_at_5": 1.0,
+      "relevant_document_ids": [
+        "hold-ambiguous-mirror-e1",
+        "hold-ambiguous-mirror-e2"
+      ],
+      "relevant_ranks": [
+        1
+      ],
+      "retrieval_time_ms": 226.20989999268204,
+      "retrieved_relevant_document_ids": [
+        "hold-ambiguous-mirror-e1"
+      ],
+      "split": "heldout_evaluation",
+      "topic_id": "hold-ambiguous-mirror"
+    },
+    {
+      "category": "specific_detail",
+      "channel_counts": {
+        "fts5": 23,
+        "structured": 0,
+        "vector": 30
+      },
+      "hard_negative_document_ids": [
+        "hold-decoy-timeout-batch",
+        "hold-decoy-quorum-ack"
+      ],
+      "precision_at_5": 0.4,
+      "query": "Project context: What is Meridian harbor-api's exact upstream timeout before it returns a retryable gateway error?",
+      "query_id": "hold-detail-request-timeout",
+      "ranked_document_ids": [
+        "hold-detail-request-timeout-e1",
+        "hold-detail-request-timeout-e2",
+        "hold-decoy-timeout-batch",
+        "hold-ambiguous-canary-e1",
+        "hold-ambiguous-canary-e2"
+      ],
+      "recall_at_5": 1.0,
+      "reciprocal_rank_at_5": 1.0,
+      "relevant_document_ids": [
+        "hold-detail-request-timeout-e1",
+        "hold-detail-request-timeout-e2"
+      ],
+      "relevant_ranks": [
+        1,
+        2
+      ],
+      "retrieval_time_ms": 540.0281000183895,
+      "retrieved_relevant_document_ids": [
+        "hold-detail-request-timeout-e1",
+        "hold-detail-request-timeout-e2"
+      ],
+      "split": "heldout_evaluation",
+      "topic_id": "hold-detail-request-timeout"
+    },
+    {
+      "category": "specific_detail",
+      "channel_counts": {
+        "fts5": 23,
+        "structured": 0,
+        "vector": 30
+      },
+      "hard_negative_document_ids": [
+        "hold-decoy-canary-alarm"
+      ],
+      "precision_at_5": 0.6,
+      "query": "Project context: At what battery level does Meridian mark a DockSense sensor as low-power, and when is its next report due?",
+      "query_id": "hold-detail-sensor-cutoff",
+      "ranked_document_ids": [
+        "hold-detail-sensor-cutoff-e1",
+        "hold-detail-sensor-cutoff-e3",
+        "hold-ambiguous-canary-e2",
+        "hold-detail-sensor-cutoff-e2",
+        "hold-exact-rack-reserve-e2"
+      ],
+      "recall_at_5": 1.0,
+      "reciprocal_rank_at_5": 1.0,
+      "relevant_document_ids": [
+        "hold-detail-sensor-cutoff-e1",
+        "hold-detail-sensor-cutoff-e2",
+        "hold-detail-sensor-cutoff-e3"
+      ],
+      "relevant_ranks": [
+        1,
+        2,
+        4
+      ],
+      "retrieval_time_ms": 248.852499993518,
+      "retrieved_relevant_document_ids": [
+        "hold-detail-sensor-cutoff-e1",
+        "hold-detail-sensor-cutoff-e3",
+        "hold-detail-sensor-cutoff-e2"
+      ],
+      "split": "heldout_evaluation",
+      "topic_id": "hold-detail-sensor-cutoff"
+    },
+    {
+      "category": "specific_detail",
+      "channel_counts": {
+        "fts5": 27,
+        "structured": 0,
+        "vector": 30
+      },
+      "hard_negative_document_ids": [
+        "hold-decoy-timeout-batch"
+      ],
+      "precision_at_5": 0.4,
+      "query": "Project context: How many days of Meridian harbor telemetry remain in the online query tier before archival?",
+      "query_id": "hold-detail-telemetry-window",
+      "ranked_document_ids": [
+        "hold-detail-telemetry-window-e1",
+        "hold-semantic-cold-archive-e1",
+        "hold-semantic-cold-archive-e2",
+        "hold-semantic-dashboard-identity-e1",
+        "hold-detail-telemetry-window-e2"
+      ],
+      "recall_at_5": 1.0,
+      "reciprocal_rank_at_5": 1.0,
+      "relevant_document_ids": [
+        "hold-detail-telemetry-window-e1",
+        "hold-detail-telemetry-window-e2"
+      ],
+      "relevant_ranks": [
+        1,
+        5
+      ],
+      "retrieval_time_ms": 222.8940000059083,
+      "retrieved_relevant_document_ids": [
+        "hold-detail-telemetry-window-e1",
+        "hold-detail-telemetry-window-e2"
+      ],
+      "split": "heldout_evaluation",
+      "topic_id": "hold-detail-telemetry-window"
+    },
+    {
+      "category": "exact_match",
+      "channel_counts": {
+        "fts5": 15,
+        "structured": 0,
+        "vector": 30
+      },
+      "hard_negative_document_ids": [
+        "hold-decoy-timeout-batch",
+        "hold-decoy-canary-alarm"
+      ],
+      "precision_at_5": 0.6,
+      "query": "Project context: For Meridian PulseWatch, what exact rate triggers incident PULSE-442, and over what interval?",
+      "query_id": "hold-exact-pulse-threshold",
+      "ranked_document_ids": [
+        "hold-exact-pulse-threshold-e2",
+        "hold-exact-pulse-threshold-e3",
+        "hold-exact-pulse-threshold-e1",
+        "hold-semantic-cold-archive-e1",
+        "hold-semantic-dashboard-identity-e1"
+      ],
+      "recall_at_5": 1.0,
+      "reciprocal_rank_at_5": 1.0,
+      "relevant_document_ids": [
+        "hold-exact-pulse-threshold-e1",
+        "hold-exact-pulse-threshold-e2",
+        "hold-exact-pulse-threshold-e3"
+      ],
+      "relevant_ranks": [
+        1,
+        2,
+        3
+      ],
+      "retrieval_time_ms": 235.94600000069477,
+      "retrieved_relevant_document_ids": [
+        "hold-exact-pulse-threshold-e2",
+        "hold-exact-pulse-threshold-e3",
+        "hold-exact-pulse-threshold-e1"
+      ],
+      "split": "heldout_evaluation",
+      "topic_id": "hold-exact-pulse-threshold"
+    },
+    {
+      "category": "exact_match",
+      "channel_counts": {
+        "fts5": 22,
+        "structured": 0,
+        "vector": 30
+      },
+      "hard_negative_document_ids": [
+        "hold-decoy-timeout-batch"
+      ],
+      "precision_at_5": 0.4,
+      "query": "Project context: How many spare nodes does Meridian reserve for the DockSense ingestion rack, and where is that reserve recorded?",
+      "query_id": "hold-exact-rack-reserve",
+      "ranked_document_ids": [
+        "hold-exact-rack-reserve-e2",
+        "hold-exact-rack-reserve-e1",
+        "hold-semantic-cold-archive-e1",
+        "hold-detail-sensor-cutoff-e1",
+        "hold-paraphrase-maintenance-window-e2"
+      ],
+      "recall_at_5": 1.0,
+      "reciprocal_rank_at_5": 1.0,
+      "relevant_document_ids": [
+        "hold-exact-rack-reserve-e1",
+        "hold-exact-rack-reserve-e2"
+      ],
+      "relevant_ranks": [
+        1,
+        2
+      ],
+      "retrieval_time_ms": 167.4279999861028,
+      "retrieved_relevant_document_ids": [
+        "hold-exact-rack-reserve-e2",
+        "hold-exact-rack-reserve-e1"
+      ],
+      "split": "heldout_evaluation",
+      "topic_id": "hold-exact-rack-reserve"
+    },
+    {
+      "category": "exact_match",
+      "channel_counts": {
+        "fts5": 18,
+        "structured": 0,
+        "vector": 30
+      },
+      "hard_negative_document_ids": [
+        "hold-decoy-quorum-ack"
+      ],
+      "precision_at_5": 0.4,
+      "query": "Project context: What Meridian telemetry source is assigned stream ID M-STREAM-208, and which event field is its deduplication key?",
+      "query_id": "hold-exact-stream-identity",
+      "ranked_document_ids": [
+        "hold-exact-stream-identity-e1",
+        "hold-exact-stream-identity-e2",
+        "hold-semantic-cold-archive-e1",
+        "hold-multi-regional-failover-e3",
+        "hold-semantic-dashboard-identity-e1"
+      ],
+      "recall_at_5": 1.0,
+      "reciprocal_rank_at_5": 1.0,
+      "relevant_document_ids": [
+        "hold-exact-stream-identity-e1",
+        "hold-exact-stream-identity-e2"
+      ],
+      "relevant_ranks": [
+        1,
+        2
+      ],
+      "retrieval_time_ms": 188.18860000465065,
+      "retrieved_relevant_document_ids": [
+        "hold-exact-stream-identity-e1",
+        "hold-exact-stream-identity-e2"
+      ],
+      "split": "heldout_evaluation",
+      "topic_id": "hold-exact-stream-identity"
+    },
+    {
+      "category": "multi_document",
+      "channel_counts": {
+        "fts5": 21,
+        "structured": 0,
+        "vector": 30
+      },
+      "hard_negative_document_ids": [
+        "hold-decoy-timeout-batch"
+      ],
+      "precision_at_5": 0.4,
+      "query": "Project context: How can an auditor trace a Meridian harbor-api policy decision back to its source, approver, and deployed version?",
+      "query_id": "hold-multi-audit-provenance",
+      "ranked_document_ids": [
+        "hold-multi-audit-provenance-e3",
+        "hold-multi-audit-provenance-e1",
+        "hold-ambiguous-canary-e1",
+        "hold-semantic-dashboard-identity-e1",
+        "hold-ambiguous-canary-e2"
+      ],
+      "recall_at_5": 0.6666666666666666,
+      "reciprocal_rank_at_5": 1.0,
+      "relevant_document_ids": [
+        "hold-multi-audit-provenance-e1",
+        "hold-multi-audit-provenance-e2",
+        "hold-multi-audit-provenance-e3"
+      ],
+      "relevant_ranks": [
+        1,
+        2
+      ],
+      "retrieval_time_ms": 200.20839999779128,
+      "retrieved_relevant_document_ids": [
+        "hold-multi-audit-provenance-e3",
+        "hold-multi-audit-provenance-e1"
+      ],
+      "split": "heldout_evaluation",
+      "topic_id": "hold-multi-audit-provenance"
+    },
+    {
+      "category": "multi_document",
+      "channel_counts": {
+        "fts5": 16,
+        "structured": 0,
+        "vector": 30
+      },
+      "hard_negative_document_ids": [
+        "hold-decoy-canary-alarm",
+        "hold-decoy-route-lease"
+      ],
+      "precision_at_5": 0.6,
+      "query": "Project context: Which approvals and evidence are required before Meridian changes berth-allocation policy in production?",
+      "query_id": "hold-multi-change-approval",
+      "ranked_document_ids": [
+        "hold-multi-change-approval-e1",
+        "hold-multi-change-approval-e2",
+        "hold-multi-change-approval-e3",
+        "hold-semantic-dashboard-identity-e2",
+        "hold-semantic-dashboard-identity-e1"
+      ],
+      "recall_at_5": 1.0,
+      "reciprocal_rank_at_5": 1.0,
+      "relevant_document_ids": [
+        "hold-multi-change-approval-e1",
+        "hold-multi-change-approval-e2",
+        "hold-multi-change-approval-e3"
+      ],
+      "relevant_ranks": [
+        1,
+        2,
+        3
+      ],
+      "retrieval_time_ms": 225.1807000138797,
+      "retrieved_relevant_document_ids": [
+        "hold-multi-change-approval-e1",
+        "hold-multi-change-approval-e2",
+        "hold-multi-change-approval-e3"
+      ],
+      "split": "heldout_evaluation",
+      "topic_id": "hold-multi-change-approval"
+    },
+    {
+      "category": "multi_document",
+      "channel_counts": {
+        "fts5": 28,
+        "structured": 0,
+        "vector": 30
+      },
+      "hard_negative_document_ids": [
+        "hold-decoy-route-lease",
+        "hold-decoy-timeout-batch"
+      ],
+      "precision_at_5": 0.4,
+      "query": "Project context: What must Meridian verify before moving harbor telemetry from the east region to the west region?",
+      "query_id": "hold-multi-regional-failover",
+      "ranked_document_ids": [
+        "hold-multi-regional-failover-e3",
+        "hold-semantic-cold-archive-e1",
+        "hold-semantic-dashboard-identity-e1",
+        "hold-detail-telemetry-window-e1",
+        "hold-multi-regional-failover-e2"
+      ],
+      "recall_at_5": 0.6666666666666666,
+      "reciprocal_rank_at_5": 1.0,
+      "relevant_document_ids": [
+        "hold-multi-regional-failover-e1",
+        "hold-multi-regional-failover-e2",
+        "hold-multi-regional-failover-e3"
+      ],
+      "relevant_ranks": [
+        1,
+        5
+      ],
+      "retrieval_time_ms": 192.675500002224,
+      "retrieved_relevant_document_ids": [
+        "hold-multi-regional-failover-e3",
+        "hold-multi-regional-failover-e2"
+      ],
+      "split": "heldout_evaluation",
+      "topic_id": "hold-multi-regional-failover"
+    },
+    {
+      "category": "paraphrase",
+      "channel_counts": {
+        "fts5": 23,
+        "structured": 0,
+        "vector": 30
+      },
+      "hard_negative_document_ids": [
+        "hold-decoy-canary-alarm",
+        "hold-decoy-canary-alarm-copy"
+      ],
+      "precision_at_5": 0.2,
+      "query": "Project context: How does Meridian check a new harbor-api release on a small amount of real traffic before serving everyone?",
+      "query_id": "hold-paraphrase-canary-rollout",
+      "ranked_document_ids": [
+        "hold-paraphrase-canary-rollout-e1",
+        "hold-ambiguous-canary-e1",
+        "hold-semantic-dashboard-identity-e1",
+        "hold-detail-request-timeout-e1",
+        "hold-decoy-canary-alarm-copy"
+      ],
+      "recall_at_5": 0.5,
+      "reciprocal_rank_at_5": 1.0,
+      "relevant_document_ids": [
+        "hold-paraphrase-canary-rollout-e1",
+        "hold-paraphrase-canary-rollout-e2"
+      ],
+      "relevant_ranks": [
+        1
+      ],
+      "retrieval_time_ms": 183.82489998475648,
+      "retrieved_relevant_document_ids": [
+        "hold-paraphrase-canary-rollout-e1"
+      ],
+      "split": "heldout_evaluation",
+      "topic_id": "hold-paraphrase-canary-rollout"
+    },
+    {
+      "category": "paraphrase",
+      "channel_counts": {
+        "fts5": 19,
+        "structured": 0,
+        "vector": 30
+      },
+      "hard_negative_document_ids": [
+        "hold-decoy-timeout-batch",
+        "hold-decoy-route-lease"
+      ],
+      "precision_at_5": 0.6,
+      "query": "Project context: When may Meridian apply planned firmware changes to DockSense without interrupting the morning harbor shift?",
+      "query_id": "hold-paraphrase-maintenance-window",
+      "ranked_document_ids": [
+        "hold-paraphrase-maintenance-window-e1",
+        "hold-paraphrase-maintenance-window-e3",
+        "hold-paraphrase-maintenance-window-e2",
+        "hold-ambiguous-lease-e1",
+        "hold-semantic-dashboard-identity-e1"
+      ],
+      "recall_at_5": 1.0,
+      "reciprocal_rank_at_5": 1.0,
+      "relevant_document_ids": [
+        "hold-paraphrase-maintenance-window-e1",
+        "hold-paraphrase-maintenance-window-e2",
+        "hold-paraphrase-maintenance-window-e3"
+      ],
+      "relevant_ranks": [
+        1,
+        2,
+        3
+      ],
+      "retrieval_time_ms": 319.50189999770373,
+      "retrieved_relevant_document_ids": [
+        "hold-paraphrase-maintenance-window-e1",
+        "hold-paraphrase-maintenance-window-e3",
+        "hold-paraphrase-maintenance-window-e2"
+      ],
+      "split": "heldout_evaluation",
+      "topic_id": "hold-paraphrase-maintenance-window"
+    },
+    {
+      "category": "paraphrase",
+      "channel_counts": {
+        "fts5": 14,
+        "structured": 0,
+        "vector": 30
+      },
+      "hard_negative_document_ids": [
+        "hold-decoy-quorum-ack",
+        "hold-decoy-route-lease"
+      ],
+      "precision_at_5": 0.4,
+      "query": "Project context: How can a Meridian technician receive short-term elevated access for one approved repair and lose it automatically afterward?",
+      "query_id": "hold-paraphrase-temporary-access",
+      "ranked_document_ids": [
+        "hold-paraphrase-temporary-access-e1",
+        "hold-paraphrase-temporary-access-e2",
+        "hold-semantic-dashboard-identity-e1",
+        "hold-semantic-cold-archive-e1",
+        "hold-ambiguous-mirror-e1"
+      ],
+      "recall_at_5": 1.0,
+      "reciprocal_rank_at_5": 1.0,
+      "relevant_document_ids": [
+        "hold-paraphrase-temporary-access-e1",
+        "hold-paraphrase-temporary-access-e2"
+      ],
+      "relevant_ranks": [
+        1,
+        2
+      ],
+      "retrieval_time_ms": 216.504400013946,
+      "retrieved_relevant_document_ids": [
+        "hold-paraphrase-temporary-access-e1",
+        "hold-paraphrase-temporary-access-e2"
+      ],
+      "split": "heldout_evaluation",
+      "topic_id": "hold-paraphrase-temporary-access"
+    },
+    {
+      "category": "semantic_match",
+      "channel_counts": {
+        "fts5": 16,
+        "structured": 0,
+        "vector": 30
+      },
+      "hard_negative_document_ids": [
+        "hold-decoy-quorum-ack",
+        "hold-decoy-timeout-batch"
+      ],
+      "precision_at_5": 0.4,
+      "query": "Project context: What should Meridian do when sensor events arrive faster than the harbor analytics service can process them?",
+      "query_id": "hold-semantic-backpressure",
+      "ranked_document_ids": [
+        "hold-semantic-backpressure-e3",
+        "hold-semantic-backpressure-e1",
+        "hold-semantic-cold-archive-e1",
+        "hold-semantic-dashboard-identity-e1",
+        "hold-ambiguous-mirror-e1"
+      ],
+      "recall_at_5": 0.6666666666666666,
+      "reciprocal_rank_at_5": 1.0,
+      "relevant_document_ids": [
+        "hold-semantic-backpressure-e1",
+        "hold-semantic-backpressure-e2",
+        "hold-semantic-backpressure-e3"
+      ],
+      "relevant_ranks": [
+        1,
+        2
+      ],
+      "retrieval_time_ms": 189.1724000161048,
+      "retrieved_relevant_document_ids": [
+        "hold-semantic-backpressure-e3",
+        "hold-semantic-backpressure-e1"
+      ],
+      "split": "heldout_evaluation",
+      "topic_id": "hold-semantic-backpressure"
+    },
+    {
+      "category": "semantic_match",
+      "channel_counts": {
+        "fts5": 22,
+        "structured": 0,
+        "vector": 30
+      },
+      "hard_negative_document_ids": [
+        "hold-decoy-timeout-batch"
+      ],
+      "precision_at_5": 0.2,
+      "query": "Project context: Where does Meridian keep older harbor telemetry that is rarely queried but must still be retained?",
+      "query_id": "hold-semantic-cold-archive",
+      "ranked_document_ids": [
+        "hold-semantic-cold-archive-e1",
+        "hold-detail-telemetry-window-e1",
+        "hold-semantic-dashboard-identity-e1",
+        "hold-ambiguous-mirror-e1",
+        "hold-semantic-dashboard-identity-e2"
+      ],
+      "recall_at_5": 0.5,
+      "reciprocal_rank_at_5": 1.0,
+      "relevant_document_ids": [
+        "hold-semantic-cold-archive-e1",
+        "hold-semantic-cold-archive-e2"
+      ],
+      "relevant_ranks": [
+        1
+      ],
+      "retrieval_time_ms": 182.04640000476502,
+      "retrieved_relevant_document_ids": [
+        "hold-semantic-cold-archive-e1"
+      ],
+      "split": "heldout_evaluation",
+      "topic_id": "hold-semantic-cold-archive"
+    },
+    {
+      "category": "semantic_match",
+      "channel_counts": {
+        "fts5": 14,
+        "structured": 0,
+        "vector": 30
+      },
+      "hard_negative_document_ids": [
+        "hold-decoy-mirror-capture",
+        "hold-decoy-canary-alarm"
+      ],
+      "precision_at_5": 0.4,
+      "query": "Project context: How can a browser decide whether the Meridian harbor dashboard's identity is trustworthy?",
+      "query_id": "hold-semantic-dashboard-identity",
+      "ranked_document_ids": [
+        "hold-semantic-dashboard-identity-e1",
+        "hold-semantic-dashboard-identity-e2",
+        "hold-multi-audit-provenance-e1",
+        "hold-semantic-cold-archive-e1",
+        "hold-term-bgp-reflector-e1"
+      ],
+      "recall_at_5": 1.0,
+      "reciprocal_rank_at_5": 1.0,
+      "relevant_document_ids": [
+        "hold-semantic-dashboard-identity-e1",
+        "hold-semantic-dashboard-identity-e2"
+      ],
+      "relevant_ranks": [
+        1,
+        2
+      ],
+      "retrieval_time_ms": 148.85289999074303,
+      "retrieved_relevant_document_ids": [
+        "hold-semantic-dashboard-identity-e1",
+        "hold-semantic-dashboard-identity-e2"
+      ],
+      "split": "heldout_evaluation",
+      "topic_id": "hold-semantic-dashboard-identity"
+    },
+    {
+      "category": "technical_terminology",
+      "channel_counts": {
+        "fts5": 22,
+        "structured": 0,
+        "vector": 30
+      },
+      "hard_negative_document_ids": [
+        "hold-decoy-route-lease"
+      ],
+      "precision_at_5": 0.4,
+      "query": "Project context: What role does the BGP route reflector serve in Meridian's pier network, and what does it not change?",
+      "query_id": "hold-term-bgp-reflector",
+      "ranked_document_ids": [
+        "hold-ambiguous-mirror-e1",
+        "hold-term-bgp-reflector-e2",
+        "hold-term-bgp-reflector-e1",
+        "hold-ambiguous-mirror-e2",
+        "hold-semantic-dashboard-identity-e1"
+      ],
+      "recall_at_5": 1.0,
+      "reciprocal_rank_at_5": 0.5,
+      "relevant_document_ids": [
+        "hold-term-bgp-reflector-e1",
+        "hold-term-bgp-reflector-e2"
+      ],
+      "relevant_ranks": [
+        2,
+        3
+      ],
+      "retrieval_time_ms": 196.34730002144352,
+      "retrieved_relevant_document_ids": [
+        "hold-term-bgp-reflector-e2",
+        "hold-term-bgp-reflector-e1"
+      ],
+      "split": "heldout_evaluation",
+      "topic_id": "hold-term-bgp-reflector"
+    },
+    {
+      "category": "technical_terminology",
+      "channel_counts": {
+        "fts5": 14,
+        "structured": 0,
+        "vector": 30
+      },
+      "hard_negative_document_ids": [
+        "hold-decoy-quorum-ack",
+        "hold-decoy-timeout-batch"
+      ],
+      "precision_at_5": 0.4,
+      "query": "Project context: How does Meridian's idempotency key prevent a replayed berth-reservation request from creating a second reservation?",
+      "query_id": "hold-term-idempotency-key",
+      "ranked_document_ids": [
+        "hold-term-idempotency-key-e1",
+        "hold-term-idempotency-key-e2",
+        "hold-decoy-quorum-ack",
+        "hold-semantic-dashboard-identity-e1",
+        "hold-semantic-cold-archive-e1"
+      ],
+      "recall_at_5": 1.0,
+      "reciprocal_rank_at_5": 1.0,
+      "relevant_document_ids": [
+        "hold-term-idempotency-key-e1",
+        "hold-term-idempotency-key-e2"
+      ],
+      "relevant_ranks": [
+        1,
+        2
+      ],
+      "retrieval_time_ms": 197.09870000951923,
+      "retrieved_relevant_document_ids": [
+        "hold-term-idempotency-key-e1",
+        "hold-term-idempotency-key-e2"
+      ],
+      "split": "heldout_evaluation",
+      "topic_id": "hold-term-idempotency-key"
+    },
+    {
+      "category": "technical_terminology",
+      "channel_counts": {
+        "fts5": 21,
+        "structured": 0,
+        "vector": 30
+      },
+      "hard_negative_document_ids": [
+        "hold-decoy-quorum-ack"
+      ],
+      "precision_at_5": 0.4,
+      "query": "Project context: What quorum is required before Meridian commits a berth-ledger update, and what happens if quorum is lost?",
+      "query_id": "hold-term-quorum",
+      "ranked_document_ids": [
+        "hold-term-quorum-e1",
+        "hold-semantic-dashboard-identity-e1",
+        "hold-term-quorum-e2",
+        "hold-semantic-cold-archive-e1",
+        "hold-semantic-dashboard-identity-e2"
+      ],
+      "recall_at_5": 0.6666666666666666,
+      "reciprocal_rank_at_5": 1.0,
+      "relevant_document_ids": [
+        "hold-term-quorum-e1",
+        "hold-term-quorum-e2",
+        "hold-term-quorum-e3"
+      ],
+      "relevant_ranks": [
+        1,
+        3
+      ],
+      "retrieval_time_ms": 218.4646999812685,
+      "retrieved_relevant_document_ids": [
+        "hold-term-quorum-e1",
+        "hold-term-quorum-e2"
+      ],
+      "split": "heldout_evaluation",
+      "topic_id": "hold-term-quorum"
+    },
+    {
+      "category": "unanswerable",
+      "channel_counts": {
+        "fts5": 15,
+        "structured": 0,
+        "vector": 30
+      },
+      "hard_negative_document_ids": [
+        "hold-decoy-canary-alarm"
+      ],
+      "precision_at_5": 0.0,
+      "query": "Project context: What is Meridian's clinical-trial enrollment target for the new vaccine?",
+      "query_id": "hold-unanswerable-clinical-trial",
+      "ranked_document_ids": [
+        "hold-semantic-cold-archive-e1",
+        "hold-exact-pulse-threshold-e2",
+        "hold-semantic-dashboard-identity-e1",
+        "hold-semantic-backpressure-e1",
+        "hold-semantic-dashboard-identity-e2"
+      ],
+      "recall_at_5": null,
+      "reciprocal_rank_at_5": null,
+      "relevant_document_ids": [],
+      "relevant_ranks": [],
+      "retrieval_time_ms": 209.33589999913238,
+      "retrieved_relevant_document_ids": [],
+      "split": "heldout_evaluation",
+      "topic_id": "hold-unanswerable-clinical-trial"
+    },
+    {
+      "category": "unanswerable",
+      "channel_counts": {
+        "fts5": 10,
+        "structured": 0,
+        "vector": 30
+      },
+      "hard_negative_document_ids": [
+        "hold-decoy-mirror-capture"
+      ],
+      "precision_at_5": 0.0,
+      "query": "Project context: Which Meridian process classifies images from a polar-orbiting weather satellite?",
+      "query_id": "hold-unanswerable-satellite-image",
+      "ranked_document_ids": [
+        "hold-semantic-dashboard-identity-e1",
+        "hold-term-bgp-reflector-e1",
+        "hold-ambiguous-mirror-e1",
+        "hold-semantic-cold-archive-e1",
+        "hold-semantic-backpressure-e1"
+      ],
+      "recall_at_5": null,
+      "reciprocal_rank_at_5": null,
+      "relevant_document_ids": [],
+      "relevant_ranks": [],
+      "retrieval_time_ms": 173.7755000067409,
+      "retrieved_relevant_document_ids": [],
+      "split": "heldout_evaluation",
+      "topic_id": "hold-unanswerable-satellite-image"
+    },
+    {
+      "category": "unanswerable",
+      "channel_counts": {
+        "fts5": 13,
+        "structured": 0,
+        "vector": 30
+      },
+      "hard_negative_document_ids": [
+        "hold-decoy-timeout-batch"
+      ],
+      "precision_at_5": 0.0,
+      "query": "Project context: Where does Meridian store passenger income-tax returns?",
+      "query_id": "hold-unanswerable-tax-record",
+      "ranked_document_ids": [
+        "hold-ambiguous-mirror-e1",
+        "hold-semantic-dashboard-identity-e1",
+        "hold-term-bgp-reflector-e1",
+        "hold-semantic-backpressure-e1",
+        "hold-semantic-dashboard-identity-e2"
+      ],
+      "recall_at_5": null,
+      "reciprocal_rank_at_5": null,
+      "relevant_document_ids": [],
+      "relevant_ranks": [],
+      "retrieval_time_ms": 185.010900022462,
+      "retrieved_relevant_document_ids": [],
+      "split": "heldout_evaluation",
+      "topic_id": "hold-unanswerable-tax-record"
+    }
+  ],
+  "runtime_ms": {
+    "chroma_indexing_ms": 169.30440001306124,
+    "embedding_ms": 4296.286800003145,
+    "retrieval_average_per_query_ms": 220.66018333377238,
+    "retrieval_total_ms": 5295.844400010537,
+    "sqlite_setup_and_document_indexing_ms": 5954.00040000095,
+    "wall_clock_ms": 46032.59320001234
+  },
+  "schema_version": 1,
+  "storage_isolation": {
+    "chroma": "chromadb.EphemeralClient per run",
+    "production_paths_used": false,
+    "sqlite": "TemporaryDirectory per run",
+    "voice_loop_or_vault_used": false
+  }
+}

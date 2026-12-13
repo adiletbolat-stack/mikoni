@@ -1,0 +1,757 @@
+{
+  "benchmark": "advanced_rag_v2",
+  "categories": [
+    "exact_match",
+    "semantic_match",
+    "paraphrase",
+    "technical_terminology",
+    "multi_document",
+    "specific_detail",
+    "ambiguous",
+    "unanswerable"
+  ],
+  "description": "Fixed, manually authored relevance labels and preassigned query splits.",
+  "queries": [
+    {
+      "category": "ambiguous",
+      "hard_negative_document_ids": [
+        "dev-decoy-network-window",
+        "dev-decoy-token-log"
+      ],
+      "judgment_rationale": "Mirror can mean the artifact registry mirror or a network traffic mirror here. Both sources explain a plausible meaning, so the query is intentionally ambiguous and both documents are judged relevant.",
+      "query": "Project context: In the Atlas project, what does the mirror show?",
+      "query_id": "dev-ambiguous-mirror",
+      "relevant_document_ids": [
+        "dev-ambiguous-mirror-e1",
+        "dev-ambiguous-mirror-e2"
+      ],
+      "split": "development",
+      "topic_id": "dev-ambiguous-mirror"
+    },
+    {
+      "category": "ambiguous",
+      "hard_negative_document_ids": [
+        "dev-decoy-standby-snapshot",
+        "dev-decoy-retry-batch"
+      ],
+      "judgment_rationale": "The term standby could refer to the audit replica or the ingest region. Each document defines a different takeover condition, and the query gives no subsystem context.",
+      "query": "Project context: When does the Atlas standby take over?",
+      "query_id": "dev-ambiguous-standby",
+      "relevant_document_ids": [
+        "dev-ambiguous-standby-e1",
+        "dev-ambiguous-standby-e2"
+      ],
+      "split": "development",
+      "topic_id": "dev-ambiguous-standby"
+    },
+    {
+      "category": "ambiguous",
+      "hard_negative_document_ids": [
+        "dev-decoy-token-log",
+        "dev-decoy-credential-reset"
+      ],
+      "judgment_rationale": "Atlas has distinct service-session and audit-export tokens. Both records are relevant because the query omits the token purpose and cannot select one lifetime.",
+      "query": "Project context: How long does an Atlas token last?",
+      "query_id": "dev-ambiguous-token-lifetime",
+      "relevant_document_ids": [
+        "dev-ambiguous-token-lifetime-e1",
+        "dev-ambiguous-token-lifetime-e2"
+      ],
+      "split": "development",
+      "topic_id": "dev-ambiguous-token-lifetime"
+    },
+    {
+      "category": "specific_detail",
+      "hard_negative_document_ids": [
+        "dev-decoy-network-window"
+      ],
+      "judgment_rationale": "The alert definition gives the exact rolling window and threshold; the paging guide clarifies that a single brief burst does not trigger it.",
+      "query": "Project context: How long must Atlas's FareBridge error rate stay elevated before the page fires?",
+      "query_id": "dev-detail-alert-window",
+      "relevant_document_ids": [
+        "dev-detail-alert-window-e1",
+        "dev-detail-alert-window-e2"
+      ],
+      "split": "development",
+      "topic_id": "dev-detail-alert-window"
+    },
+    {
+      "category": "specific_detail",
+      "hard_negative_document_ids": [
+        "dev-decoy-token-log"
+      ],
+      "judgment_rationale": "The retention schedule gives the exact period; the deletion procedure distinguishes ordinary decision logs from separately held incident evidence.",
+      "query": "Project context: For how many days does Atlas retain fare-validation decision logs before scheduled deletion?",
+      "query_id": "dev-detail-retention-period",
+      "relevant_document_ids": [
+        "dev-detail-retention-period-e1",
+        "dev-detail-retention-period-e2"
+      ],
+      "split": "development",
+      "topic_id": "dev-detail-retention-period"
+    },
+    {
+      "category": "specific_detail",
+      "hard_negative_document_ids": [
+        "dev-decoy-retry-batch",
+        "dev-decoy-credential-reset"
+      ],
+      "judgment_rationale": "The retry profile lists the sequence and cap; the provider adapter document explains which failures qualify and when retries stop.",
+      "query": "Project context: What exact retry delays does Atlas use for transient fare-provider failures, and how many retries are allowed?",
+      "query_id": "dev-detail-retry-curve",
+      "relevant_document_ids": [
+        "dev-detail-retry-curve-e1",
+        "dev-detail-retry-curve-e2",
+        "dev-detail-retry-curve-e3"
+      ],
+      "split": "development",
+      "topic_id": "dev-detail-retry-curve"
+    },
+    {
+      "category": "exact_match",
+      "hard_negative_document_ids": [
+        "dev-decoy-retry-batch",
+        "dev-decoy-network-window"
+      ],
+      "judgment_rationale": "The gateway configuration gives the exact 45-second value; the rollout policy and change record explain the controller action and confirm the same setting.",
+      "query": "Project context: In the Atlas project, what is the exact Nimbus-17 drain threshold, and how is it enforced?",
+      "query_id": "dev-exact-nimbus-threshold",
+      "relevant_document_ids": [
+        "dev-exact-nimbus-threshold-e1",
+        "dev-exact-nimbus-threshold-e2",
+        "dev-exact-nimbus-threshold-e3"
+      ],
+      "split": "development",
+      "topic_id": "dev-exact-nimbus-threshold"
+    },
+    {
+      "category": "exact_match",
+      "hard_negative_document_ids": [
+        "dev-decoy-retry-batch"
+      ],
+      "judgment_rationale": "The checkpoint record defines marker ATLAS-CP-731 and its offset; the replay procedure explains that the value is the committed cursor, not the latest received event.",
+      "query": "Project context: Which Atlas replay checkpoint is identified by marker ATLAS-CP-731, and which offset does it store?",
+      "query_id": "dev-exact-offset-marker",
+      "relevant_document_ids": [
+        "dev-exact-offset-marker-e1",
+        "dev-exact-offset-marker-e2"
+      ],
+      "split": "development",
+      "topic_id": "dev-exact-offset-marker"
+    },
+    {
+      "category": "exact_match",
+      "hard_negative_document_ids": [
+        "dev-decoy-network-window"
+      ],
+      "judgment_rationale": "The service probe specification gives the path and status; the deployment note distinguishes readiness from the liveness endpoint.",
+      "query": "Project context: For Atlas's FareBridge service, what exact readiness path and success status does the probe require?",
+      "query_id": "dev-exact-readiness-probe",
+      "relevant_document_ids": [
+        "dev-exact-readiness-probe-e1",
+        "dev-exact-readiness-probe-e2"
+      ],
+      "split": "development",
+      "topic_id": "dev-exact-readiness-probe"
+    },
+    {
+      "category": "multi_document",
+      "hard_negative_document_ids": [
+        "dev-decoy-cache-mirror",
+        "dev-decoy-network-window"
+      ],
+      "judgment_rationale": "The certificate inventory, rollout order, and verification checklist each provide a necessary stage of the rotation.",
+      "query": "Project context: How does Atlas rotate the FareBridge TLS certificate without a trust gap, and how is the new chain verified?",
+      "query_id": "dev-multi-certificate-rotation",
+      "relevant_document_ids": [
+        "dev-multi-certificate-rotation-e1",
+        "dev-multi-certificate-rotation-e2",
+        "dev-multi-certificate-rotation-e3"
+      ],
+      "split": "development",
+      "topic_id": "dev-multi-certificate-rotation"
+    },
+    {
+      "category": "multi_document",
+      "hard_negative_document_ids": [
+        "dev-decoy-network-window",
+        "dev-decoy-retry-batch"
+      ],
+      "judgment_rationale": "The route diagnostic and service latency runbook cover different network layers; the investigation checklist ties their signals together.",
+      "query": "Project context: How should an Atlas operator distinguish a blocked route from a slow FareBridge endpoint?",
+      "query_id": "dev-multi-network-diagnostic",
+      "relevant_document_ids": [
+        "dev-multi-network-diagnostic-e1",
+        "dev-multi-network-diagnostic-e2",
+        "dev-multi-network-diagnostic-e3"
+      ],
+      "split": "development",
+      "topic_id": "dev-multi-network-diagnostic"
+    },
+    {
+      "category": "multi_document",
+      "hard_negative_document_ids": [
+        "dev-decoy-standby-snapshot"
+      ],
+      "judgment_rationale": "The recovery objective record supplies RPO and RTO; backup and drill procedures add isolation and restore-verification requirements.",
+      "query": "Project context: What are Atlas's fare-audit recovery objectives, and what must the restore drill verify before reopening writes?",
+      "query_id": "dev-multi-restore-drill",
+      "relevant_document_ids": [
+        "dev-multi-restore-drill-e1",
+        "dev-multi-restore-drill-e2",
+        "dev-multi-restore-drill-e3"
+      ],
+      "split": "development",
+      "topic_id": "dev-multi-restore-drill"
+    },
+    {
+      "category": "paraphrase",
+      "hard_negative_document_ids": [
+        "dev-decoy-credential-reset"
+      ],
+      "judgment_rationale": "The rollback procedure uses a signed prior version; the configuration record explains version pinning and validation after rollback.",
+      "query": "Project context: If a new Atlas fare-rule configuration behaves badly, how do operators return to the last known-good version?",
+      "query_id": "dev-paraphrase-config-rollback",
+      "relevant_document_ids": [
+        "dev-paraphrase-config-rollback-e1",
+        "dev-paraphrase-config-rollback-e2"
+      ],
+      "split": "development",
+      "topic_id": "dev-paraphrase-config-rollback"
+    },
+    {
+      "category": "paraphrase",
+      "hard_negative_document_ids": [
+        "dev-decoy-credential-reset",
+        "dev-decoy-token-log"
+      ],
+      "judgment_rationale": "The secret delivery note describes live file refresh; the credential procedure covers the overlap period and revocation sequence.",
+      "query": "Project context: How can Atlas replace a service credential without restarting every FareBridge instance?",
+      "query_id": "dev-paraphrase-secret-refresh",
+      "relevant_document_ids": [
+        "dev-paraphrase-secret-refresh-e1",
+        "dev-paraphrase-secret-refresh-e2"
+      ],
+      "split": "development",
+      "topic_id": "dev-paraphrase-secret-refresh"
+    },
+    {
+      "category": "paraphrase",
+      "hard_negative_document_ids": [
+        "dev-decoy-retry-batch"
+      ],
+      "judgment_rationale": "The worker lifecycle document describes stopping new assignments and completing active jobs; the queue policy defines what happens if the grace period expires.",
+      "query": "Project context: How does Atlas let queued fare jobs finish before replacing a worker?",
+      "query_id": "dev-paraphrase-worker-drain",
+      "relevant_document_ids": [
+        "dev-paraphrase-worker-drain-e1",
+        "dev-paraphrase-worker-drain-e2"
+      ],
+      "split": "development",
+      "topic_id": "dev-paraphrase-worker-drain"
+    },
+    {
+      "category": "semantic_match",
+      "hard_negative_document_ids": [
+        "dev-decoy-standby-snapshot",
+        "dev-decoy-retry-batch"
+      ],
+      "judgment_rationale": "The failover runbook specifies the lag trigger and hold period; the regional policy and drill record explain the target and operator confirmation.",
+      "query": "Project context: How does Atlas decide that the backup event-ingest region should take over?",
+      "query_id": "dev-semantic-failover",
+      "relevant_document_ids": [
+        "dev-semantic-failover-e1",
+        "dev-semantic-failover-e2",
+        "dev-semantic-failover-e3"
+      ],
+      "split": "development",
+      "topic_id": "dev-semantic-failover"
+    },
+    {
+      "category": "semantic_match",
+      "hard_negative_document_ids": [
+        "dev-decoy-retry-batch"
+      ],
+      "judgment_rationale": "The latency dashboard identifies the request percentile as the early warning; the on-call guide explains how to interpret it while availability remains healthy.",
+      "query": "Project context: Which Atlas signal shows that fare requests are getting slower even though the service is still responding?",
+      "query_id": "dev-semantic-latency-budget",
+      "relevant_document_ids": [
+        "dev-semantic-latency-budget-e1",
+        "dev-semantic-latency-budget-e2"
+      ],
+      "split": "development",
+      "topic_id": "dev-semantic-latency-budget"
+    },
+    {
+      "category": "semantic_match",
+      "hard_negative_document_ids": [
+        "dev-decoy-network-window"
+      ],
+      "judgment_rationale": "The resolver policy states how long positive answers can remain cached; the service-discovery note explains that clients may continue using that cached address.",
+      "query": "Project context: In the Atlas project, how long can a client still use a previous service address after it changes?",
+      "query_id": "dev-semantic-resolver-expiry",
+      "relevant_document_ids": [
+        "dev-semantic-resolver-expiry-e1",
+        "dev-semantic-resolver-expiry-e2"
+      ],
+      "split": "development",
+      "topic_id": "dev-semantic-resolver-expiry"
+    },
+    {
+      "category": "technical_terminology",
+      "hard_negative_document_ids": [
+        "dev-decoy-token-log"
+      ],
+      "judgment_rationale": "The cache design names the Bloom filter and its 0.6% false-positive rate; the lookup path clarifies that positives are checked against the backing store.",
+      "query": "Project context: What does Atlas's Bloom filter do for the fare-card lookup cache, and what is its false-positive rate?",
+      "query_id": "dev-term-bloom-filter",
+      "relevant_document_ids": [
+        "dev-term-bloom-filter-e1",
+        "dev-term-bloom-filter-e2"
+      ],
+      "split": "development",
+      "topic_id": "dev-term-bloom-filter"
+    },
+    {
+      "category": "technical_terminology",
+      "hard_negative_document_ids": [
+        "dev-decoy-network-window"
+      ],
+      "judgment_rationale": "The SLO record gives the target and monthly budget; the reliability guide explains that the budget is consumed by eligible failed requests, not maintenance minutes.",
+      "query": "Project context: What is the Atlas FareBridge monthly availability SLO, and how is its error budget interpreted?",
+      "query_id": "dev-term-slo",
+      "relevant_document_ids": [
+        "dev-term-slo-e1",
+        "dev-term-slo-e2",
+        "dev-term-slo-e3"
+      ],
+      "split": "development",
+      "topic_id": "dev-term-slo"
+    },
+    {
+      "category": "technical_terminology",
+      "hard_negative_document_ids": [
+        "dev-decoy-standby-snapshot"
+      ],
+      "judgment_rationale": "The database settings give the page threshold and interval; the maintenance note describes the checkpoint's effect on the write-ahead log.",
+      "query": "Project context: When does Atlas's local fare audit database trigger a WAL checkpoint?",
+      "query_id": "dev-term-wal-checkpoint",
+      "relevant_document_ids": [
+        "dev-term-wal-checkpoint-e1",
+        "dev-term-wal-checkpoint-e2"
+      ],
+      "split": "development",
+      "topic_id": "dev-term-wal-checkpoint"
+    },
+    {
+      "category": "unanswerable",
+      "hard_negative_document_ids": [
+        "dev-decoy-retry-batch"
+      ],
+      "judgment_rationale": "No corpus document gives medical or medication advice; Atlas entries concern transit software and operations.",
+      "query": "Project context: What medication dose does Atlas recommend for motion sickness?",
+      "query_id": "dev-unanswerable-clinical-dose",
+      "relevant_document_ids": [],
+      "split": "development",
+      "topic_id": "dev-unanswerable-clinical-dose"
+    },
+    {
+      "category": "unanswerable",
+      "hard_negative_document_ids": [
+        "dev-decoy-network-window"
+      ],
+      "judgment_rationale": "No Atlas or Cedarline document describes spacecraft, lunar relays, or orbital imaging.",
+      "query": "Project context: What is Atlas's orbital imaging schedule for the lunar relay?",
+      "query_id": "dev-unanswerable-orbit-schedule",
+      "relevant_document_ids": [],
+      "split": "development",
+      "topic_id": "dev-unanswerable-orbit-schedule"
+    },
+    {
+      "category": "unanswerable",
+      "hard_negative_document_ids": [
+        "dev-decoy-token-log"
+      ],
+      "judgment_rationale": "The corpus contains no payroll system, employee balance data, or tax-agency export endpoint.",
+      "query": "Project context: Which Atlas endpoint exports employee payroll balances to a tax agency?",
+      "query_id": "dev-unanswerable-payroll-export",
+      "relevant_document_ids": [],
+      "split": "development",
+      "topic_id": "dev-unanswerable-payroll-export"
+    },
+    {
+      "category": "ambiguous",
+      "hard_negative_document_ids": [
+        "hold-decoy-canary-alarm",
+        "hold-decoy-timeout-batch"
+      ],
+      "judgment_rationale": "Canary can refer to a staged API release or a sensor alarm channel. Both sources describe actual Meridian canaries, and the query does not disambiguate.",
+      "query": "Project context: What does the Meridian canary monitor?",
+      "query_id": "hold-ambiguous-canary",
+      "relevant_document_ids": [
+        "hold-ambiguous-canary-e1",
+        "hold-ambiguous-canary-e2"
+      ],
+      "split": "heldout_evaluation",
+      "topic_id": "hold-ambiguous-canary"
+    },
+    {
+      "category": "ambiguous",
+      "hard_negative_document_ids": [
+        "hold-decoy-route-lease",
+        "hold-decoy-timeout-batch"
+      ],
+      "judgment_rationale": "The corpus contains a DockSense address lease and a berth-equipment lease. Both are plausible interpretations of the unqualified word, so both relevant records are labeled.",
+      "query": "Project context: How long is the Meridian lease?",
+      "query_id": "hold-ambiguous-lease",
+      "relevant_document_ids": [
+        "hold-ambiguous-lease-e1",
+        "hold-ambiguous-lease-e2",
+        "hold-ambiguous-lease-e3"
+      ],
+      "split": "heldout_evaluation",
+      "topic_id": "hold-ambiguous-lease"
+    },
+    {
+      "category": "ambiguous",
+      "hard_negative_document_ids": [
+        "hold-decoy-route-lease",
+        "hold-decoy-canary-alarm"
+      ],
+      "judgment_rationale": "Mirror refers either to the BGP route reflector or to the packet-capture mirror in this corpus. Both documents explain a plausible meaning; the query lacks enough context to choose one.",
+      "query": "Project context: What does the mirror do in the Meridian project?",
+      "query_id": "hold-ambiguous-mirror",
+      "relevant_document_ids": [
+        "hold-ambiguous-mirror-e1",
+        "hold-ambiguous-mirror-e2"
+      ],
+      "split": "heldout_evaluation",
+      "topic_id": "hold-ambiguous-mirror"
+    },
+    {
+      "category": "specific_detail",
+      "hard_negative_document_ids": [
+        "hold-decoy-timeout-batch",
+        "hold-decoy-quorum-ack"
+      ],
+      "judgment_rationale": "The API profile gives the exact timeout; the error contract explains the response and distinguishes it from the caller timeout.",
+      "query": "Project context: What is Meridian harbor-api's exact upstream timeout before it returns a retryable gateway error?",
+      "query_id": "hold-detail-request-timeout",
+      "relevant_document_ids": [
+        "hold-detail-request-timeout-e1",
+        "hold-detail-request-timeout-e2"
+      ],
+      "split": "heldout_evaluation",
+      "topic_id": "hold-detail-request-timeout"
+    },
+    {
+      "category": "specific_detail",
+      "hard_negative_document_ids": [
+        "hold-decoy-canary-alarm"
+      ],
+      "judgment_rationale": "The sensor profile gives the battery threshold; the reporting schedule states the next-report interval after the low-power flag.",
+      "query": "Project context: At what battery level does Meridian mark a DockSense sensor as low-power, and when is its next report due?",
+      "query_id": "hold-detail-sensor-cutoff",
+      "relevant_document_ids": [
+        "hold-detail-sensor-cutoff-e1",
+        "hold-detail-sensor-cutoff-e2",
+        "hold-detail-sensor-cutoff-e3"
+      ],
+      "split": "heldout_evaluation",
+      "topic_id": "hold-detail-sensor-cutoff"
+    },
+    {
+      "category": "specific_detail",
+      "hard_negative_document_ids": [
+        "hold-decoy-timeout-batch"
+      ],
+      "judgment_rationale": "The lifecycle schedule gives the exact age; the storage policy distinguishes online retention from longer-term cold retention.",
+      "query": "Project context: How many days of Meridian harbor telemetry remain in the online query tier before archival?",
+      "query_id": "hold-detail-telemetry-window",
+      "relevant_document_ids": [
+        "hold-detail-telemetry-window-e1",
+        "hold-detail-telemetry-window-e2"
+      ],
+      "split": "heldout_evaluation",
+      "topic_id": "hold-detail-telemetry-window"
+    },
+    {
+      "category": "exact_match",
+      "hard_negative_document_ids": [
+        "hold-decoy-timeout-batch",
+        "hold-decoy-canary-alarm"
+      ],
+      "judgment_rationale": "The incident record gives the rate and interval; the alert specification and response note confirm how the threshold is evaluated.",
+      "query": "Project context: For Meridian PulseWatch, what exact rate triggers incident PULSE-442, and over what interval?",
+      "query_id": "hold-exact-pulse-threshold",
+      "relevant_document_ids": [
+        "hold-exact-pulse-threshold-e1",
+        "hold-exact-pulse-threshold-e2",
+        "hold-exact-pulse-threshold-e3"
+      ],
+      "split": "heldout_evaluation",
+      "topic_id": "hold-exact-pulse-threshold"
+    },
+    {
+      "category": "exact_match",
+      "hard_negative_document_ids": [
+        "hold-decoy-timeout-batch"
+      ],
+      "judgment_rationale": "The rack inventory states the exact spare count; the capacity plan explains the reserve's purpose and source of record.",
+      "query": "Project context: How many spare nodes does Meridian reserve for the DockSense ingestion rack, and where is that reserve recorded?",
+      "query_id": "hold-exact-rack-reserve",
+      "relevant_document_ids": [
+        "hold-exact-rack-reserve-e1",
+        "hold-exact-rack-reserve-e2"
+      ],
+      "split": "heldout_evaluation",
+      "topic_id": "hold-exact-rack-reserve"
+    },
+    {
+      "category": "exact_match",
+      "hard_negative_document_ids": [
+        "hold-decoy-quorum-ack"
+      ],
+      "judgment_rationale": "The stream catalog identifies M-STREAM-208 and its source; the ingestion contract names the deduplication key and distinguishes it from a transport sequence.",
+      "query": "Project context: What Meridian telemetry source is assigned stream ID M-STREAM-208, and which event field is its deduplication key?",
+      "query_id": "hold-exact-stream-identity",
+      "relevant_document_ids": [
+        "hold-exact-stream-identity-e1",
+        "hold-exact-stream-identity-e2"
+      ],
+      "split": "heldout_evaluation",
+      "topic_id": "hold-exact-stream-identity"
+    },
+    {
+      "category": "multi_document",
+      "hard_negative_document_ids": [
+        "hold-decoy-timeout-batch"
+      ],
+      "judgment_rationale": "The decision log, approval record, and release inventory provide distinct pieces of provenance needed to trace the decision end to end.",
+      "query": "Project context: How can an auditor trace a Meridian harbor-api policy decision back to its source, approver, and deployed version?",
+      "query_id": "hold-multi-audit-provenance",
+      "relevant_document_ids": [
+        "hold-multi-audit-provenance-e1",
+        "hold-multi-audit-provenance-e2",
+        "hold-multi-audit-provenance-e3"
+      ],
+      "split": "heldout_evaluation",
+      "topic_id": "hold-multi-audit-provenance"
+    },
+    {
+      "category": "multi_document",
+      "hard_negative_document_ids": [
+        "hold-decoy-canary-alarm",
+        "hold-decoy-route-lease"
+      ],
+      "judgment_rationale": "The policy defines required approvers; the change workflow and audit record describe the evidence and post-change validation.",
+      "query": "Project context: Which approvals and evidence are required before Meridian changes berth-allocation policy in production?",
+      "query_id": "hold-multi-change-approval",
+      "relevant_document_ids": [
+        "hold-multi-change-approval-e1",
+        "hold-multi-change-approval-e2",
+        "hold-multi-change-approval-e3"
+      ],
+      "split": "heldout_evaluation",
+      "topic_id": "hold-multi-change-approval"
+    },
+    {
+      "category": "multi_document",
+      "hard_negative_document_ids": [
+        "hold-decoy-route-lease",
+        "hold-decoy-timeout-batch"
+      ],
+      "judgment_rationale": "The regional runbook defines the trigger; replication and validation documents specify the data-safety checks and post-switch confirmation.",
+      "query": "Project context: What must Meridian verify before moving harbor telemetry from the east region to the west region?",
+      "query_id": "hold-multi-regional-failover",
+      "relevant_document_ids": [
+        "hold-multi-regional-failover-e1",
+        "hold-multi-regional-failover-e2",
+        "hold-multi-regional-failover-e3"
+      ],
+      "split": "heldout_evaluation",
+      "topic_id": "hold-multi-regional-failover"
+    },
+    {
+      "category": "paraphrase",
+      "hard_negative_document_ids": [
+        "hold-decoy-canary-alarm",
+        "hold-decoy-canary-alarm-copy"
+      ],
+      "judgment_rationale": "The rollout policy describes the limited initial traffic; the promotion gate specifies the observation period and rollback condition.",
+      "query": "Project context: How does Meridian check a new harbor-api release on a small amount of real traffic before serving everyone?",
+      "query_id": "hold-paraphrase-canary-rollout",
+      "relevant_document_ids": [
+        "hold-paraphrase-canary-rollout-e1",
+        "hold-paraphrase-canary-rollout-e2"
+      ],
+      "split": "heldout_evaluation",
+      "topic_id": "hold-paraphrase-canary-rollout"
+    },
+    {
+      "category": "paraphrase",
+      "hard_negative_document_ids": [
+        "hold-decoy-timeout-batch",
+        "hold-decoy-route-lease"
+      ],
+      "judgment_rationale": "The change calendar gives the permitted local window; the deployment procedure covers notice and staged verification.",
+      "query": "Project context: When may Meridian apply planned firmware changes to DockSense without interrupting the morning harbor shift?",
+      "query_id": "hold-paraphrase-maintenance-window",
+      "relevant_document_ids": [
+        "hold-paraphrase-maintenance-window-e1",
+        "hold-paraphrase-maintenance-window-e2",
+        "hold-paraphrase-maintenance-window-e3"
+      ],
+      "split": "heldout_evaluation",
+      "topic_id": "hold-paraphrase-maintenance-window"
+    },
+    {
+      "category": "paraphrase",
+      "hard_negative_document_ids": [
+        "hold-decoy-quorum-ack",
+        "hold-decoy-route-lease"
+      ],
+      "judgment_rationale": "The just-in-time access policy defines the approval and expiry; the identity procedure covers automatic removal and audit evidence.",
+      "query": "Project context: How can a Meridian technician receive short-term elevated access for one approved repair and lose it automatically afterward?",
+      "query_id": "hold-paraphrase-temporary-access",
+      "relevant_document_ids": [
+        "hold-paraphrase-temporary-access-e1",
+        "hold-paraphrase-temporary-access-e2"
+      ],
+      "split": "heldout_evaluation",
+      "topic_id": "hold-paraphrase-temporary-access"
+    },
+    {
+      "category": "semantic_match",
+      "hard_negative_document_ids": [
+        "hold-decoy-quorum-ack",
+        "hold-decoy-timeout-batch"
+      ],
+      "judgment_rationale": "The stream flow-control policy describes slowing upstream publishers; the incident guide explains the buffer signal and safe response.",
+      "query": "Project context: What should Meridian do when sensor events arrive faster than the harbor analytics service can process them?",
+      "query_id": "hold-semantic-backpressure",
+      "relevant_document_ids": [
+        "hold-semantic-backpressure-e1",
+        "hold-semantic-backpressure-e2",
+        "hold-semantic-backpressure-e3"
+      ],
+      "split": "heldout_evaluation",
+      "topic_id": "hold-semantic-backpressure"
+    },
+    {
+      "category": "semantic_match",
+      "hard_negative_document_ids": [
+        "hold-decoy-timeout-batch"
+      ],
+      "judgment_rationale": "The archive tier policy describes the lower-cost storage class; the retrieval note explains that data remains restorable but is not online query storage.",
+      "query": "Project context: Where does Meridian keep older harbor telemetry that is rarely queried but must still be retained?",
+      "query_id": "hold-semantic-cold-archive",
+      "relevant_document_ids": [
+        "hold-semantic-cold-archive-e1",
+        "hold-semantic-cold-archive-e2"
+      ],
+      "split": "heldout_evaluation",
+      "topic_id": "hold-semantic-cold-archive"
+    },
+    {
+      "category": "semantic_match",
+      "hard_negative_document_ids": [
+        "hold-decoy-mirror-capture",
+        "hold-decoy-canary-alarm"
+      ],
+      "judgment_rationale": "The certificate document explains hostname identity and chain validation; the client trust guide describes which roots are accepted and how expiry is handled.",
+      "query": "Project context: How can a reader tell the Meridian harbor dashboard is the genuine service rather than an impostor?",
+      "query_id": "hold-semantic-dashboard-identity",
+      "relevant_document_ids": [
+        "hold-semantic-dashboard-identity-e1",
+        "hold-semantic-dashboard-identity-e2"
+      ],
+      "split": "heldout_evaluation",
+      "topic_id": "hold-semantic-dashboard-identity"
+    },
+    {
+      "category": "technical_terminology",
+      "hard_negative_document_ids": [
+        "hold-decoy-route-lease"
+      ],
+      "judgment_rationale": "The network design defines the route reflector's control-plane role; the routing note distinguishes propagation from forwarding behavior.",
+      "query": "Project context: What role does the BGP route reflector serve in Meridian's pier network, and what does it not change?",
+      "query_id": "hold-term-bgp-reflector",
+      "relevant_document_ids": [
+        "hold-term-bgp-reflector-e1",
+        "hold-term-bgp-reflector-e2"
+      ],
+      "split": "heldout_evaluation",
+      "topic_id": "hold-term-bgp-reflector"
+    },
+    {
+      "category": "technical_terminology",
+      "hard_negative_document_ids": [
+        "hold-decoy-quorum-ack",
+        "hold-decoy-timeout-batch"
+      ],
+      "judgment_rationale": "The API contract explains key scope and duplicate response; the persistence note defines how long the key is retained.",
+      "query": "Project context: How does Meridian's idempotency key prevent a replayed berth-reservation request from creating a second reservation?",
+      "query_id": "hold-term-idempotency-key",
+      "relevant_document_ids": [
+        "hold-term-idempotency-key-e1",
+        "hold-term-idempotency-key-e2"
+      ],
+      "split": "heldout_evaluation",
+      "topic_id": "hold-term-idempotency-key"
+    },
+    {
+      "category": "technical_terminology",
+      "hard_negative_document_ids": [
+        "hold-decoy-quorum-ack"
+      ],
+      "judgment_rationale": "The consensus profile gives the voting requirement; the write policy explains the behavior when fewer voters are available.",
+      "query": "Project context: What quorum is required before Meridian commits a berth-ledger update, and what happens if quorum is lost?",
+      "query_id": "hold-term-quorum",
+      "relevant_document_ids": [
+        "hold-term-quorum-e1",
+        "hold-term-quorum-e2",
+        "hold-term-quorum-e3"
+      ],
+      "split": "heldout_evaluation",
+      "topic_id": "hold-term-quorum"
+    },
+    {
+      "category": "unanswerable",
+      "hard_negative_document_ids": [
+        "hold-decoy-canary-alarm"
+      ],
+      "judgment_rationale": "The corpus has no clinical-trial, vaccine, or enrollment information.",
+      "query": "Project context: What is Meridian's clinical-trial enrollment target for the new vaccine?",
+      "query_id": "hold-unanswerable-clinical-trial",
+      "relevant_document_ids": [],
+      "split": "heldout_evaluation",
+      "topic_id": "hold-unanswerable-clinical-trial"
+    },
+    {
+      "category": "unanswerable",
+      "hard_negative_document_ids": [
+        "hold-decoy-mirror-capture"
+      ],
+      "judgment_rationale": "The held-out corpus contains harbor operations and telemetry but no satellite-imagery processing system.",
+      "query": "Project context: Which Meridian process classifies images from a polar-orbiting weather satellite?",
+      "query_id": "hold-unanswerable-satellite-image",
+      "relevant_document_ids": [],
+      "split": "heldout_evaluation",
+      "topic_id": "hold-unanswerable-satellite-image"
+    },
+    {
+      "category": "unanswerable",
+      "hard_negative_document_ids": [
+        "hold-decoy-timeout-batch"
+      ],
+      "judgment_rationale": "No document describes passenger tax returns or a tax-record repository.",
+      "query": "Project context: Where does Meridian store passenger income-tax returns?",
+      "query_id": "hold-unanswerable-tax-record",
+      "relevant_document_ids": [],
+      "split": "heldout_evaluation",
+      "topic_id": "hold-unanswerable-tax-record"
+    }
+  ],
+  "schema_version": 1
+}

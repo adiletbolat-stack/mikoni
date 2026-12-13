@@ -1,0 +1,204 @@
+{
+  "schema_version": 1,
+  "description": "Original synthetic cybersecurity and networking reference corpus for isolated Advanced RAG baseline evaluation.",
+  "documents": [
+    {
+      "document_id": "doc-tls-certificate",
+      "title": "TLS certificates",
+      "path": "cryptography/tls-certificates.md",
+      "content": "A TLS certificate binds a public key to a domain identity. A certificate authority signs the certificate, and a client validates the signature chain, validity interval, hostname, and trust anchor before relying on the key. Subject Alternative Name entries identify the hostnames covered by the certificate. Certificate revocation and renewal are separate lifecycle concerns."
+    },
+    {
+      "document_id": "doc-tls-handshake",
+      "title": "TLS handshake",
+      "path": "cryptography/tls-handshake.md",
+      "content": "During a TLS handshake, the client and server negotiate protocol parameters and cipher suites. The server presents its certificate, and the client validates it. Ephemeral key exchange lets both parties derive shared session keys without sending those keys directly. The resulting symmetric keys protect application data after the handshake."
+    },
+    {
+      "document_id": "doc-digital-signature",
+      "title": "Digital signatures",
+      "path": "cryptography/digital-signatures.md",
+      "content": "A digital signature is created with the signer's private key and verified with the corresponding public key. Verification detects changes to signed content and supports origin authentication, but a signature alone does not encrypt the content or prove that its claims are true. Certificate validation may be needed to associate a public key with an identity."
+    },
+    {
+      "document_id": "doc-cryptographic-hash",
+      "title": "Cryptographic hashing",
+      "path": "cryptography/hashing.md",
+      "content": "A cryptographic hash maps input of arbitrary length to a fixed-size digest. A secure hash function is designed to make preimages and collisions computationally difficult. Hashes can detect accidental or deliberate changes when the expected digest is trusted, but a plain hash does not authenticate its sender. A keyed MAC or digital signature adds an authenticity mechanism."
+    },
+    {
+      "document_id": "doc-password-storage",
+      "title": "Password storage",
+      "path": "cryptography/password-storage.md",
+      "content": "Passwords should be stored using a slow, purpose-built password hashing function such as Argon2id, scrypt, or bcrypt, with a unique random salt for each password. The salt prevents identical passwords from sharing identical stored hashes. Work factors increase the cost of offline guessing. Fast general-purpose hashes such as SHA-256 are not suitable as a password storage scheme by themselves."
+    },
+    {
+      "document_id": "doc-symmetric-encryption",
+      "title": "Symmetric encryption",
+      "path": "cryptography/symmetric-encryption.md",
+      "content": "Symmetric encryption uses the same secret key, or closely related secret keys, to encrypt and decrypt data. Authenticated encryption modes such as AES-GCM provide confidentiality and integrity when nonces are unique for a key. Secure key distribution and rotation remain operational requirements. Encryption does not automatically protect metadata or compromised endpoints."
+    },
+    {
+      "document_id": "doc-public-key-cryptography",
+      "title": "Public-key cryptography",
+      "path": "cryptography/public-key-cryptography.md",
+      "content": "Public-key cryptography uses a mathematically related public and private key. The public key may be shared, while the private key must remain secret. Depending on the scheme, keys support encryption or signature operations. Public-key operations are often combined with symmetric cryptography because symmetric ciphers efficiently protect bulk data."
+    },
+    {
+      "document_id": "doc-dns-records",
+      "title": "DNS record types",
+      "path": "networking/dns-records.md",
+      "content": "DNS resource records store typed data for a name. A records map names to IPv4 addresses and AAAA records map names to IPv6 addresses. CNAME records provide aliases, MX records identify mail exchangers, and TXT records hold text data used by several services. A DNS response can contain multiple record types and authority information."
+    },
+    {
+      "document_id": "doc-dns-caching",
+      "title": "DNS caching and TTL",
+      "path": "networking/dns-caching.md",
+      "content": "Recursive DNS resolvers cache resource records for the duration specified by their time-to-live value. A high TTL reduces repeated upstream lookups but delays propagation of changed records. A low TTL makes updates visible sooner while increasing query volume. Negative answers may also be cached according to the zone's negative caching policy."
+    },
+    {
+      "document_id": "doc-dhcp",
+      "title": "DHCP address assignment",
+      "path": "networking/dhcp.md",
+      "content": "DHCP dynamically leases network configuration to clients. The common initial exchange is Discover, Offer, Request, Acknowledge, often abbreviated DORA. A lease has a duration and can be renewed. DHCP options can provide a subnet mask, default gateway, DNS resolver, and other settings. A DHCP server must have an appropriate scope for the client network."
+    },
+    {
+      "document_id": "doc-nat",
+      "title": "Network address translation",
+      "path": "networking/nat.md",
+      "content": "Network address translation rewrites packet address information as traffic crosses a router or gateway. Port address translation lets multiple private IPv4 hosts share a public address by tracking transport ports and connection state. NAT is not a substitute for a firewall, and inbound reachability may require an explicit mapping."
+    },
+    {
+      "document_id": "doc-routing",
+      "title": "IP routing and longest prefix",
+      "path": "networking/routing.md",
+      "content": "Routers forward packets using a routing table containing destination prefixes and next hops. When several routes match a destination, longest-prefix match selects the most specific prefix. A default route handles destinations without a more specific entry. Route selection and packet filtering are distinct operations."
+    },
+    {
+      "document_id": "doc-tcp",
+      "title": "TCP transport",
+      "path": "networking/tcp.md",
+      "content": "TCP is a connection-oriented transport protocol that provides an ordered byte stream. Its handshake establishes connection state, while sequence numbers and acknowledgements support retransmission and ordering. Flow control protects a receiver, and congestion control adapts the sending rate to network conditions. TCP does not define application message boundaries."
+    },
+    {
+      "document_id": "doc-udp",
+      "title": "UDP transport",
+      "path": "networking/udp.md",
+      "content": "UDP is a connectionless datagram transport with low protocol overhead. It does not guarantee delivery, ordering, or retransmission. Applications that need reliability can implement it themselves. DNS queries, voice traffic, and real-time media commonly use UDP, although protocols may use TCP or other transports in particular situations."
+    },
+    {
+      "document_id": "doc-arp",
+      "title": "ARP address resolution",
+      "path": "networking/arp.md",
+      "content": "On an IPv4 local area network, ARP resolves a local IPv4 address to a link-layer MAC address. A host broadcasts a request asking which device owns an address, and the owner replies with its hardware address. ARP cache entries reduce repeated broadcasts. IPv6 uses Neighbor Discovery rather than ARP."
+    },
+    {
+      "document_id": "doc-icmp",
+      "title": "ICMP diagnostics",
+      "path": "networking/icmp.md",
+      "content": "ICMP carries network-layer control and diagnostic messages. Tools such as ping use ICMP echo request and reply messages to test reachability and round-trip time. Firewalls may filter these messages, so a failed ping does not prove that a host or application is unavailable. ICMP errors can also report unreachable destinations or time exceeded."
+    },
+    {
+      "document_id": "doc-wpa3",
+      "title": "WPA3-Personal authentication",
+      "path": "networking/wpa3.md",
+      "content": "WPA3-Personal uses Simultaneous Authentication of Equals, or SAE, for password-authenticated key establishment. SAE improves resistance to offline dictionary attacks compared with the older WPA2-Personal handshake. Strong passphrases and updated access point firmware remain important. WPA3 does not protect a client from every threat after it joins the network."
+    },
+    {
+      "document_id": "doc-firewall",
+      "title": "Firewall policy",
+      "path": "security/firewall.md",
+      "content": "A firewall enforces traffic policy at a network boundary or host. Rules may match addresses, ports, protocols, connection state, or application identity. A default-deny policy blocks traffic unless it is explicitly allowed, but rule ordering and management exceptions matter. A firewall does not replace endpoint security or secure application design."
+    },
+    {
+      "document_id": "doc-ids-ips",
+      "title": "IDS and IPS",
+      "path": "security/ids-ips.md",
+      "content": "An intrusion detection system monitors activity and raises alerts when it identifies suspicious behavior. An intrusion prevention system can additionally block or contain matching traffic inline. Signature rules detect known patterns, while anomaly methods look for deviations from a baseline. Both systems need tuning to control false positives and require investigation workflows."
+    },
+    {
+      "document_id": "doc-incident-response",
+      "title": "Incident response lifecycle",
+      "path": "security/incident-response.md",
+      "content": "An incident response lifecycle includes preparation, detection and analysis, containment, eradication, recovery, and post-incident improvement. Teams preserve evidence, establish scope, communicate through defined roles, and record decisions. Containment limits ongoing harm, while eradication removes the cause. Recovery verifies services before normal operation resumes."
+    },
+    {
+      "document_id": "doc-cve",
+      "title": "CVE identifiers",
+      "path": "security/cve.md",
+      "content": "A CVE identifier names a publicly disclosed cybersecurity vulnerability, for example CVE-2024-12345. The identifier itself is not a severity score and does not state whether a particular installation is affected. Advisories and vendor data provide affected products, versions, mitigations, and references. Asset inventory is needed to determine local exposure."
+    },
+    {
+      "document_id": "doc-cvss",
+      "title": "CVSS severity scoring",
+      "path": "security/cvss.md",
+      "content": "CVSS is a standardized framework for communicating vulnerability severity using metrics such as attack vector, complexity, privileges, and impact. A CVSS score is not a complete measure of organizational risk or exploitation likelihood. Prioritization should also consider exposure, asset criticality, available exploit evidence, and compensating controls."
+    },
+    {
+      "document_id": "doc-mfa",
+      "title": "Multi-factor authentication",
+      "path": "security/mfa.md",
+      "content": "Multi-factor authentication requires evidence from at least two different factor categories, such as something known, possessed, or inherent. A password plus a separate authenticator can reduce risk from stolen passwords. Phishing-resistant methods such as passkeys or hardware security keys provide stronger protection than one-time codes against real-time relay attacks."
+    },
+    {
+      "document_id": "doc-ssh",
+      "title": "SSH remote access",
+      "path": "security/ssh.md",
+      "content": "SSH provides encrypted remote login and command execution over an untrusted network. The client should verify the server host key to reduce the risk of connecting to an impersonator. Public-key user authentication uses a private key held by the client and a corresponding authorized public key on the server. Disabling weak algorithms and protecting keys reduce exposure."
+    },
+    {
+      "document_id": "doc-phishing",
+      "title": "Phishing indicators",
+      "path": "security/phishing.md",
+      "content": "Phishing messages attempt to trick recipients into revealing credentials, opening malicious content, or transferring funds. Warning signs can include unexpected urgency, mismatched sender domains, unusual links, and requests to bypass normal procedures. These signs are not definitive individually. Report suspicious messages through the organization's established channel rather than replying."
+    },
+    {
+      "document_id": "doc-syslog",
+      "title": "Syslog severity levels",
+      "path": "monitoring/syslog.md",
+      "content": "Syslog messages include a severity value from 0 through 7. Lower numbers indicate more severe conditions: emergency is 0, alert is 1, critical is 2, error is 3, warning is 4, notice is 5, informational is 6, and debug is 7. Facility identifies the source category. Severity values are not interchangeable with event priority policies."
+    },
+    {
+      "document_id": "doc-netflow",
+      "title": "NetFlow records",
+      "path": "monitoring/netflow.md",
+      "content": "NetFlow and related flow-export formats summarize conversations using fields such as source and destination addresses, ports, protocol, packet counts, byte counts, and start or end times. Flow records support traffic analysis and capacity planning but usually do not contain the full packet payload. Export configuration and sampling affect what analysts can infer."
+    },
+    {
+      "document_id": "doc-log-analysis",
+      "title": "Security log analysis",
+      "path": "monitoring/log-analysis.md",
+      "content": "Log analysis correlates events from identity systems, endpoints, applications, and network devices to investigate activity. Reliable timestamps and synchronized clocks help reconstruct event order. Analysts normalize fields, establish a baseline, and preserve relevant records. A single log entry rarely proves intent; correlation and context are required."
+    },
+    {
+      "document_id": "doc-backups",
+      "title": "Backup recovery objectives",
+      "path": "operations/backups.md",
+      "content": "A recovery point objective describes the maximum tolerable data loss measured in time, while a recovery time objective describes the target time to restore a service. Backups should be isolated from ordinary credentials and tested through restore exercises. A successful backup job does not prove that the data can be recovered."
+    },
+    {
+      "document_id": "doc-zero-trust",
+      "title": "Zero trust access",
+      "path": "security/zero-trust.md",
+      "content": "Zero trust is an approach that avoids granting implicit access based only on network location. Access decisions are based on identity, device posture, resource, and context, with least privilege and ongoing verification. It is an architectural strategy rather than a single product or a claim that trust can be eliminated completely."
+    },
+    {
+      "document_id": "doc-vpn",
+      "title": "VPN tunnels",
+      "path": "networking/vpn.md",
+      "content": "A virtual private network creates an authenticated and encrypted tunnel across an underlying network. The tunnel protects traffic between its endpoints but does not automatically make the destination service safe or prevent compromise of an endpoint. Split tunneling, route policy, key management, and endpoint posture influence the security boundary."
+    },
+    {
+      "document_id": "doc-subnetting",
+      "title": "IPv4 subnetting",
+      "path": "networking/subnetting.md",
+      "content": "An IPv4 prefix length identifies how many leading bits represent the network portion of an address. A /24 prefix contains 256 total addresses, typically with network and broadcast addresses unavailable to ordinary hosts. Subnet masks and prefix notation describe the same boundary. Routing uses prefixes to determine which next hop should receive a packet."
+    },
+    {
+      "document_id": "doc-cia-triad",
+      "title": "Confidentiality integrity availability",
+      "path": "security/cia-triad.md",
+      "content": "The confidentiality, integrity, and availability model describes three security objectives. Confidentiality limits disclosure, integrity protects against unauthorized alteration, and availability supports timely access to systems and information. Controls often affect more than one objective and can create trade-offs. The model helps organize risk discussions but is not a complete security program."
+    }
+  ]
+}

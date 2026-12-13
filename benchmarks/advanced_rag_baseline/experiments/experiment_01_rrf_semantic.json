@@ -1,0 +1,683 @@
+{
+  "benchmark": "advanced_rag_baseline",
+  "dataset": {
+    "corpus_kind": "synthetic",
+    "corpus_path": "benchmarks/advanced_rag_baseline/corpus.json",
+    "document_count": 33,
+    "judgments_path": "benchmarks/advanced_rag_baseline/queries.json",
+    "query_count": 22
+  },
+  "environment": {
+    "chromadb": "1.3.7",
+    "huggingface_hub": "2.6.0",
+    "numpy": "2.5.5",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.4",
+    "sentence_transformers": "6.3.0",
+    "sqlite": "3.45.3",
+    "torch": "2.15.0+cpu",
+    "transformers": "5.27.0"
+  },
+  "method": {
+    "allow_uncalibrated_vectors": true,
+    "embedding_model": "paraphrase-multilingual-MiniLM-L12-v2",
+    "embedding_model_revision": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42",
+    "no_relevant_query_precision": "included; relevant count is zero",
+    "no_relevant_query_recall_and_mrr": null,
+    "precision_denominator": 5,
+    "ranking_algorithm_modified": false,
+    "recall_and_mrr_denominator": "answerable queries only",
+    "retrieval_engine": "mikoni_retrieval.RetrievalEngine",
+    "rrf_weights": {
+      "fts5": 0.8,
+      "structured": 1.5,
+      "vector": 1.2
+    },
+    "top_k": 5,
+    "vector_distance_threshold": null
+  },
+  "metrics": {
+    "answerable_query_count": 20,
+    "k": 5,
+    "mrr_at_5": 0.8291666666666666,
+    "no_relevant_query_count": 2,
+    "precision_at_5": 0.2,
+    "query_count": 22,
+    "recall_at_5": 0.925
+  },
+  "query_results": [
+    {
+      "channel_counts": {
+        "fts5": 10,
+        "structured": 0,
+        "vector": 30
+      },
+      "kind": "exact_match",
+      "precision_at_5": 0.2,
+      "query": "Project TLS certificate authority validates domain public key",
+      "query_id": "exact-tls-certificate",
+      "ranked_document_ids": [
+        "doc-tls-certificate",
+        "doc-tls-handshake",
+        "doc-digital-signature",
+        "doc-public-key-cryptography",
+        "doc-symmetric-encryption"
+      ],
+      "recall_at_5": 1.0,
+      "reciprocal_rank_at_5": 1.0,
+      "relevant_document_ids": [
+        "doc-tls-certificate"
+      ],
+      "relevant_ranks": [
+        1
+      ],
+      "retrieved_relevant_document_ids": [
+        "doc-tls-certificate"
+      ]
+    },
+    {
+      "channel_counts": {
+        "fts5": 3,
+        "structured": 0,
+        "vector": 30
+      },
+      "kind": "exact_match",
+      "precision_at_5": 0.2,
+      "query": "Project DHCP Discover Offer Request Acknowledge lease",
+      "query_id": "exact-dhcp-dora",
+      "ranked_document_ids": [
+        "doc-dhcp",
+        "doc-arp",
+        "doc-icmp",
+        "doc-ssh",
+        "doc-tls-certificate"
+      ],
+      "recall_at_5": 1.0,
+      "reciprocal_rank_at_5": 1.0,
+      "relevant_document_ids": [
+        "doc-dhcp"
+      ],
+      "relevant_ranks": [
+        1
+      ],
+      "retrieved_relevant_document_ids": [
+        "doc-dhcp"
+      ]
+    },
+    {
+      "channel_counts": {
+        "fts5": 3,
+        "structured": 0,
+        "vector": 30
+      },
+      "kind": "exact_match",
+      "precision_at_5": 0.2,
+      "query": "Project syslog severity level emergency 0 debug 7",
+      "query_id": "exact-syslog-severity",
+      "ranked_document_ids": [
+        "doc-syslog",
+        "doc-cve",
+        "doc-cvss",
+        "doc-incident-response",
+        "doc-backups"
+      ],
+      "recall_at_5": 1.0,
+      "reciprocal_rank_at_5": 1.0,
+      "relevant_document_ids": [
+        "doc-syslog"
+      ],
+      "relevant_ranks": [
+        1
+      ],
+      "retrieved_relevant_document_ids": [
+        "doc-syslog"
+      ]
+    },
+    {
+      "channel_counts": {
+        "fts5": 2,
+        "structured": 0,
+        "vector": 30
+      },
+      "kind": "exact_match",
+      "precision_at_5": 0.2,
+      "query": "Project CVE-2024-12345 vulnerability identifier",
+      "query_id": "exact-cve-identifier",
+      "ranked_document_ids": [
+        "doc-cve",
+        "doc-cvss",
+        "doc-cia-triad",
+        "doc-syslog",
+        "doc-mfa"
+      ],
+      "recall_at_5": 1.0,
+      "reciprocal_rank_at_5": 1.0,
+      "relevant_document_ids": [
+        "doc-cve"
+      ],
+      "relevant_ranks": [
+        1
+      ],
+      "retrieved_relevant_document_ids": [
+        "doc-cve"
+      ]
+    },
+    {
+      "channel_counts": {
+        "fts5": 6,
+        "structured": 0,
+        "vector": 30
+      },
+      "kind": "exact_match",
+      "precision_at_5": 0.2,
+      "query": "Project ARP resolves IPv4 address to MAC address",
+      "query_id": "exact-arp",
+      "ranked_document_ids": [
+        "doc-arp",
+        "doc-subnetting",
+        "doc-nat",
+        "doc-dns-records",
+        "doc-dhcp"
+      ],
+      "recall_at_5": 1.0,
+      "reciprocal_rank_at_5": 1.0,
+      "relevant_document_ids": [
+        "doc-arp"
+      ],
+      "relevant_ranks": [
+        1
+      ],
+      "retrieved_relevant_document_ids": [
+        "doc-arp"
+      ]
+    },
+    {
+      "channel_counts": {
+        "fts5": 3,
+        "structured": 0,
+        "vector": 30
+      },
+      "kind": "exact_match",
+      "precision_at_5": 0.2,
+      "query": "Project CVSS attack vector privileges impact severity score",
+      "query_id": "exact-cvss",
+      "ranked_document_ids": [
+        "doc-cvss",
+        "doc-cve",
+        "doc-syslog",
+        "doc-cia-triad",
+        "doc-mfa"
+      ],
+      "recall_at_5": 1.0,
+      "reciprocal_rank_at_5": 1.0,
+      "relevant_document_ids": [
+        "doc-cvss"
+      ],
+      "relevant_ranks": [
+        1
+      ],
+      "retrieved_relevant_document_ids": [
+        "doc-cvss"
+      ]
+    },
+    {
+      "channel_counts": {
+        "fts5": 12,
+        "structured": 0,
+        "vector": 30
+      },
+      "kind": "exact_match",
+      "precision_at_5": 0.2,
+      "query": "Project SSH remote login host key authentication",
+      "query_id": "exact-ssh",
+      "ranked_document_ids": [
+        "doc-ssh",
+        "doc-wpa3",
+        "doc-digital-signature",
+        "doc-tls-handshake",
+        "doc-tls-certificate"
+      ],
+      "recall_at_5": 1.0,
+      "reciprocal_rank_at_5": 1.0,
+      "relevant_document_ids": [
+        "doc-ssh"
+      ],
+      "relevant_ranks": [
+        1
+      ],
+      "retrieved_relevant_document_ids": [
+        "doc-ssh"
+      ]
+    },
+    {
+      "channel_counts": {
+        "fts5": 5,
+        "structured": 0,
+        "vector": 30
+      },
+      "kind": "exact_match",
+      "precision_at_5": 0.2,
+      "query": "Project routing longest prefix next hop default route",
+      "query_id": "exact-routing",
+      "ranked_document_ids": [
+        "doc-routing",
+        "doc-subnetting",
+        "doc-dhcp",
+        "doc-firewall",
+        "doc-vpn"
+      ],
+      "recall_at_5": 1.0,
+      "reciprocal_rank_at_5": 1.0,
+      "relevant_document_ids": [
+        "doc-routing"
+      ],
+      "relevant_ranks": [
+        1
+      ],
+      "retrieved_relevant_document_ids": [
+        "doc-routing"
+      ]
+    },
+    {
+      "channel_counts": {
+        "fts5": 5,
+        "structured": 0,
+        "vector": 30
+      },
+      "kind": "semantic_match",
+      "precision_at_5": 0.2,
+      "query": "Project how does a browser decide a website's identity is trustworthy",
+      "query_id": "semantic-certificate-trust",
+      "ranked_document_ids": [
+        "doc-digital-signature",
+        "doc-firewall",
+        "doc-zero-trust",
+        "doc-tls-certificate",
+        "doc-log-analysis"
+      ],
+      "recall_at_5": 1.0,
+      "reciprocal_rank_at_5": 0.25,
+      "relevant_document_ids": [
+        "doc-tls-certificate"
+      ],
+      "relevant_ranks": [
+        4
+      ],
+      "retrieved_relevant_document_ids": [
+        "doc-tls-certificate"
+      ]
+    },
+    {
+      "channel_counts": {
+        "fts5": 10,
+        "structured": 0,
+        "vector": 30
+      },
+      "kind": "semantic_match",
+      "precision_at_5": 0.2,
+      "query": "Project which transport retries lost data and keeps bytes in order",
+      "query_id": "semantic-tcp-reliability",
+      "ranked_document_ids": [
+        "doc-backups",
+        "doc-udp",
+        "doc-tcp",
+        "doc-log-analysis",
+        "doc-nat"
+      ],
+      "recall_at_5": 1.0,
+      "reciprocal_rank_at_5": 0.3333333333333333,
+      "relevant_document_ids": [
+        "doc-tcp"
+      ],
+      "relevant_ranks": [
+        3
+      ],
+      "retrieved_relevant_document_ids": [
+        "doc-tcp"
+      ]
+    },
+    {
+      "channel_counts": {
+        "fts5": 6,
+        "structured": 0,
+        "vector": 30
+      },
+      "kind": "semantic_match",
+      "precision_at_5": 0.2,
+      "query": "Project how should account secrets be stored to slow offline guessing",
+      "query_id": "semantic-password-defense",
+      "ranked_document_ids": [
+        "doc-password-storage",
+        "doc-wpa3",
+        "doc-backups",
+        "doc-ssh",
+        "doc-cvss"
+      ],
+      "recall_at_5": 1.0,
+      "reciprocal_rank_at_5": 1.0,
+      "relevant_document_ids": [
+        "doc-password-storage"
+      ],
+      "relevant_ranks": [
+        1
+      ],
+      "retrieved_relevant_document_ids": [
+        "doc-password-storage"
+      ]
+    },
+    {
+      "channel_counts": {
+        "fts5": 11,
+        "structured": 0,
+        "vector": 30
+      },
+      "kind": "semantic_match",
+      "precision_at_5": 0.0,
+      "query": "Project how long can a resolver reuse an old name lookup",
+      "query_id": "semantic-dns-expiry",
+      "ranked_document_ids": [
+        "doc-dns-records",
+        "doc-dhcp",
+        "doc-tls-certificate",
+        "doc-backups",
+        "doc-zero-trust"
+      ],
+      "recall_at_5": 0.0,
+      "reciprocal_rank_at_5": 0.0,
+      "relevant_document_ids": [
+        "doc-dns-caching"
+      ],
+      "relevant_ranks": [],
+      "retrieved_relevant_document_ids": []
+    },
+    {
+      "channel_counts": {
+        "fts5": 8,
+        "structured": 0,
+        "vector": 30
+      },
+      "kind": "semantic_match",
+      "precision_at_5": 0.2,
+      "query": "Project which Wi-Fi authentication exchange reduces captured password cracking",
+      "query_id": "semantic-wireless-password",
+      "ranked_document_ids": [
+        "doc-mfa",
+        "doc-wpa3",
+        "doc-password-storage",
+        "doc-tls-handshake",
+        "doc-ssh"
+      ],
+      "recall_at_5": 1.0,
+      "reciprocal_rank_at_5": 0.5,
+      "relevant_document_ids": [
+        "doc-wpa3"
+      ],
+      "relevant_ranks": [
+        2
+      ],
+      "retrieved_relevant_document_ids": [
+        "doc-wpa3"
+      ]
+    },
+    {
+      "channel_counts": {
+        "fts5": 13,
+        "structured": 0,
+        "vector": 30
+      },
+      "kind": "semantic_match",
+      "precision_at_5": 0.2,
+      "query": "Project summarize network conversations without recording packet payloads",
+      "query_id": "semantic-flow-telemetry",
+      "ranked_document_ids": [
+        "doc-netflow",
+        "doc-nat",
+        "doc-routing",
+        "doc-subnetting",
+        "doc-arp"
+      ],
+      "recall_at_5": 1.0,
+      "reciprocal_rank_at_5": 1.0,
+      "relevant_document_ids": [
+        "doc-netflow"
+      ],
+      "relevant_ranks": [
+        1
+      ],
+      "retrieved_relevant_document_ids": [
+        "doc-netflow"
+      ]
+    },
+    {
+      "channel_counts": {
+        "fts5": 14,
+        "structured": 0,
+        "vector": 30
+      },
+      "kind": "semantic_match",
+      "precision_at_5": 0.2,
+      "query": "Project how can a recipient detect that signed content was altered",
+      "query_id": "semantic-signature-purpose",
+      "ranked_document_ids": [
+        "doc-digital-signature",
+        "doc-cryptographic-hash",
+        "doc-phishing",
+        "doc-ids-ips",
+        "doc-mfa"
+      ],
+      "recall_at_5": 1.0,
+      "reciprocal_rank_at_5": 1.0,
+      "relevant_document_ids": [
+        "doc-digital-signature"
+      ],
+      "relevant_ranks": [
+        1
+      ],
+      "retrieved_relevant_document_ids": [
+        "doc-digital-signature"
+      ]
+    },
+    {
+      "channel_counts": {
+        "fts5": 7,
+        "structured": 0,
+        "vector": 30
+      },
+      "kind": "semantic_match",
+      "precision_at_5": 0.2,
+      "query": "Project what should responders do to limit damage before removing an attacker",
+      "query_id": "semantic-incident-containment",
+      "ranked_document_ids": [
+        "doc-backups",
+        "doc-incident-response",
+        "doc-cvss",
+        "doc-ssh",
+        "doc-tls-certificate"
+      ],
+      "recall_at_5": 1.0,
+      "reciprocal_rank_at_5": 0.5,
+      "relevant_document_ids": [
+        "doc-incident-response"
+      ],
+      "relevant_ranks": [
+        2
+      ],
+      "retrieved_relevant_document_ids": [
+        "doc-incident-response"
+      ]
+    },
+    {
+      "channel_counts": {
+        "fts5": 9,
+        "structured": 0,
+        "vector": 30
+      },
+      "kind": "multi_document",
+      "precision_at_5": 0.4,
+      "query": "Project TLS protects a web connection with certificates and negotiated session encryption",
+      "query_id": "multi-tls-security",
+      "ranked_document_ids": [
+        "doc-tls-handshake",
+        "doc-tls-certificate",
+        "doc-symmetric-encryption",
+        "doc-tcp",
+        "doc-public-key-cryptography"
+      ],
+      "recall_at_5": 1.0,
+      "reciprocal_rank_at_5": 1.0,
+      "relevant_document_ids": [
+        "doc-tls-certificate",
+        "doc-tls-handshake"
+      ],
+      "relevant_ranks": [
+        1,
+        2
+      ],
+      "retrieved_relevant_document_ids": [
+        "doc-tls-handshake",
+        "doc-tls-certificate"
+      ]
+    },
+    {
+      "channel_counts": {
+        "fts5": 10,
+        "structured": 0,
+        "vector": 30
+      },
+      "kind": "multi_document",
+      "precision_at_5": 0.4,
+      "query": "Project SSH private key login and multi-factor account authentication",
+      "query_id": "multi-auth-ssh",
+      "ranked_document_ids": [
+        "doc-ssh",
+        "doc-digital-signature",
+        "doc-wpa3",
+        "doc-public-key-cryptography",
+        "doc-mfa"
+      ],
+      "recall_at_5": 1.0,
+      "reciprocal_rank_at_5": 1.0,
+      "relevant_document_ids": [
+        "doc-ssh",
+        "doc-mfa"
+      ],
+      "relevant_ranks": [
+        1,
+        5
+      ],
+      "retrieved_relevant_document_ids": [
+        "doc-ssh",
+        "doc-mfa"
+      ]
+    },
+    {
+      "channel_counts": {
+        "fts5": 8,
+        "structured": 0,
+        "vector": 30
+      },
+      "kind": "multi_document",
+      "precision_at_5": 0.4,
+      "query": "Project assess CVE vulnerability severity using CVSS and local exposure",
+      "query_id": "multi-vulnerability-priority",
+      "ranked_document_ids": [
+        "doc-cvss",
+        "doc-cve",
+        "doc-syslog",
+        "doc-arp",
+        "doc-ssh"
+      ],
+      "recall_at_5": 1.0,
+      "reciprocal_rank_at_5": 1.0,
+      "relevant_document_ids": [
+        "doc-cve",
+        "doc-cvss"
+      ],
+      "relevant_ranks": [
+        1,
+        2
+      ],
+      "retrieved_relevant_document_ids": [
+        "doc-cvss",
+        "doc-cve"
+      ]
+    },
+    {
+      "channel_counts": {
+        "fts5": 14,
+        "structured": 0,
+        "vector": 30
+      },
+      "kind": "multi_document",
+      "precision_at_5": 0.2,
+      "query": "Project diagnose network reachability with ICMP and inspect traffic flows",
+      "query_id": "multi-network-diagnostics",
+      "ranked_document_ids": [
+        "doc-icmp",
+        "doc-vpn",
+        "doc-arp",
+        "doc-udp",
+        "doc-subnetting"
+      ],
+      "recall_at_5": 0.5,
+      "reciprocal_rank_at_5": 1.0,
+      "relevant_document_ids": [
+        "doc-icmp",
+        "doc-netflow"
+      ],
+      "relevant_ranks": [
+        1
+      ],
+      "retrieved_relevant_document_ids": [
+        "doc-icmp"
+      ]
+    },
+    {
+      "channel_counts": {
+        "fts5": 0,
+        "structured": 0,
+        "vector": 30
+      },
+      "kind": "no_relevant_documents",
+      "precision_at_5": 0.0,
+      "query": "Project explain the phases of Venus and planetary conjunctions",
+      "query_id": "unanswerable-astrology",
+      "ranked_document_ids": [
+        "doc-subnetting",
+        "doc-vpn",
+        "doc-routing",
+        "doc-arp",
+        "doc-tcp"
+      ],
+      "recall_at_5": null,
+      "reciprocal_rank_at_5": null,
+      "relevant_document_ids": [],
+      "relevant_ranks": [],
+      "retrieved_relevant_document_ids": []
+    },
+    {
+      "channel_counts": {
+        "fts5": 0,
+        "structured": 0,
+        "vector": 30
+      },
+      "kind": "no_relevant_documents",
+      "precision_at_5": 0.0,
+      "query": "Project compare sourdough starters and bread fermentation",
+      "query_id": "unanswerable-cooking",
+      "ranked_document_ids": [
+        "doc-log-analysis",
+        "doc-incident-response",
+        "doc-cryptographic-hash",
+        "doc-firewall",
+        "doc-netflow"
+      ],
+      "recall_at_5": null,
+      "reciprocal_rank_at_5": null,
+      "relevant_document_ids": [],
+      "relevant_ranks": [],
+      "retrieved_relevant_document_ids": []
+    }
+  ],
+  "schema_version": 1
+}

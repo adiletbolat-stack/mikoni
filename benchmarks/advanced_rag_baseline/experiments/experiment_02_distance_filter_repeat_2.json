@@ -1,0 +1,3536 @@
+{
+  "benchmark": "advanced_rag_baseline",
+  "dataset": {
+    "corpus_kind": "synthetic",
+    "corpus_path": "benchmarks/advanced_rag_baseline/corpus.json",
+    "document_count": 33,
+    "judgments_path": "benchmarks/advanced_rag_baseline/queries.json",
+    "query_count": 22
+  },
+  "environment": {
+    "chromadb": "1.3.7",
+    "huggingface_hub": "2.6.0",
+    "numpy": "2.5.5",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.4",
+    "sentence_transformers": "6.3.0",
+    "sqlite": "3.45.3",
+    "torch": "2.15.0+cpu",
+    "transformers": "5.27.0"
+  },
+  "method": {
+    "allow_uncalibrated_vectors": false,
+    "embedding_model": "paraphrase-multilingual-MiniLM-L12-v2",
+    "embedding_model_revision": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42",
+    "no_relevant_query_precision": "included; relevant count is zero",
+    "no_relevant_query_recall_and_mrr": null,
+    "precision_denominator": 5,
+    "ranking_algorithm_modified": false,
+    "recall_and_mrr_denominator": "answerable queries only",
+    "rerank_coverage_weight": 0.02,
+    "retrieval_engine": "mikoni_retrieval.RetrievalEngine",
+    "rrf_weights": {
+      "fts5": 1.0,
+      "structured": 1.5,
+      "vector": 0.8
+    },
+    "top_k": 5,
+    "vector_distance_threshold": 0.6
+  },
+  "metrics": {
+    "answerable_query_count": 20,
+    "k": 5,
+    "mrr_at_5": 0.8266666666666668,
+    "no_relevant_query_count": 2,
+    "precision_at_5": 0.2090909090909091,
+    "query_count": 22,
+    "recall_at_5": 0.95
+  },
+  "query_results": [
+    {
+      "candidate_diagnostics": [
+        {
+          "channel_metrics": {
+            "fts5": -3.824354508310379,
+            "vector": 0.1742115020751953
+          },
+          "channel_ranks": {
+            "fts5": 1,
+            "vector": 1
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "doc-tls-certificate",
+          "rrf_score": 0.029508196721311476,
+          "score": 0.04700819672131148
+        },
+        {
+          "channel_metrics": {
+            "fts5": -2.2211855756135366,
+            "vector": 0.39206528663635254
+          },
+          "channel_ranks": {
+            "fts5": 2,
+            "vector": 3
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "doc-tls-handshake",
+          "rrf_score": 0.028827444956477214,
+          "score": 0.03882744495647721
+        },
+        {
+          "channel_metrics": {
+            "fts5": -2.091976690127975,
+            "vector": 0.314703106880188
+          },
+          "channel_ranks": {
+            "fts5": 3,
+            "vector": 2
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "doc-digital-signature",
+          "rrf_score": 0.028776241679467483,
+          "score": 0.03377624167946748
+        },
+        {
+          "channel_metrics": {
+            "fts5": -2.9511260929705827,
+            "vector": 0.5275349020957947
+          },
+          "channel_ranks": {
+            "fts5": 5,
+            "vector": 6
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "doc-public-key-cryptography",
+          "rrf_score": 0.02750582750582751,
+          "score": 0.032505827505827506
+        },
+        {
+          "channel_metrics": {
+            "fts5": -1.7288688121671834,
+            "vector": 0.5105912685394287
+          },
+          "channel_ranks": {
+            "fts5": 8,
+            "vector": 4
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "doc-symmetric-encryption",
+          "rrf_score": 0.027205882352941177,
+          "score": 0.029705882352941176
+        },
+        {
+          "channel_metrics": {
+            "fts5": -2.187002705067042,
+            "vector": 0.5305705666542053
+          },
+          "channel_ranks": {
+            "fts5": 6,
+            "vector": 7
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "doc-ssh",
+          "rrf_score": 0.027091813658977837,
+          "score": 0.029591813658977836
+        },
+        {
+          "channel_metrics": {
+            "fts5": -1.1016267736065286,
+            "vector": 0.5182868242263794
+          },
+          "channel_ranks": {
+            "fts5": 10,
+            "vector": 5
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "doc-wpa3",
+          "rrf_score": 0.026593406593406595,
+          "score": 0.029093406593406593
+        },
+        {
+          "channel_metrics": {
+            "fts5": -1.6749475522903563
+          },
+          "channel_ranks": {
+            "fts5": 7
+          },
+          "channels": [
+            "fts5"
+          ],
+          "document_id": "doc-nat",
+          "rrf_score": 0.014925373134328358,
+          "score": 0.01742537313432836
+        },
+        {
+          "channel_metrics": {
+            "fts5": -2.484408979982409
+          },
+          "channel_ranks": {
+            "fts5": 4
+          },
+          "channels": [
+            "fts5"
+          ],
+          "document_id": "doc-dns-records",
+          "rrf_score": 0.015625,
+          "score": 0.015625
+        },
+        {
+          "channel_metrics": {
+            "fts5": -1.12714210946874
+          },
+          "channel_ranks": {
+            "fts5": 9
+          },
+          "channels": [
+            "fts5"
+          ],
+          "document_id": "doc-vpn",
+          "rrf_score": 0.014492753623188406,
+          "score": 0.014492753623188406
+        }
+      ],
+      "channel_counts": {
+        "fts5": 10,
+        "structured": 0,
+        "vector": 7
+      },
+      "kind": "exact_match",
+      "precision_at_5": 0.2,
+      "query": "Project TLS certificate authority validates domain public key",
+      "query_id": "exact-tls-certificate",
+      "ranked_document_ids": [
+        "doc-tls-certificate",
+        "doc-tls-handshake",
+        "doc-digital-signature",
+        "doc-public-key-cryptography",
+        "doc-symmetric-encryption"
+      ],
+      "recall_at_5": 1.0,
+      "reciprocal_rank_at_5": 1.0,
+      "relevant_document_ids": [
+        "doc-tls-certificate"
+      ],
+      "relevant_ranks": [
+        1
+      ],
+      "retrieved_relevant_document_ids": [
+        "doc-tls-certificate"
+      ]
+    },
+    {
+      "candidate_diagnostics": [
+        {
+          "channel_metrics": {
+            "fts5": -3.015942137067106,
+            "vector": 0.34887397289276123
+          },
+          "channel_ranks": {
+            "fts5": 1,
+            "vector": 1
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "doc-dhcp",
+          "rrf_score": 0.029508196721311476,
+          "score": 0.04665105386416862
+        },
+        {
+          "channel_metrics": {
+            "fts5": -2.1874097716068186
+          },
+          "channel_ranks": {
+            "fts5": 2
+          },
+          "channels": [
+            "fts5"
+          ],
+          "document_id": "doc-arp",
+          "rrf_score": 0.016129032258064516,
+          "score": 0.018986175115207372
+        },
+        {
+          "channel_metrics": {
+            "fts5": -2.1228488213529393
+          },
+          "channel_ranks": {
+            "fts5": 3
+          },
+          "channels": [
+            "fts5"
+          ],
+          "document_id": "doc-icmp",
+          "rrf_score": 0.015873015873015872,
+          "score": 0.01873015873015873
+        }
+      ],
+      "channel_counts": {
+        "fts5": 3,
+        "structured": 0,
+        "vector": 1
+      },
+      "kind": "exact_match",
+      "precision_at_5": 0.2,
+      "query": "Project DHCP Discover Offer Request Acknowledge lease",
+      "query_id": "exact-dhcp-dora",
+      "ranked_document_ids": [
+        "doc-dhcp",
+        "doc-arp",
+        "doc-icmp"
+      ],
+      "recall_at_5": 1.0,
+      "reciprocal_rank_at_5": 1.0,
+      "relevant_document_ids": [
+        "doc-dhcp"
+      ],
+      "relevant_ranks": [
+        1
+      ],
+      "retrieved_relevant_document_ids": [
+        "doc-dhcp"
+      ]
+    },
+    {
+      "candidate_diagnostics": [
+        {
+          "channel_metrics": {
+            "fts5": -2.993851409664795,
+            "vector": 0.23926985263824463
+          },
+          "channel_ranks": {
+            "fts5": 1,
+            "vector": 1
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "doc-syslog",
+          "rrf_score": 0.029508196721311476,
+          "score": 0.044508196721311476
+        },
+        {
+          "channel_metrics": {
+            "fts5": -3.1645360234030226
+          },
+          "channel_ranks": {
+            "fts5": 2
+          },
+          "channels": [
+            "fts5"
+          ],
+          "document_id": "doc-cvss",
+          "rrf_score": 0.016129032258064516,
+          "score": 0.018629032258064514
+        },
+        {
+          "channel_metrics": {
+            "fts5": -2.1874097716068186
+          },
+          "channel_ranks": {
+            "fts5": 3
+          },
+          "channels": [
+            "fts5"
+          ],
+          "document_id": "doc-cve",
+          "rrf_score": 0.015873015873015872,
+          "score": 0.01837301587301587
+        },
+        {
+          "channel_metrics": {
+            "vector": 0.529590368270874
+          },
+          "channel_ranks": {
+            "vector": 2
+          },
+          "channels": [
+            "vector"
+          ],
+          "document_id": "doc-incident-response",
+          "rrf_score": 0.012903225806451613,
+          "score": 0.012903225806451613
+        }
+      ],
+      "channel_counts": {
+        "fts5": 3,
+        "structured": 0,
+        "vector": 2
+      },
+      "kind": "exact_match",
+      "precision_at_5": 0.2,
+      "query": "Project syslog severity level emergency 0 debug 7",
+      "query_id": "exact-syslog-severity",
+      "ranked_document_ids": [
+        "doc-syslog",
+        "doc-cvss",
+        "doc-cve",
+        "doc-incident-response"
+      ],
+      "recall_at_5": 1.0,
+      "reciprocal_rank_at_5": 1.0,
+      "relevant_document_ids": [
+        "doc-syslog"
+      ],
+      "relevant_ranks": [
+        1
+      ],
+      "retrieved_relevant_document_ids": [
+        "doc-syslog"
+      ]
+    },
+    {
+      "candidate_diagnostics": [
+        {
+          "channel_metrics": {
+            "fts5": -3.107664208050792,
+            "vector": 0.2049749493598938
+          },
+          "channel_ranks": {
+            "fts5": 1,
+            "vector": 1
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "doc-cve",
+          "rrf_score": 0.029508196721311476,
+          "score": 0.044508196721311476
+        },
+        {
+          "channel_metrics": {
+            "fts5": -2.6402625967860582,
+            "vector": 0.4066286087036133
+          },
+          "channel_ranks": {
+            "fts5": 2,
+            "vector": 2
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "doc-cvss",
+          "rrf_score": 0.029032258064516127,
+          "score": 0.034032258064516124
+        },
+        {
+          "channel_metrics": {
+            "vector": 0.5205044150352478
+          },
+          "channel_ranks": {
+            "vector": 3
+          },
+          "channels": [
+            "vector"
+          ],
+          "document_id": "doc-cia-triad",
+          "rrf_score": 0.012698412698412698,
+          "score": 0.012698412698412698
+        },
+        {
+          "channel_metrics": {
+            "vector": 0.5847305059432983
+          },
+          "channel_ranks": {
+            "vector": 4
+          },
+          "channels": [
+            "vector"
+          ],
+          "document_id": "doc-syslog",
+          "rrf_score": 0.0125,
+          "score": 0.0125
+        },
+        {
+          "channel_metrics": {
+            "vector": 0.5856930017471313
+          },
+          "channel_ranks": {
+            "vector": 5
+          },
+          "channels": [
+            "vector"
+          ],
+          "document_id": "doc-mfa",
+          "rrf_score": 0.012307692307692308,
+          "score": 0.012307692307692308
+        },
+        {
+          "channel_metrics": {
+            "vector": 0.5869511365890503
+          },
+          "channel_ranks": {
+            "vector": 6
+          },
+          "channels": [
+            "vector"
+          ],
+          "document_id": "doc-wpa3",
+          "rrf_score": 0.012121212121212121,
+          "score": 0.012121212121212121
+        },
+        {
+          "channel_metrics": {
+            "vector": 0.5873143672943115
+          },
+          "channel_ranks": {
+            "vector": 7
+          },
+          "channels": [
+            "vector"
+          ],
+          "document_id": "doc-ids-ips",
+          "rrf_score": 0.011940298507462687,
+          "score": 0.011940298507462687
+        }
+      ],
+      "channel_counts": {
+        "fts5": 2,
+        "structured": 0,
+        "vector": 7
+      },
+      "kind": "exact_match",
+      "precision_at_5": 0.2,
+      "query": "Project CVE-2024-12345 vulnerability identifier",
+      "query_id": "exact-cve-identifier",
+      "ranked_document_ids": [
+        "doc-cve",
+        "doc-cvss",
+        "doc-cia-triad",
+        "doc-syslog",
+        "doc-mfa"
+      ],
+      "recall_at_5": 1.0,
+      "reciprocal_rank_at_5": 1.0,
+      "relevant_document_ids": [
+        "doc-cve"
+      ],
+      "relevant_ranks": [
+        1
+      ],
+      "retrieved_relevant_document_ids": [
+        "doc-cve"
+      ]
+    },
+    {
+      "candidate_diagnostics": [
+        {
+          "channel_metrics": {
+            "fts5": -2.6037993866205302,
+            "vector": 0.16839927434921265
+          },
+          "channel_ranks": {
+            "fts5": 2,
+            "vector": 1
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "doc-arp",
+          "rrf_score": 0.02924378635642517,
+          "score": 0.046386643499282315
+        },
+        {
+          "channel_metrics": {
+            "fts5": -2.6555221703764205,
+            "vector": 0.46907371282577515
+          },
+          "channel_ranks": {
+            "fts5": 1,
+            "vector": 2
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "doc-subnetting",
+          "rrf_score": 0.029296668429402435,
+          "score": 0.037868097000831005
+        },
+        {
+          "channel_metrics": {
+            "fts5": -1.9143627977548638,
+            "vector": 0.5114721059799194
+          },
+          "channel_ranks": {
+            "fts5": 3,
+            "vector": 3
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "doc-nat",
+          "rrf_score": 0.02857142857142857,
+          "score": 0.03428571428571429
+        },
+        {
+          "channel_metrics": {
+            "fts5": -1.843735266645923,
+            "vector": 0.5634293556213379
+          },
+          "channel_ranks": {
+            "fts5": 4,
+            "vector": 5
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "doc-dns-records",
+          "rrf_score": 0.027932692307692308,
+          "score": 0.033646978021978025
+        },
+        {
+          "channel_metrics": {
+            "fts5": -2.0314018536307414
+          },
+          "channel_ranks": {
+            "fts5": 5
+          },
+          "channels": [
+            "fts5"
+          ],
+          "document_id": "doc-dhcp",
+          "rrf_score": 0.015384615384615385,
+          "score": 0.018241758241758242
+        },
+        {
+          "channel_metrics": {
+            "fts5": -2.4306048770908544
+          },
+          "channel_ranks": {
+            "fts5": 6
+          },
+          "channels": [
+            "fts5"
+          ],
+          "document_id": "doc-cryptographic-hash",
+          "rrf_score": 0.015151515151515152,
+          "score": 0.01800865800865801
+        },
+        {
+          "channel_metrics": {
+            "vector": 0.5397965908050537
+          },
+          "channel_ranks": {
+            "vector": 4
+          },
+          "channels": [
+            "vector"
+          ],
+          "document_id": "doc-icmp",
+          "rrf_score": 0.0125,
+          "score": 0.015357142857142857
+        }
+      ],
+      "channel_counts": {
+        "fts5": 6,
+        "structured": 0,
+        "vector": 5
+      },
+      "kind": "exact_match",
+      "precision_at_5": 0.2,
+      "query": "Project ARP resolves IPv4 address to MAC address",
+      "query_id": "exact-arp",
+      "ranked_document_ids": [
+        "doc-arp",
+        "doc-subnetting",
+        "doc-nat",
+        "doc-dns-records",
+        "doc-dhcp"
+      ],
+      "recall_at_5": 1.0,
+      "reciprocal_rank_at_5": 1.0,
+      "relevant_document_ids": [
+        "doc-arp"
+      ],
+      "relevant_ranks": [
+        1
+      ],
+      "retrieved_relevant_document_ids": [
+        "doc-arp"
+      ]
+    },
+    {
+      "candidate_diagnostics": [
+        {
+          "channel_metrics": {
+            "fts5": -3.2051402497449,
+            "vector": 0.32024747133255005
+          },
+          "channel_ranks": {
+            "fts5": 1,
+            "vector": 1
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "doc-cvss",
+          "rrf_score": 0.029508196721311476,
+          "score": 0.04700819672131148
+        },
+        {
+          "channel_metrics": {
+            "fts5": -2.1874097716068186,
+            "vector": 0.47041773796081543
+          },
+          "channel_ranks": {
+            "fts5": 3,
+            "vector": 2
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "doc-cve",
+          "rrf_score": 0.028776241679467483,
+          "score": 0.03377624167946748
+        },
+        {
+          "channel_metrics": {
+            "fts5": -3.417188078715343,
+            "vector": 0.5499436855316162
+          },
+          "channel_ranks": {
+            "fts5": 2,
+            "vector": 3
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "doc-syslog",
+          "rrf_score": 0.028827444956477214,
+          "score": 0.03132744495647721
+        },
+        {
+          "channel_metrics": {
+            "vector": 0.5988077521324158
+          },
+          "channel_ranks": {
+            "vector": 4
+          },
+          "channels": [
+            "vector"
+          ],
+          "document_id": "doc-cia-triad",
+          "rrf_score": 0.0125,
+          "score": 0.0125
+        }
+      ],
+      "channel_counts": {
+        "fts5": 3,
+        "structured": 0,
+        "vector": 4
+      },
+      "kind": "exact_match",
+      "precision_at_5": 0.2,
+      "query": "Project CVSS attack vector privileges impact severity score",
+      "query_id": "exact-cvss",
+      "ranked_document_ids": [
+        "doc-cvss",
+        "doc-cve",
+        "doc-syslog",
+        "doc-cia-triad"
+      ],
+      "recall_at_5": 1.0,
+      "reciprocal_rank_at_5": 1.0,
+      "relevant_document_ids": [
+        "doc-cvss"
+      ],
+      "relevant_ranks": [
+        1
+      ],
+      "retrieved_relevant_document_ids": [
+        "doc-cvss"
+      ]
+    },
+    {
+      "candidate_diagnostics": [
+        {
+          "channel_metrics": {
+            "fts5": -1.7908778739295121,
+            "vector": 0.2121589183807373
+          },
+          "channel_ranks": {
+            "fts5": 4,
+            "vector": 1
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "doc-ssh",
+          "rrf_score": 0.028739754098360656,
+          "score": 0.0458826112412178
+        },
+        {
+          "channel_metrics": {
+            "fts5": -2.6814284272612516,
+            "vector": 0.5156649947166443
+          },
+          "channel_ranks": {
+            "fts5": 1,
+            "vector": 3
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "doc-wpa3",
+          "rrf_score": 0.02909185532136352,
+          "score": 0.03480614103564923
+        },
+        {
+          "channel_metrics": {
+            "fts5": -1.8169222234732534,
+            "vector": 0.5611333250999451
+          },
+          "channel_ranks": {
+            "fts5": 3,
+            "vector": 4
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "doc-digital-signature",
+          "rrf_score": 0.028373015873015873,
+          "score": 0.03408730158730159
+        },
+        {
+          "channel_metrics": {
+            "fts5": -1.12714210946874,
+            "vector": 0.48329460620880127
+          },
+          "channel_ranks": {
+            "fts5": 11,
+            "vector": 2
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "doc-tls-handshake",
+          "rrf_score": 0.026987732848705134,
+          "score": 0.02984487570584799
+        },
+        {
+          "channel_metrics": {
+            "fts5": -2.0312062985300328,
+            "vector": 0.5977362394332886
+          },
+          "channel_ranks": {
+            "fts5": 8,
+            "vector": 7
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "doc-public-key-cryptography",
+          "rrf_score": 0.026646180860403865,
+          "score": 0.02950332371754672
+        },
+        {
+          "channel_metrics": {
+            "fts5": -1.4979110031835063,
+            "vector": 0.5638176202774048
+          },
+          "channel_ranks": {
+            "fts5": 10,
+            "vector": 5
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "doc-tls-certificate",
+          "rrf_score": 0.026593406593406595,
+          "score": 0.02945054945054945
+        },
+        {
+          "channel_metrics": {
+            "fts5": -2.6555221703764205
+          },
+          "channel_ranks": {
+            "fts5": 2
+          },
+          "channels": [
+            "fts5"
+          ],
+          "document_id": "doc-mfa",
+          "rrf_score": 0.016129032258064516,
+          "score": 0.018986175115207372
+        },
+        {
+          "channel_metrics": {
+            "fts5": -1.8998077008362144
+          },
+          "channel_ranks": {
+            "fts5": 5
+          },
+          "channels": [
+            "fts5"
+          ],
+          "document_id": "doc-arp",
+          "rrf_score": 0.015384615384615385,
+          "score": 0.018241758241758242
+        },
+        {
+          "channel_metrics": {
+            "fts5": -1.8998077008362144
+          },
+          "channel_ranks": {
+            "fts5": 6
+          },
+          "channels": [
+            "fts5"
+          ],
+          "document_id": "doc-firewall",
+          "rrf_score": 0.015151515151515152,
+          "score": 0.01800865800865801
+        },
+        {
+          "channel_metrics": {
+            "fts5": -1.843735266645923
+          },
+          "channel_ranks": {
+            "fts5": 7
+          },
+          "channels": [
+            "fts5"
+          ],
+          "document_id": "doc-icmp",
+          "rrf_score": 0.014925373134328358,
+          "score": 0.017782515991471216
+        },
+        {
+          "channel_metrics": {
+            "fts5": -1.7288688121671834
+          },
+          "channel_ranks": {
+            "fts5": 9
+          },
+          "channels": [
+            "fts5"
+          ],
+          "document_id": "doc-symmetric-encryption",
+          "rrf_score": 0.014492753623188406,
+          "score": 0.017349896480331264
+        },
+        {
+          "channel_metrics": {
+            "fts5": -1.12714210946874
+          },
+          "channel_ranks": {
+            "fts5": 12
+          },
+          "channels": [
+            "fts5"
+          ],
+          "document_id": "doc-vpn",
+          "rrf_score": 0.013888888888888888,
+          "score": 0.013888888888888888
+        },
+        {
+          "channel_metrics": {
+            "vector": 0.5807790756225586
+          },
+          "channel_ranks": {
+            "vector": 6
+          },
+          "channels": [
+            "vector"
+          ],
+          "document_id": "doc-dhcp",
+          "rrf_score": 0.012121212121212121,
+          "score": 0.012121212121212121
+        }
+      ],
+      "channel_counts": {
+        "fts5": 12,
+        "structured": 0,
+        "vector": 7
+      },
+      "kind": "exact_match",
+      "precision_at_5": 0.2,
+      "query": "Project SSH remote login host key authentication",
+      "query_id": "exact-ssh",
+      "ranked_document_ids": [
+        "doc-ssh",
+        "doc-wpa3",
+        "doc-digital-signature",
+        "doc-tls-handshake",
+        "doc-public-key-cryptography"
+      ],
+      "recall_at_5": 1.0,
+      "reciprocal_rank_at_5": 1.0,
+      "relevant_document_ids": [
+        "doc-ssh"
+      ],
+      "relevant_ranks": [
+        1
+      ],
+      "retrieved_relevant_document_ids": [
+        "doc-ssh"
+      ]
+    },
+    {
+      "candidate_diagnostics": [
+        {
+          "channel_metrics": {
+            "fts5": -2.238467670236748,
+            "vector": 0.33025407791137695
+          },
+          "channel_ranks": {
+            "fts5": 1,
+            "vector": 1
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "doc-routing",
+          "rrf_score": 0.029508196721311476,
+          "score": 0.04200819672131148
+        },
+        {
+          "channel_metrics": {
+            "fts5": -2.5028769548298526,
+            "vector": 0.5549207925796509
+          },
+          "channel_ranks": {
+            "fts5": 4,
+            "vector": 2
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "doc-subnetting",
+          "rrf_score": 0.02852822580645161,
+          "score": 0.03102822580645161
+        },
+        {
+          "channel_metrics": {
+            "fts5": -2.1228488213529393
+          },
+          "channel_ranks": {
+            "fts5": 3
+          },
+          "channels": [
+            "fts5"
+          ],
+          "document_id": "doc-dhcp",
+          "rrf_score": 0.015873015873015872,
+          "score": 0.01837301587301587
+        },
+        {
+          "channel_metrics": {
+            "fts5": -2.1874097716068186
+          },
+          "channel_ranks": {
+            "fts5": 2
+          },
+          "channels": [
+            "fts5"
+          ],
+          "document_id": "doc-firewall",
+          "rrf_score": 0.016129032258064516,
+          "score": 0.016129032258064516
+        },
+        {
+          "channel_metrics": {
+            "fts5": -2.5994942902927534
+          },
+          "channel_ranks": {
+            "fts5": 5
+          },
+          "channels": [
+            "fts5"
+          ],
+          "document_id": "doc-vpn",
+          "rrf_score": 0.015384615384615385,
+          "score": 0.015384615384615385
+        }
+      ],
+      "channel_counts": {
+        "fts5": 5,
+        "structured": 0,
+        "vector": 2
+      },
+      "kind": "exact_match",
+      "precision_at_5": 0.2,
+      "query": "Project routing longest prefix next hop default route",
+      "query_id": "exact-routing",
+      "ranked_document_ids": [
+        "doc-routing",
+        "doc-subnetting",
+        "doc-dhcp",
+        "doc-firewall",
+        "doc-vpn"
+      ],
+      "recall_at_5": 1.0,
+      "reciprocal_rank_at_5": 1.0,
+      "relevant_document_ids": [
+        "doc-routing"
+      ],
+      "relevant_ranks": [
+        1
+      ],
+      "retrieved_relevant_document_ids": [
+        "doc-routing"
+      ]
+    },
+    {
+      "candidate_diagnostics": [
+        {
+          "channel_metrics": {
+            "fts5": -1.6496701425835352,
+            "vector": 0.53573077917099
+          },
+          "channel_ranks": {
+            "fts5": 3,
+            "vector": 1
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "doc-zero-trust",
+          "rrf_score": 0.028987769971376528,
+          "score": 0.03262413360774016
+        },
+        {
+          "channel_metrics": {
+            "fts5": -1.5896931524565538
+          },
+          "channel_ranks": {
+            "fts5": 5
+          },
+          "channels": [
+            "fts5"
+          ],
+          "document_id": "doc-digital-signature",
+          "rrf_score": 0.015384615384615385,
+          "score": 0.022657342657342656
+        },
+        {
+          "channel_metrics": {
+            "fts5": -1.6622127540661993
+          },
+          "channel_ranks": {
+            "fts5": 2
+          },
+          "channels": [
+            "fts5"
+          ],
+          "document_id": "doc-firewall",
+          "rrf_score": 0.016129032258064516,
+          "score": 0.02158357771260997
+        },
+        {
+          "channel_metrics": {
+            "fts5": -1.7143502788670086
+          },
+          "channel_ranks": {
+            "fts5": 1
+          },
+          "channels": [
+            "fts5"
+          ],
+          "document_id": "doc-log-analysis",
+          "rrf_score": 0.01639344262295082,
+          "score": 0.020029806259314456
+        },
+        {
+          "channel_metrics": {
+            "fts5": -1.6251443362889308
+          },
+          "channel_ranks": {
+            "fts5": 4
+          },
+          "channels": [
+            "fts5"
+          ],
+          "document_id": "doc-tls-certificate",
+          "rrf_score": 0.015625,
+          "score": 0.019261363636363635
+        }
+      ],
+      "channel_counts": {
+        "fts5": 5,
+        "structured": 0,
+        "vector": 1
+      },
+      "kind": "semantic_match",
+      "precision_at_5": 0.2,
+      "query": "Project how does a browser decide a website's identity is trustworthy",
+      "query_id": "semantic-certificate-trust",
+      "ranked_document_ids": [
+        "doc-zero-trust",
+        "doc-digital-signature",
+        "doc-firewall",
+        "doc-log-analysis",
+        "doc-tls-certificate"
+      ],
+      "recall_at_5": 1.0,
+      "reciprocal_rank_at_5": 0.2,
+      "relevant_document_ids": [
+        "doc-tls-certificate"
+      ],
+      "relevant_ranks": [
+        5
+      ],
+      "retrieved_relevant_document_ids": [
+        "doc-tls-certificate"
+      ]
+    },
+    {
+      "candidate_diagnostics": [
+        {
+          "channel_metrics": {
+            "fts5": -1.9870158783407763,
+            "vector": 0.5976386070251465
+          },
+          "channel_ranks": {
+            "fts5": 5,
+            "vector": 4
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "doc-backups",
+          "rrf_score": 0.027884615384615386,
+          "score": 0.03333916083916084
+        },
+        {
+          "channel_metrics": {
+            "fts5": -3.148792854241369,
+            "vector": 0.5969393253326416
+          },
+          "channel_ranks": {
+            "fts5": 1,
+            "vector": 3
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "doc-udp",
+          "rrf_score": 0.02909185532136352,
+          "score": 0.03272821895772716
+        },
+        {
+          "channel_metrics": {
+            "fts5": -3.1332055502476748
+          },
+          "channel_ranks": {
+            "fts5": 2
+          },
+          "channels": [
+            "fts5"
+          ],
+          "document_id": "doc-tcp",
+          "rrf_score": 0.016129032258064516,
+          "score": 0.01976539589442815
+        },
+        {
+          "channel_metrics": {
+            "fts5": -2.2041682894360304
+          },
+          "channel_ranks": {
+            "fts5": 3
+          },
+          "channels": [
+            "fts5"
+          ],
+          "document_id": "doc-nat",
+          "rrf_score": 0.015873015873015872,
+          "score": 0.019509379509379508
+        },
+        {
+          "channel_metrics": {
+            "fts5": -3.2051402497449
+          },
+          "channel_ranks": {
+            "fts5": 4
+          },
+          "channels": [
+            "fts5"
+          ],
+          "document_id": "doc-log-analysis",
+          "rrf_score": 0.015625,
+          "score": 0.019261363636363635
+        },
+        {
+          "channel_metrics": {
+            "fts5": -1.9565913943552522
+          },
+          "channel_ranks": {
+            "fts5": 6
+          },
+          "channels": [
+            "fts5"
+          ],
+          "document_id": "doc-dns-records",
+          "rrf_score": 0.015151515151515152,
+          "score": 0.018787878787878787
+        },
+        {
+          "channel_metrics": {
+            "fts5": -1.457338271880379
+          },
+          "channel_ranks": {
+            "fts5": 8
+          },
+          "channels": [
+            "fts5"
+          ],
+          "document_id": "doc-cve",
+          "rrf_score": 0.014705882352941176,
+          "score": 0.018342245989304812
+        },
+        {
+          "channel_metrics": {
+            "fts5": -1.4463415882739645
+          },
+          "channel_ranks": {
+            "fts5": 10
+          },
+          "channels": [
+            "fts5"
+          ],
+          "document_id": "doc-symmetric-encryption",
+          "rrf_score": 0.014285714285714285,
+          "score": 0.017922077922077922
+        },
+        {
+          "channel_metrics": {
+            "fts5": -1.4798410386145529
+          },
+          "channel_ranks": {
+            "fts5": 7
+          },
+          "channels": [
+            "fts5"
+          ],
+          "document_id": "doc-tls-handshake",
+          "rrf_score": 0.014925373134328358,
+          "score": 0.016743554952510176
+        },
+        {
+          "channel_metrics": {
+            "fts5": -1.457338271880379
+          },
+          "channel_ranks": {
+            "fts5": 9
+          },
+          "channels": [
+            "fts5"
+          ],
+          "document_id": "doc-public-key-cryptography",
+          "rrf_score": 0.014492753623188406,
+          "score": 0.016310935441370224
+        },
+        {
+          "channel_metrics": {
+            "vector": 0.5556402206420898
+          },
+          "channel_ranks": {
+            "vector": 2
+          },
+          "channels": [
+            "vector"
+          ],
+          "document_id": "doc-netflow",
+          "rrf_score": 0.012903225806451613,
+          "score": 0.01472140762463343
+        },
+        {
+          "channel_metrics": {
+            "vector": 0.5136284828186035
+          },
+          "channel_ranks": {
+            "vector": 1
+          },
+          "channels": [
+            "vector"
+          ],
+          "document_id": "doc-dns-caching",
+          "rrf_score": 0.013114754098360656,
+          "score": 0.013114754098360656
+        }
+      ],
+      "channel_counts": {
+        "fts5": 10,
+        "structured": 0,
+        "vector": 4
+      },
+      "kind": "semantic_match",
+      "precision_at_5": 0.2,
+      "query": "Project which transport retries lost data and keeps bytes in order",
+      "query_id": "semantic-tcp-reliability",
+      "ranked_document_ids": [
+        "doc-backups",
+        "doc-udp",
+        "doc-tcp",
+        "doc-nat",
+        "doc-log-analysis"
+      ],
+      "recall_at_5": 1.0,
+      "reciprocal_rank_at_5": 0.3333333333333333,
+      "relevant_document_ids": [
+        "doc-tcp"
+      ],
+      "relevant_ranks": [
+        3
+      ],
+      "retrieved_relevant_document_ids": [
+        "doc-tcp"
+      ]
+    },
+    {
+      "candidate_diagnostics": [
+        {
+          "channel_metrics": {
+            "fts5": -2.8678168428794732,
+            "vector": 0.40526890754699707
+          },
+          "channel_ranks": {
+            "fts5": 1,
+            "vector": 1
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "doc-password-storage",
+          "rrf_score": 0.029508196721311476,
+          "score": 0.03678092399403875
+        },
+        {
+          "channel_metrics": {
+            "fts5": -2.5406490308249987,
+            "vector": 0.5289393067359924
+          },
+          "channel_ranks": {
+            "fts5": 2,
+            "vector": 2
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "doc-wpa3",
+          "rrf_score": 0.029032258064516127,
+          "score": 0.032668621700879766
+        },
+        {
+          "channel_metrics": {
+            "fts5": -1.6496701425835352
+          },
+          "channel_ranks": {
+            "fts5": 4
+          },
+          "channels": [
+            "fts5"
+          ],
+          "document_id": "doc-backups",
+          "rrf_score": 0.015625,
+          "score": 0.021079545454545455
+        },
+        {
+          "channel_metrics": {
+            "fts5": -1.6251443362889308
+          },
+          "channel_ranks": {
+            "fts5": 5
+          },
+          "channels": [
+            "fts5"
+          ],
+          "document_id": "doc-subnetting",
+          "rrf_score": 0.015384615384615385,
+          "score": 0.01902097902097902
+        },
+        {
+          "channel_metrics": {
+            "fts5": -1.566905977752551
+          },
+          "channel_ranks": {
+            "fts5": 6
+          },
+          "channels": [
+            "fts5"
+          ],
+          "document_id": "doc-ssh",
+          "rrf_score": 0.015151515151515152,
+          "score": 0.018787878787878787
+        },
+        {
+          "channel_metrics": {
+            "fts5": -1.7143502788670086
+          },
+          "channel_ranks": {
+            "fts5": 3
+          },
+          "channels": [
+            "fts5"
+          ],
+          "document_id": "doc-cvss",
+          "rrf_score": 0.015873015873015872,
+          "score": 0.01769119769119769
+        },
+        {
+          "channel_metrics": {
+            "vector": 0.5464991331100464
+          },
+          "channel_ranks": {
+            "vector": 4
+          },
+          "channels": [
+            "vector"
+          ],
+          "document_id": "doc-cryptographic-hash",
+          "rrf_score": 0.0125,
+          "score": 0.014318181818181818
+        },
+        {
+          "channel_metrics": {
+            "vector": 0.5552037358283997
+          },
+          "channel_ranks": {
+            "vector": 5
+          },
+          "channels": [
+            "vector"
+          ],
+          "document_id": "doc-public-key-cryptography",
+          "rrf_score": 0.012307692307692308,
+          "score": 0.014125874125874125
+        },
+        {
+          "channel_metrics": {
+            "vector": 0.5585343241691589
+          },
+          "channel_ranks": {
+            "vector": 6
+          },
+          "channels": [
+            "vector"
+          ],
+          "document_id": "doc-symmetric-encryption",
+          "rrf_score": 0.012121212121212121,
+          "score": 0.013939393939393939
+        },
+        {
+          "channel_metrics": {
+            "vector": 0.5590524673461914
+          },
+          "channel_ranks": {
+            "vector": 7
+          },
+          "channels": [
+            "vector"
+          ],
+          "document_id": "doc-cia-triad",
+          "rrf_score": 0.011940298507462687,
+          "score": 0.013758480325644504
+        },
+        {
+          "channel_metrics": {
+            "vector": 0.5349452495574951
+          },
+          "channel_ranks": {
+            "vector": 3
+          },
+          "channels": [
+            "vector"
+          ],
+          "document_id": "doc-mfa",
+          "rrf_score": 0.012698412698412698,
+          "score": 0.012698412698412698
+        }
+      ],
+      "channel_counts": {
+        "fts5": 6,
+        "structured": 0,
+        "vector": 7
+      },
+      "kind": "semantic_match",
+      "precision_at_5": 0.2,
+      "query": "Project how should account secrets be stored to slow offline guessing",
+      "query_id": "semantic-password-defense",
+      "ranked_document_ids": [
+        "doc-password-storage",
+        "doc-wpa3",
+        "doc-backups",
+        "doc-subnetting",
+        "doc-ssh"
+      ],
+      "recall_at_5": 1.0,
+      "reciprocal_rank_at_5": 1.0,
+      "relevant_document_ids": [
+        "doc-password-storage"
+      ],
+      "relevant_ranks": [
+        1
+      ],
+      "retrieved_relevant_document_ids": [
+        "doc-password-storage"
+      ]
+    },
+    {
+      "candidate_diagnostics": [
+        {
+          "channel_metrics": {
+            "fts5": -3.015942137067106
+          },
+          "channel_ranks": {
+            "fts5": 1
+          },
+          "channels": [
+            "fts5"
+          ],
+          "document_id": "doc-dhcp",
+          "rrf_score": 0.01639344262295082,
+          "score": 0.020029806259314456
+        },
+        {
+          "channel_metrics": {
+            "fts5": -2.5028769548298526
+          },
+          "channel_ranks": {
+            "fts5": 2
+          },
+          "channels": [
+            "fts5"
+          ],
+          "document_id": "doc-tls-certificate",
+          "rrf_score": 0.016129032258064516,
+          "score": 0.01976539589442815
+        },
+        {
+          "channel_metrics": {
+            "fts5": -2.484408979982409
+          },
+          "channel_ranks": {
+            "fts5": 3
+          },
+          "channels": [
+            "fts5"
+          ],
+          "document_id": "doc-dns-records",
+          "rrf_score": 0.015873015873015872,
+          "score": 0.019509379509379508
+        },
+        {
+          "channel_metrics": {
+            "fts5": -0.5607370614663988
+          },
+          "channel_ranks": {
+            "fts5": 4
+          },
+          "channels": [
+            "fts5"
+          ],
+          "document_id": "doc-udp",
+          "rrf_score": 0.015625,
+          "score": 0.019261363636363635
+        },
+        {
+          "channel_metrics": {
+            "fts5": -0.539739645215104
+          },
+          "channel_ranks": {
+            "fts5": 9
+          },
+          "channels": [
+            "fts5"
+          ],
+          "document_id": "doc-ids-ips",
+          "rrf_score": 0.014492753623188406,
+          "score": 0.018129117259552043
+        },
+        {
+          "channel_metrics": {
+            "fts5": -0.535727464341377
+          },
+          "channel_ranks": {
+            "fts5": 11
+          },
+          "channels": [
+            "fts5"
+          ],
+          "document_id": "doc-mfa",
+          "rrf_score": 0.014084507042253521,
+          "score": 0.01772087067861716
+        },
+        {
+          "channel_metrics": {
+            "fts5": -0.5521450526310525
+          },
+          "channel_ranks": {
+            "fts5": 5
+          },
+          "channels": [
+            "fts5"
+          ],
+          "document_id": "doc-phishing",
+          "rrf_score": 0.015384615384615385,
+          "score": 0.017202797202797205
+        },
+        {
+          "channel_metrics": {
+            "fts5": -0.5438123757696997
+          },
+          "channel_ranks": {
+            "fts5": 6
+          },
+          "channels": [
+            "fts5"
+          ],
+          "document_id": "doc-backups",
+          "rrf_score": 0.015151515151515152,
+          "score": 0.01696969696969697
+        },
+        {
+          "channel_metrics": {
+            "fts5": -0.5438123757696997
+          },
+          "channel_ranks": {
+            "fts5": 7
+          },
+          "channels": [
+            "fts5"
+          ],
+          "document_id": "doc-zero-trust",
+          "rrf_score": 0.014925373134328358,
+          "score": 0.016743554952510176
+        },
+        {
+          "channel_metrics": {
+            "fts5": -0.539739645215104
+          },
+          "channel_ranks": {
+            "fts5": 8
+          },
+          "channels": [
+            "fts5"
+          ],
+          "document_id": "doc-cia-triad",
+          "rrf_score": 0.014705882352941176,
+          "score": 0.016524064171122996
+        },
+        {
+          "channel_metrics": {
+            "fts5": -0.539739645215104
+          },
+          "channel_ranks": {
+            "fts5": 10
+          },
+          "channels": [
+            "fts5"
+          ],
+          "document_id": "doc-netflow",
+          "rrf_score": 0.014285714285714285,
+          "score": 0.014285714285714285
+        }
+      ],
+      "channel_counts": {
+        "fts5": 11,
+        "structured": 0,
+        "vector": 0
+      },
+      "kind": "semantic_match",
+      "precision_at_5": 0.0,
+      "query": "Project how long can a resolver reuse an old name lookup",
+      "query_id": "semantic-dns-expiry",
+      "ranked_document_ids": [
+        "doc-dhcp",
+        "doc-tls-certificate",
+        "doc-dns-records",
+        "doc-udp",
+        "doc-ids-ips"
+      ],
+      "recall_at_5": 0.0,
+      "reciprocal_rank_at_5": 0.0,
+      "relevant_document_ids": [
+        "doc-dns-caching"
+      ],
+      "relevant_ranks": [],
+      "retrieved_relevant_document_ids": []
+    },
+    {
+      "candidate_diagnostics": [
+        {
+          "channel_metrics": {
+            "fts5": -2.6555221703764205,
+            "vector": 0.42256802320480347
+          },
+          "channel_ranks": {
+            "fts5": 2,
+            "vector": 1
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "doc-mfa",
+          "rrf_score": 0.02924378635642517,
+          "score": 0.03368823080086961
+        },
+        {
+          "channel_metrics": {
+            "fts5": -2.6814284272612516,
+            "vector": 0.42610466480255127
+          },
+          "channel_ranks": {
+            "fts5": 1,
+            "vector": 2
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "doc-wpa3",
+          "rrf_score": 0.029296668429402435,
+          "score": 0.03151889065162466
+        },
+        {
+          "channel_metrics": {
+            "fts5": -1.8169222234732534,
+            "vector": 0.5607724189758301
+          },
+          "channel_ranks": {
+            "fts5": 3,
+            "vector": 7
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "doc-digital-signature",
+          "rrf_score": 0.027813314380478557,
+          "score": 0.03003553660270078
+        },
+        {
+          "channel_metrics": {
+            "fts5": -1.7908778739295121,
+            "vector": 0.5151320695877075
+          },
+          "channel_ranks": {
+            "fts5": 4,
+            "vector": 6
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "doc-ssh",
+          "rrf_score": 0.027746212121212123,
+          "score": 0.029968434343434346
+        },
+        {
+          "channel_metrics": {
+            "fts5": -2.5994942902927534,
+            "vector": 0.505247950553894
+          },
+          "channel_ranks": {
+            "fts5": 5,
+            "vector": 5
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "doc-tls-handshake",
+          "rrf_score": 0.027692307692307693,
+          "score": 0.029914529914529916
+        },
+        {
+          "channel_metrics": {
+            "fts5": -3.598192356120677,
+            "vector": 0.48407191038131714
+          },
+          "channel_ranks": {
+            "fts5": 7,
+            "vector": 3
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "doc-password-storage",
+          "rrf_score": 0.027623785832741055,
+          "score": 0.029846008054963277
+        },
+        {
+          "channel_metrics": {
+            "fts5": -2.484408979982409
+          },
+          "channel_ranks": {
+            "fts5": 6
+          },
+          "channels": [
+            "fts5"
+          ],
+          "document_id": "doc-dhcp",
+          "rrf_score": 0.015151515151515152,
+          "score": 0.017373737373737375
+        },
+        {
+          "channel_metrics": {
+            "fts5": -2.993851409664795
+          },
+          "channel_ranks": {
+            "fts5": 8
+          },
+          "channels": [
+            "fts5"
+          ],
+          "document_id": "doc-dns-caching",
+          "rrf_score": 0.014705882352941176,
+          "score": 0.0169281045751634
+        },
+        {
+          "channel_metrics": {
+            "vector": 0.4886661767959595
+          },
+          "channel_ranks": {
+            "vector": 4
+          },
+          "channels": [
+            "vector"
+          ],
+          "document_id": "doc-symmetric-encryption",
+          "rrf_score": 0.0125,
+          "score": 0.0125
+        },
+        {
+          "channel_metrics": {
+            "vector": 0.5614049434661865
+          },
+          "channel_ranks": {
+            "vector": 8
+          },
+          "channels": [
+            "vector"
+          ],
+          "document_id": "doc-public-key-cryptography",
+          "rrf_score": 0.011764705882352941,
+          "score": 0.011764705882352941
+        },
+        {
+          "channel_metrics": {
+            "vector": 0.5796589851379395
+          },
+          "channel_ranks": {
+            "vector": 9
+          },
+          "channels": [
+            "vector"
+          ],
+          "document_id": "doc-cryptographic-hash",
+          "rrf_score": 0.011594202898550725,
+          "score": 0.011594202898550725
+        },
+        {
+          "channel_metrics": {
+            "vector": 0.582007646560669
+          },
+          "channel_ranks": {
+            "vector": 10
+          },
+          "channels": [
+            "vector"
+          ],
+          "document_id": "doc-vpn",
+          "rrf_score": 0.011428571428571429,
+          "score": 0.011428571428571429
+        },
+        {
+          "channel_metrics": {
+            "vector": 0.5930150747299194
+          },
+          "channel_ranks": {
+            "vector": 11
+          },
+          "channels": [
+            "vector"
+          ],
+          "document_id": "doc-tls-certificate",
+          "rrf_score": 0.011267605633802818,
+          "score": 0.011267605633802818
+        }
+      ],
+      "channel_counts": {
+        "fts5": 8,
+        "structured": 0,
+        "vector": 11
+      },
+      "kind": "semantic_match",
+      "precision_at_5": 0.2,
+      "query": "Project which Wi-Fi authentication exchange reduces captured password cracking",
+      "query_id": "semantic-wireless-password",
+      "ranked_document_ids": [
+        "doc-mfa",
+        "doc-wpa3",
+        "doc-digital-signature",
+        "doc-ssh",
+        "doc-tls-handshake"
+      ],
+      "recall_at_5": 1.0,
+      "reciprocal_rank_at_5": 0.5,
+      "relevant_document_ids": [
+        "doc-wpa3"
+      ],
+      "relevant_ranks": [
+        2
+      ],
+      "retrieved_relevant_document_ids": [
+        "doc-wpa3"
+      ]
+    },
+    {
+      "candidate_diagnostics": [
+        {
+          "channel_metrics": {
+            "fts5": -3.061116245784807,
+            "vector": 0.42769908905029297
+          },
+          "channel_ranks": {
+            "fts5": 1,
+            "vector": 1
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "doc-netflow",
+          "rrf_score": 0.029508196721311476,
+          "score": 0.037008196721311476
+        },
+        {
+          "channel_metrics": {
+            "fts5": -0.7810031054939104,
+            "vector": 0.5923174023628235
+          },
+          "channel_ranks": {
+            "fts5": 2,
+            "vector": 4
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "doc-nat",
+          "rrf_score": 0.028629032258064516,
+          "score": 0.03362903225806452
+        },
+        {
+          "channel_metrics": {
+            "fts5": -0.5479470371014868,
+            "vector": 0.5958585739135742
+          },
+          "channel_ranks": {
+            "fts5": 8,
+            "vector": 5
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "doc-arp",
+          "rrf_score": 0.027013574660633484,
+          "score": 0.029513574660633483
+        },
+        {
+          "channel_metrics": {
+            "fts5": -0.5564078897370708,
+            "vector": 0.5583277940750122
+          },
+          "channel_ranks": {
+            "fts5": 7,
+            "vector": 2
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "doc-tcp",
+          "rrf_score": 0.02782859894077997,
+          "score": 0.02782859894077997
+        },
+        {
+          "channel_metrics": {
+            "fts5": -2.6197198431644115
+          },
+          "channel_ranks": {
+            "fts5": 12
+          },
+          "channels": [
+            "fts5"
+          ],
+          "document_id": "doc-routing",
+          "rrf_score": 0.013888888888888888,
+          "score": 0.01888888888888889
+        },
+        {
+          "channel_metrics": {
+            "fts5": -0.7589021294579014
+          },
+          "channel_ranks": {
+            "fts5": 3
+          },
+          "channels": [
+            "fts5"
+          ],
+          "document_id": "doc-vpn",
+          "rrf_score": 0.015873015873015872,
+          "score": 0.01837301587301587
+        },
+        {
+          "channel_metrics": {
+            "fts5": -0.7394360420871032
+          },
+          "channel_ranks": {
+            "fts5": 4
+          },
+          "channels": [
+            "fts5"
+          ],
+          "document_id": "doc-subnetting",
+          "rrf_score": 0.015625,
+          "score": 0.018125
+        },
+        {
+          "channel_metrics": {
+            "fts5": -0.7356620477494932
+          },
+          "channel_ranks": {
+            "fts5": 5
+          },
+          "channels": [
+            "fts5"
+          ],
+          "document_id": "doc-dhcp",
+          "rrf_score": 0.015384615384615385,
+          "score": 0.017884615384615384
+        },
+        {
+          "channel_metrics": {
+            "fts5": -0.5651341283246305
+          },
+          "channel_ranks": {
+            "fts5": 6
+          },
+          "channels": [
+            "fts5"
+          ],
+          "document_id": "doc-log-analysis",
+          "rrf_score": 0.015151515151515152,
+          "score": 0.01765151515151515
+        },
+        {
+          "channel_metrics": {
+            "fts5": -0.5479470371014868
+          },
+          "channel_ranks": {
+            "fts5": 9
+          },
+          "channels": [
+            "fts5"
+          ],
+          "document_id": "doc-firewall",
+          "rrf_score": 0.014492753623188406,
+          "score": 0.016992753623188406
+        },
+        {
+          "channel_metrics": {
+            "fts5": -0.5438123757696997
+          },
+          "channel_ranks": {
+            "fts5": 11
+          },
+          "channels": [
+            "fts5"
+          ],
+          "document_id": "doc-zero-trust",
+          "rrf_score": 0.014084507042253521,
+          "score": 0.016584507042253522
+        },
+        {
+          "channel_metrics": {
+            "fts5": -2.5994942902927534
+          },
+          "channel_ranks": {
+            "fts5": 13
+          },
+          "channels": [
+            "fts5"
+          ],
+          "document_id": "doc-tls-handshake",
+          "rrf_score": 0.0136986301369863,
+          "score": 0.0161986301369863
+        },
+        {
+          "channel_metrics": {
+            "fts5": -0.5438123757696997
+          },
+          "channel_ranks": {
+            "fts5": 10
+          },
+          "channels": [
+            "fts5"
+          ],
+          "document_id": "doc-wpa3",
+          "rrf_score": 0.014285714285714285,
+          "score": 0.014285714285714285
+        },
+        {
+          "channel_metrics": {
+            "vector": 0.5651968717575073
+          },
+          "channel_ranks": {
+            "vector": 3
+          },
+          "channels": [
+            "vector"
+          ],
+          "document_id": "doc-icmp",
+          "rrf_score": 0.012698412698412698,
+          "score": 0.012698412698412698
+        }
+      ],
+      "channel_counts": {
+        "fts5": 13,
+        "structured": 0,
+        "vector": 5
+      },
+      "kind": "semantic_match",
+      "precision_at_5": 0.2,
+      "query": "Project summarize network conversations without recording packet payloads",
+      "query_id": "semantic-flow-telemetry",
+      "ranked_document_ids": [
+        "doc-netflow",
+        "doc-nat",
+        "doc-arp",
+        "doc-tcp",
+        "doc-routing"
+      ],
+      "recall_at_5": 1.0,
+      "reciprocal_rank_at_5": 1.0,
+      "relevant_document_ids": [
+        "doc-netflow"
+      ],
+      "relevant_ranks": [
+        1
+      ],
+      "retrieved_relevant_document_ids": [
+        "doc-netflow"
+      ]
+    },
+    {
+      "candidate_diagnostics": [
+        {
+          "channel_metrics": {
+            "fts5": -3.4022266174456726,
+            "vector": 0.48072314262390137
+          },
+          "channel_ranks": {
+            "fts5": 1,
+            "vector": 1
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "doc-digital-signature",
+          "rrf_score": 0.029508196721311476,
+          "score": 0.03678092399403875
+        },
+        {
+          "channel_metrics": {
+            "fts5": -2.5795786476105853,
+            "vector": 0.5417314171791077
+          },
+          "channel_ranks": {
+            "fts5": 2,
+            "vector": 2
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "doc-phishing",
+          "rrf_score": 0.029032258064516127,
+          "score": 0.032668621700879766
+        },
+        {
+          "channel_metrics": {
+            "fts5": -2.4306048770908544
+          },
+          "channel_ranks": {
+            "fts5": 4
+          },
+          "channels": [
+            "fts5"
+          ],
+          "document_id": "doc-cryptographic-hash",
+          "rrf_score": 0.015625,
+          "score": 0.021079545454545455
+        },
+        {
+          "channel_metrics": {
+            "fts5": -1.4913550485817675
+          },
+          "channel_ranks": {
+            "fts5": 6
+          },
+          "channels": [
+            "fts5"
+          ],
+          "document_id": "doc-udp",
+          "rrf_score": 0.015151515151515152,
+          "score": 0.020606060606060607
+        },
+        {
+          "channel_metrics": {
+            "fts5": -2.521621551132762
+          },
+          "channel_ranks": {
+            "fts5": 3
+          },
+          "channels": [
+            "fts5"
+          ],
+          "document_id": "doc-ids-ips",
+          "rrf_score": 0.015873015873015872,
+          "score": 0.019509379509379508
+        },
+        {
+          "channel_metrics": {
+            "fts5": -1.4798410386145529
+          },
+          "channel_ranks": {
+            "fts5": 7
+          },
+          "channels": [
+            "fts5"
+          ],
+          "document_id": "doc-tcp",
+          "rrf_score": 0.014925373134328358,
+          "score": 0.018561736770691995
+        },
+        {
+          "channel_metrics": {
+            "fts5": -1.414325232030589
+          },
+          "channel_ranks": {
+            "fts5": 9
+          },
+          "channels": [
+            "fts5"
+          ],
+          "document_id": "doc-icmp",
+          "rrf_score": 0.014492753623188406,
+          "score": 0.018129117259552043
+        },
+        {
+          "channel_metrics": {
+            "fts5": -0.7356620477494932
+          },
+          "channel_ranks": {
+            "fts5": 10
+          },
+          "channels": [
+            "fts5"
+          ],
+          "document_id": "doc-dhcp",
+          "rrf_score": 0.014285714285714285,
+          "score": 0.017922077922077922
+        },
+        {
+          "channel_metrics": {
+            "fts5": -0.535727464341377
+          },
+          "channel_ranks": {
+            "fts5": 13
+          },
+          "channels": [
+            "fts5"
+          ],
+          "document_id": "doc-mfa",
+          "rrf_score": 0.0136986301369863,
+          "score": 0.017334993773349936
+        },
+        {
+          "channel_metrics": {
+            "fts5": -1.9870158783407763
+          },
+          "channel_ranks": {
+            "fts5": 5
+          },
+          "channels": [
+            "fts5"
+          ],
+          "document_id": "doc-zero-trust",
+          "rrf_score": 0.015384615384615385,
+          "score": 0.017202797202797205
+        },
+        {
+          "channel_metrics": {
+            "fts5": -1.4463415882739645
+          },
+          "channel_ranks": {
+            "fts5": 8
+          },
+          "channels": [
+            "fts5"
+          ],
+          "document_id": "doc-backups",
+          "rrf_score": 0.014705882352941176,
+          "score": 0.016524064171122996
+        },
+        {
+          "channel_metrics": {
+            "fts5": -0.539739645215104
+          },
+          "channel_ranks": {
+            "fts5": 11
+          },
+          "channels": [
+            "fts5"
+          ],
+          "document_id": "doc-cia-triad",
+          "rrf_score": 0.014084507042253521,
+          "score": 0.01590268886043534
+        },
+        {
+          "channel_metrics": {
+            "fts5": -0.5317744928149706
+          },
+          "channel_ranks": {
+            "fts5": 14
+          },
+          "channels": [
+            "fts5"
+          ],
+          "document_id": "doc-dns-records",
+          "rrf_score": 0.013513513513513514,
+          "score": 0.015331695331695332
+        },
+        {
+          "channel_metrics": {
+            "fts5": -0.539739645215104
+          },
+          "channel_ranks": {
+            "fts5": 12
+          },
+          "channels": [
+            "fts5"
+          ],
+          "document_id": "doc-netflow",
+          "rrf_score": 0.013888888888888888,
+          "score": 0.013888888888888888
+        }
+      ],
+      "channel_counts": {
+        "fts5": 14,
+        "structured": 0,
+        "vector": 2
+      },
+      "kind": "semantic_match",
+      "precision_at_5": 0.2,
+      "query": "Project how can a recipient detect that signed content was altered",
+      "query_id": "semantic-signature-purpose",
+      "ranked_document_ids": [
+        "doc-digital-signature",
+        "doc-phishing",
+        "doc-cryptographic-hash",
+        "doc-udp",
+        "doc-ids-ips"
+      ],
+      "recall_at_5": 1.0,
+      "reciprocal_rank_at_5": 1.0,
+      "relevant_document_ids": [
+        "doc-digital-signature"
+      ],
+      "relevant_ranks": [
+        1
+      ],
+      "retrieved_relevant_document_ids": [
+        "doc-digital-signature"
+      ]
+    },
+    {
+      "candidate_diagnostics": [
+        {
+          "channel_metrics": {
+            "fts5": -1.6496701425835352,
+            "vector": 0.5971764326095581
+          },
+          "channel_ranks": {
+            "fts5": 4,
+            "vector": 2
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "doc-backups",
+          "rrf_score": 0.02852822580645161,
+          "score": 0.031861559139784945
+        },
+        {
+          "channel_metrics": {
+            "fts5": -2.6823300301298767,
+            "vector": 0.41752684116363525
+          },
+          "channel_ranks": {
+            "fts5": 1,
+            "vector": 1
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "doc-incident-response",
+          "rrf_score": 0.029508196721311476,
+          "score": 0.031174863387978143
+        },
+        {
+          "channel_metrics": {
+            "fts5": -1.566905977752551
+          },
+          "channel_ranks": {
+            "fts5": 6
+          },
+          "channels": [
+            "fts5"
+          ],
+          "document_id": "doc-ssh",
+          "rrf_score": 0.015151515151515152,
+          "score": 0.020151515151515153
+        },
+        {
+          "channel_metrics": {
+            "fts5": -2.5028769548298526
+          },
+          "channel_ranks": {
+            "fts5": 2
+          },
+          "channels": [
+            "fts5"
+          ],
+          "document_id": "doc-tls-certificate",
+          "rrf_score": 0.016129032258064516,
+          "score": 0.01946236559139785
+        },
+        {
+          "channel_metrics": {
+            "fts5": -1.6251443362889308
+          },
+          "channel_ranks": {
+            "fts5": 5
+          },
+          "channels": [
+            "fts5"
+          ],
+          "document_id": "doc-subnetting",
+          "rrf_score": 0.015384615384615385,
+          "score": 0.01871794871794872
+        },
+        {
+          "channel_metrics": {
+            "fts5": -1.7143502788670086
+          },
+          "channel_ranks": {
+            "fts5": 3
+          },
+          "channels": [
+            "fts5"
+          ],
+          "document_id": "doc-cvss",
+          "rrf_score": 0.015873015873015872,
+          "score": 0.01753968253968254
+        },
+        {
+          "channel_metrics": {
+            "fts5": -1.5339243281853994
+          },
+          "channel_ranks": {
+            "fts5": 7
+          },
+          "channels": [
+            "fts5"
+          ],
+          "document_id": "doc-password-storage",
+          "rrf_score": 0.014925373134328358,
+          "score": 0.016592039800995023
+        }
+      ],
+      "channel_counts": {
+        "fts5": 7,
+        "structured": 0,
+        "vector": 2
+      },
+      "kind": "semantic_match",
+      "precision_at_5": 0.2,
+      "query": "Project what should responders do to limit damage before removing an attacker",
+      "query_id": "semantic-incident-containment",
+      "ranked_document_ids": [
+        "doc-backups",
+        "doc-incident-response",
+        "doc-ssh",
+        "doc-tls-certificate",
+        "doc-subnetting"
+      ],
+      "recall_at_5": 1.0,
+      "reciprocal_rank_at_5": 0.5,
+      "relevant_document_ids": [
+        "doc-incident-response"
+      ],
+      "relevant_ranks": [
+        2
+      ],
+      "retrieved_relevant_document_ids": [
+        "doc-incident-response"
+      ]
+    },
+    {
+      "candidate_diagnostics": [
+        {
+          "channel_metrics": {
+            "fts5": -3.345588726997053,
+            "vector": 0.3382378816604614
+          },
+          "channel_ranks": {
+            "fts5": 1,
+            "vector": 2
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "doc-tls-certificate",
+          "rrf_score": 0.029296668429402435,
+          "score": 0.03429666842940243
+        },
+        {
+          "channel_metrics": {
+            "fts5": -3.155649664901299,
+            "vector": 0.3302990794181824
+          },
+          "channel_ranks": {
+            "fts5": 9,
+            "vector": 1
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "doc-tls-handshake",
+          "rrf_score": 0.02760750772154906,
+          "score": 0.03427417438821573
+        },
+        {
+          "channel_metrics": {
+            "fts5": -4.340275427659373,
+            "vector": 0.47670602798461914
+          },
+          "channel_ranks": {
+            "fts5": 5,
+            "vector": 3
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "doc-symmetric-encryption",
+          "rrf_score": 0.028083028083028084,
+          "score": 0.033083028083028085
+        },
+        {
+          "channel_metrics": {
+            "fts5": -2.2211855756135366,
+            "vector": 0.5357845425605774
+          },
+          "channel_ranks": {
+            "fts5": 7,
+            "vector": 7
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "doc-vpn",
+          "rrf_score": 0.026865671641791045,
+          "score": 0.03186567164179104
+        },
+        {
+          "channel_metrics": {
+            "fts5": -2.154645785316014,
+            "vector": 0.5564435124397278
+          },
+          "channel_ranks": {
+            "fts5": 8,
+            "vector": 9
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "doc-cia-triad",
+          "rrf_score": 0.0263000852514919,
+          "score": 0.029633418584825235
+        },
+        {
+          "channel_metrics": {
+            "fts5": -3.029544502057372
+          },
+          "channel_ranks": {
+            "fts5": 2
+          },
+          "channels": [
+            "fts5"
+          ],
+          "document_id": "doc-tcp",
+          "rrf_score": 0.016129032258064516,
+          "score": 0.022795698924731184
+        },
+        {
+          "channel_metrics": {
+            "fts5": -2.5599658462809294
+          },
+          "channel_ranks": {
+            "fts5": 6
+          },
+          "channels": [
+            "fts5"
+          ],
+          "document_id": "doc-public-key-cryptography",
+          "rrf_score": 0.015151515151515152,
+          "score": 0.02181818181818182
+        },
+        {
+          "channel_metrics": {
+            "fts5": -2.2041682894360304
+          },
+          "channel_ranks": {
+            "fts5": 3
+          },
+          "channels": [
+            "fts5"
+          ],
+          "document_id": "doc-nat",
+          "rrf_score": 0.015873015873015872,
+          "score": 0.020873015873015873
+        },
+        {
+          "channel_metrics": {
+            "fts5": -2.1874097716068186
+          },
+          "channel_ranks": {
+            "fts5": 4
+          },
+          "channels": [
+            "fts5"
+          ],
+          "document_id": "doc-firewall",
+          "rrf_score": 0.015625,
+          "score": 0.020625
+        },
+        {
+          "channel_metrics": {
+            "vector": 0.5154467225074768
+          },
+          "channel_ranks": {
+            "vector": 4
+          },
+          "channels": [
+            "vector"
+          ],
+          "document_id": "doc-digital-signature",
+          "rrf_score": 0.0125,
+          "score": 0.0175
+        },
+        {
+          "channel_metrics": {
+            "vector": 0.5286945104598999
+          },
+          "channel_ranks": {
+            "vector": 5
+          },
+          "channels": [
+            "vector"
+          ],
+          "document_id": "doc-ssh",
+          "rrf_score": 0.012307692307692308,
+          "score": 0.01564102564102564
+        },
+        {
+          "channel_metrics": {
+            "vector": 0.5425059795379639
+          },
+          "channel_ranks": {
+            "vector": 8
+          },
+          "channels": [
+            "vector"
+          ],
+          "document_id": "doc-wpa3",
+          "rrf_score": 0.011764705882352941,
+          "score": 0.015098039215686275
+        },
+        {
+          "channel_metrics": {
+            "vector": 0.5337542295455933
+          },
+          "channel_ranks": {
+            "vector": 6
+          },
+          "channels": [
+            "vector"
+          ],
+          "document_id": "doc-mfa",
+          "rrf_score": 0.012121212121212121,
+          "score": 0.013787878787878788
+        }
+      ],
+      "channel_counts": {
+        "fts5": 9,
+        "structured": 0,
+        "vector": 9
+      },
+      "kind": "multi_document",
+      "precision_at_5": 0.4,
+      "query": "Project TLS protects a web connection with certificates and negotiated session encryption",
+      "query_id": "multi-tls-security",
+      "ranked_document_ids": [
+        "doc-tls-certificate",
+        "doc-tls-handshake",
+        "doc-symmetric-encryption",
+        "doc-vpn",
+        "doc-cia-triad"
+      ],
+      "recall_at_5": 1.0,
+      "reciprocal_rank_at_5": 1.0,
+      "relevant_document_ids": [
+        "doc-tls-certificate",
+        "doc-tls-handshake"
+      ],
+      "relevant_ranks": [
+        1,
+        2
+      ],
+      "retrieved_relevant_document_ids": [
+        "doc-tls-certificate",
+        "doc-tls-handshake"
+      ]
+    },
+    {
+      "candidate_diagnostics": [
+        {
+          "channel_metrics": {
+            "fts5": -1.7908778739295121,
+            "vector": 0.29834800958633423
+          },
+          "channel_ranks": {
+            "fts5": 4,
+            "vector": 1
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "doc-ssh",
+          "rrf_score": 0.028739754098360656,
+          "score": 0.04207308743169399
+        },
+        {
+          "channel_metrics": {
+            "fts5": -1.8169222234732534,
+            "vector": 0.5255973935127258
+          },
+          "channel_ranks": {
+            "fts5": 3,
+            "vector": 5
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "doc-digital-signature",
+          "rrf_score": 0.02818070818070818,
+          "score": 0.03706959706959707
+        },
+        {
+          "channel_metrics": {
+            "fts5": -2.6814284272612516,
+            "vector": 0.4538344740867615
+          },
+          "channel_ranks": {
+            "fts5": 1,
+            "vector": 2
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "doc-wpa3",
+          "rrf_score": 0.029296668429402435,
+          "score": 0.0359633350960691
+        },
+        {
+          "channel_metrics": {
+            "fts5": -2.278161388421239,
+            "vector": 0.4941685199737549
+          },
+          "channel_ranks": {
+            "fts5": 5,
+            "vector": 4
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "doc-public-key-cryptography",
+          "rrf_score": 0.027884615384615386,
+          "score": 0.03455128205128205
+        },
+        {
+          "channel_metrics": {
+            "fts5": -2.6555221703764205,
+            "vector": 0.4824376106262207
+          },
+          "channel_ranks": {
+            "fts5": 2,
+            "vector": 3
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "doc-mfa",
+          "rrf_score": 0.028827444956477214,
+          "score": 0.033271889400921656
+        },
+        {
+          "channel_metrics": {
+            "fts5": -1.7288688121671834,
+            "vector": 0.5671026110649109
+          },
+          "channel_ranks": {
+            "fts5": 8,
+            "vector": 7
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "doc-symmetric-encryption",
+          "rrf_score": 0.026646180860403865,
+          "score": 0.03109062530484831
+        },
+        {
+          "channel_metrics": {
+            "fts5": -1.12714210946874,
+            "vector": 0.551236629486084
+          },
+          "channel_ranks": {
+            "fts5": 10,
+            "vector": 6
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "doc-tls-handshake",
+          "rrf_score": 0.026406926406926406,
+          "score": 0.030851370851370852
+        },
+        {
+          "channel_metrics": {
+            "fts5": -1.4979110031835063,
+            "vector": 0.5759773254394531
+          },
+          "channel_ranks": {
+            "fts5": 9,
+            "vector": 8
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "doc-tls-certificate",
+          "rrf_score": 0.02625745950554135,
+          "score": 0.030701903949985794
+        },
+        {
+          "channel_metrics": {
+            "fts5": -1.6878789885905
+          },
+          "channel_ranks": {
+            "fts5": 6
+          },
+          "channels": [
+            "fts5"
+          ],
+          "document_id": "doc-vpn",
+          "rrf_score": 0.015151515151515152,
+          "score": 0.019595959595959597
+        },
+        {
+          "channel_metrics": {
+            "fts5": -1.6749475522903563
+          },
+          "channel_ranks": {
+            "fts5": 7
+          },
+          "channels": [
+            "fts5"
+          ],
+          "document_id": "doc-nat",
+          "rrf_score": 0.014925373134328358,
+          "score": 0.0193698175787728
+        }
+      ],
+      "channel_counts": {
+        "fts5": 10,
+        "structured": 0,
+        "vector": 8
+      },
+      "kind": "multi_document",
+      "precision_at_5": 0.4,
+      "query": "Project SSH private key login and multi-factor account authentication",
+      "query_id": "multi-auth-ssh",
+      "ranked_document_ids": [
+        "doc-ssh",
+        "doc-digital-signature",
+        "doc-wpa3",
+        "doc-public-key-cryptography",
+        "doc-mfa"
+      ],
+      "recall_at_5": 1.0,
+      "reciprocal_rank_at_5": 1.0,
+      "relevant_document_ids": [
+        "doc-ssh",
+        "doc-mfa"
+      ],
+      "relevant_ranks": [
+        1,
+        5
+      ],
+      "retrieved_relevant_document_ids": [
+        "doc-ssh",
+        "doc-mfa"
+      ]
+    },
+    {
+      "candidate_diagnostics": [
+        {
+          "channel_metrics": {
+            "fts5": -2.6402625967860582,
+            "vector": 0.2588333487510681
+          },
+          "channel_ranks": {
+            "fts5": 1,
+            "vector": 1
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "doc-cvss",
+          "rrf_score": 0.029508196721311476,
+          "score": 0.03950819672131148
+        },
+        {
+          "channel_metrics": {
+            "fts5": -2.5599658462809294,
+            "vector": 0.2857988476753235
+          },
+          "channel_ranks": {
+            "fts5": 2,
+            "vector": 2
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "doc-cve",
+          "rrf_score": 0.029032258064516127,
+          "score": 0.03703225806451613
+        },
+        {
+          "channel_metrics": {
+            "fts5": -3.417188078715343,
+            "vector": 0.5516669154167175
+          },
+          "channel_ranks": {
+            "fts5": 4,
+            "vector": 3
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "doc-syslog",
+          "rrf_score": 0.0283234126984127,
+          "score": 0.0323234126984127
+        },
+        {
+          "channel_metrics": {
+            "fts5": -3.5085853675516003
+          },
+          "channel_ranks": {
+            "fts5": 5
+          },
+          "channels": [
+            "fts5"
+          ],
+          "document_id": "doc-arp",
+          "rrf_score": 0.015384615384615385,
+          "score": 0.019384615384615386
+        },
+        {
+          "channel_metrics": {
+            "fts5": -1.9441524734822653
+          },
+          "channel_ranks": {
+            "fts5": 6
+          },
+          "channels": [
+            "fts5"
+          ],
+          "document_id": "doc-routing",
+          "rrf_score": 0.015151515151515152,
+          "score": 0.019151515151515152
+        },
+        {
+          "channel_metrics": {
+            "fts5": -1.8713515449420037
+          },
+          "channel_ranks": {
+            "fts5": 7
+          },
+          "channels": [
+            "fts5"
+          ],
+          "document_id": "doc-netflow",
+          "rrf_score": 0.014925373134328358,
+          "score": 0.018925373134328356
+        },
+        {
+          "channel_metrics": {
+            "fts5": -2.061989621088278
+          },
+          "channel_ranks": {
+            "fts5": 3
+          },
+          "channels": [
+            "fts5"
+          ],
+          "document_id": "doc-ssh",
+          "rrf_score": 0.015873015873015872,
+          "score": 0.017873015873015874
+        },
+        {
+          "channel_metrics": {
+            "fts5": -1.7531818619835826
+          },
+          "channel_ranks": {
+            "fts5": 8
+          },
+          "channels": [
+            "fts5"
+          ],
+          "document_id": "doc-password-storage",
+          "rrf_score": 0.014705882352941176,
+          "score": 0.016705882352941175
+        },
+        {
+          "channel_metrics": {
+            "vector": 0.5896387100219727
+          },
+          "channel_ranks": {
+            "vector": 4
+          },
+          "channels": [
+            "vector"
+          ],
+          "document_id": "doc-ids-ips",
+          "rrf_score": 0.0125,
+          "score": 0.0145
+        },
+        {
+          "channel_metrics": {
+            "vector": 0.5947003364562988
+          },
+          "channel_ranks": {
+            "vector": 6
+          },
+          "channels": [
+            "vector"
+          ],
+          "document_id": "doc-cia-triad",
+          "rrf_score": 0.012121212121212121,
+          "score": 0.014121212121212121
+        },
+        {
+          "channel_metrics": {
+            "vector": 0.5936305522918701
+          },
+          "channel_ranks": {
+            "vector": 5
+          },
+          "channels": [
+            "vector"
+          ],
+          "document_id": "doc-mfa",
+          "rrf_score": 0.012307692307692308,
+          "score": 0.012307692307692308
+        }
+      ],
+      "channel_counts": {
+        "fts5": 8,
+        "structured": 0,
+        "vector": 6
+      },
+      "kind": "multi_document",
+      "precision_at_5": 0.4,
+      "query": "Project assess CVE vulnerability severity using CVSS and local exposure",
+      "query_id": "multi-vulnerability-priority",
+      "ranked_document_ids": [
+        "doc-cvss",
+        "doc-cve",
+        "doc-syslog",
+        "doc-arp",
+        "doc-routing"
+      ],
+      "recall_at_5": 1.0,
+      "reciprocal_rank_at_5": 1.0,
+      "relevant_document_ids": [
+        "doc-cve",
+        "doc-cvss"
+      ],
+      "relevant_ranks": [
+        1,
+        2
+      ],
+      "retrieved_relevant_document_ids": [
+        "doc-cvss",
+        "doc-cve"
+      ]
+    },
+    {
+      "candidate_diagnostics": [
+        {
+          "channel_metrics": {
+            "fts5": -2.484408979982409,
+            "vector": 0.3716161251068115
+          },
+          "channel_ranks": {
+            "fts5": 2,
+            "vector": 1
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "doc-icmp",
+          "rrf_score": 0.02924378635642517,
+          "score": 0.03524378635642517
+        },
+        {
+          "channel_metrics": {
+            "fts5": -1.435509617834512,
+            "vector": 0.5764434337615967
+          },
+          "channel_ranks": {
+            "fts5": 13,
+            "vector": 2
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "doc-ids-ips",
+          "rrf_score": 0.026601855943437912,
+          "score": 0.030601855943437912
+        },
+        {
+          "channel_metrics": {
+            "fts5": -1.435509617834512,
+            "vector": 0.5900230407714844
+          },
+          "channel_ranks": {
+            "fts5": 14,
+            "vector": 3
+          },
+          "channels": [
+            "fts5",
+            "vector"
+          ],
+          "document_id": "doc-netflow",
+          "rrf_score": 0.026211926211926213,
+          "score": 0.030211926211926213
+        },
+        {
+          "channel_metrics": {
+            "fts5": -2.5795786476105853
+          },
+          "channel_ranks": {
+            "fts5": 1
+          },
+          "channels": [
+            "fts5"
+          ],
+          "document_id": "doc-nat",
+          "rrf_score": 0.01639344262295082,
+          "score": 0.022393442622950822
+        },
+        {
+          "channel_metrics": {
+            "fts5": -0.7589021294579014
+          },
+          "channel_ranks": {
+            "fts5": 3
+          },
+          "channels": [
+            "fts5"
+          ],
+          "document_id": "doc-vpn",
+          "rrf_score": 0.015873015873015872,
+          "score": 0.02187301587301587
+        },
+        {
+          "channel_metrics": {
+            "fts5": -0.7394360420871032
+          },
+          "channel_ranks": {
+            "fts5": 4
+          },
+          "channels": [
+            "fts5"
+          ],
+          "document_id": "doc-subnetting",
+          "rrf_score": 0.015625,
+          "score": 0.021625
+        },
+        {
+          "channel_metrics": {
+            "fts5": -0.5479470371014868
+          },
+          "channel_ranks": {
+            "fts5": 8
+          },
+          "channels": [
+            "fts5"
+          ],
+          "document_id": "doc-arp",
+          "rrf_score": 0.014705882352941176,
+          "score": 0.020705882352941178
+        },
+        {
+          "channel_metrics": {
+            "fts5": -0.5479470371014868
+          },
+          "channel_ranks": {
+            "fts5": 9
+          },
+          "channels": [
+            "fts5"
+          ],
+          "document_id": "doc-firewall",
+          "rrf_score": 0.014492753623188406,
+          "score": 0.020492753623188406
+        },
+        {
+          "channel_metrics": {
+            "fts5": -0.5438123757696997
+          },
+          "channel_ranks": {
+            "fts5": 11
+          },
+          "channels": [
+            "fts5"
+          ],
+          "document_id": "doc-zero-trust",
+          "rrf_score": 0.014084507042253521,
+          "score": 0.02008450704225352
+        },
+        {
+          "channel_metrics": {
+            "fts5": -1.4913550485817675
+          },
+          "channel_ranks": {
+            "fts5": 12
+          },
+          "channels": [
+            "fts5"
+          ],
+          "document_id": "doc-udp",
+          "rrf_score": 0.013888888888888888,
+          "score": 0.019888888888888887
+        },
+        {
+          "channel_metrics": {
+            "fts5": -0.7356620477494932
+          },
+          "channel_ranks": {
+            "fts5": 5
+          },
+          "channels": [
+            "fts5"
+          ],
+          "document_id": "doc-dhcp",
+          "rrf_score": 0.015384615384615385,
+          "score": 0.019384615384615386
+        },
+        {
+          "channel_metrics": {
+            "fts5": -0.5651341283246305
+          },
+          "channel_ranks": {
+            "fts5": 6
+          },
+          "channels": [
+            "fts5"
+          ],
+          "document_id": "doc-log-analysis",
+          "rrf_score": 0.015151515151515152,
+          "score": 0.019151515151515152
+        },
+        {
+          "channel_metrics": {
+            "fts5": -0.5438123757696997
+          },
+          "channel_ranks": {
+            "fts5": 10
+          },
+          "channels": [
+            "fts5"
+          ],
+          "document_id": "doc-wpa3",
+          "rrf_score": 0.014285714285714285,
+          "score": 0.018285714285714287
+        },
+        {
+          "channel_metrics": {
+            "fts5": -0.5564078897370708
+          },
+          "channel_ranks": {
+            "fts5": 7
+          },
+          "channels": [
+            "fts5"
+          ],
+          "document_id": "doc-tcp",
+          "rrf_score": 0.014925373134328358,
+          "score": 0.016925373134328358
+        }
+      ],
+      "channel_counts": {
+        "fts5": 14,
+        "structured": 0,
+        "vector": 3
+      },
+      "kind": "multi_document",
+      "precision_at_5": 0.4,
+      "query": "Project diagnose network reachability with ICMP and inspect traffic flows",
+      "query_id": "multi-network-diagnostics",
+      "ranked_document_ids": [
+        "doc-icmp",
+        "doc-ids-ips",
+        "doc-netflow",
+        "doc-nat",
+        "doc-vpn"
+      ],
+      "recall_at_5": 1.0,
+      "reciprocal_rank_at_5": 1.0,
+      "relevant_document_ids": [
+        "doc-icmp",
+        "doc-netflow"
+      ],
+      "relevant_ranks": [
+        1,
+        3
+      ],
+      "retrieved_relevant_document_ids": [
+        "doc-icmp",
+        "doc-netflow"
+      ]
+    },
+    {
+      "candidate_diagnostics": [],
+      "channel_counts": {
+        "fts5": 0,
+        "structured": 0,
+        "vector": 0
+      },
+      "kind": "no_relevant_documents",
+      "precision_at_5": 0.0,
+      "query": "Project explain the phases of Venus and planetary conjunctions",
+      "query_id": "unanswerable-astrology",
+      "ranked_document_ids": [],
+      "recall_at_5": null,
+      "reciprocal_rank_at_5": null,
+      "relevant_document_ids": [],
+      "relevant_ranks": [],
+      "retrieved_relevant_document_ids": []
+    },
+    {
+      "candidate_diagnostics": [],
+      "channel_counts": {
+        "fts5": 0,
+        "structured": 0,
+        "vector": 0
+      },
+      "kind": "no_relevant_documents",
+      "precision_at_5": 0.0,
+      "query": "Project compare sourdough starters and bread fermentation",
+      "query_id": "unanswerable-cooking",
+      "ranked_document_ids": [],
+      "recall_at_5": null,
+      "reciprocal_rank_at_5": null,
+      "relevant_document_ids": [],
+      "relevant_ranks": [],
+      "retrieved_relevant_document_ids": []
+    }
+  ],
+  "schema_version": 1
+}

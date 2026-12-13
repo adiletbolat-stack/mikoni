@@ -50,12 +50,26 @@ CHANNELS = ("structured", "fts5", "vector")
 DEFAULT_CHANNEL_LIMITS = {"structured": 80, "fts5": 40, "vector": 30}
 DEFAULT_RRF_WEIGHTS = {"structured": 1.5, "fts5": 1.0, "vector": 0.8}
 DEFAULT_RRF_K = 60
+DEFAULT_RERANK_COVERAGE_WEIGHT = 0.02
 MAX_QUERY_TERMS = 32
 MAX_FTS_QUERY_TERMS = 8
 MAX_HISTORY_ITEMS = 12
 MAX_ENTITY_COUNT = 1000
 
 _TOKEN_RE = re.compile(r"[^\W_]+(?:[_-][^\W_]+)*", re.UNICODE)
+_QUERY_EXPANSION_RULES = (
+    (
+        re.compile(r"\bresolver\b|\bname lookup\b", re.IGNORECASE),
+        "DNS domain name resolution cache TTL",
+    ),
+    (
+        re.compile(
+            r"\b(?:browser|website|web site)\b.{0,40}\b(?:identity|trust\w*)\b",
+            re.IGNORECASE,
+        ),
+        "TLS certificate hostname authority validation",
+    ),
+)
 _PROFILE_RE = re.compile(
     r"\b(profile|who am i|my name|my preference|about me|user profile)\b|"
     r"\b(user|i|my)\b.{0,35}\b(prefer\w*|name|profile|like)\b|"
@@ -130,10 +144,14 @@ class RetrievalConfig:
     allow_uncalibrated_vectors: bool = False
     structured_limit: int = 200
     max_candidates: int = 500
+    rerank_coverage_weight: float = DEFAULT_RERANK_COVERAGE_WEIGHT
+    query_expansion_enabled: bool = False
 
     def __post_init__(self) -> None:
         if self.rrf_k < 1 or self.structured_limit < 1 or self.max_candidates < 1:
             raise ValueError("Retrieval limits and RRF k must be positive")
+        if self.rerank_coverage_weight < 0:
+            raise ValueError("Rerank coverage weight must not be negative")
         for channel in CHANNELS:
             limit = self.channel_limits.get(channel, DEFAULT_CHANNEL_LIMITS[channel])
             weight = self.rrf_weights.get(channel, DEFAULT_RRF_WEIGHTS[channel])
@@ -224,6 +242,15 @@ def _tokens(text: str) -> tuple[str, ...]:
     return tuple(
         dict.fromkeys(token.casefold() for token in _TOKEN_RE.findall(text) if token)
     )[:MAX_QUERY_TERMS]
+
+
+def deterministic_query_expansions(query: str) -> tuple[str, ...]:
+    """Return bounded domain synonym phrases while retaining the original query."""
+    return tuple(
+        expansion
+        for pattern, expansion in _QUERY_EXPANSION_RULES
+        if pattern.search(query)
+    )
 
 
 def _history_text(history: Sequence[str | Mapping[str, Any]] | None) -> str:
@@ -529,8 +556,11 @@ def rerank_candidates(
     *,
     query: str,
     intent: IntentResult,
+    coverage_weight: float = DEFAULT_RERANK_COVERAGE_WEIGHT,
 ) -> list[RetrievalCandidate]:
     """Transparent tie-break features; the returned score is not a probability."""
+    if coverage_weight < 0:
+        raise ValueError("Rerank coverage weight must not be negative")
     query_terms = set(_tokens(query))
     intent_types = {
         "profile": {"profile"},
@@ -553,7 +583,7 @@ def rerank_candidates(
             and candidate.project_id in intent.project_ids
         )
         intent_match = bool(candidate.memory_type in intent_types)
-        bonus = min(coverage, 1.0) * 0.02
+        bonus = min(coverage, 1.0) * coverage_weight
         if intent.temporal:
             event_time = _parse_datetime(
                 str(candidate.metadata.get("event_at"))
@@ -768,7 +798,12 @@ class RetrievalEngine:
         errors: dict[str, str] = {}
         stage_ms: dict[str, float] = {}
         raw_lists: dict[str, list[RetrievalCandidate]] = {}
-        query_variants = (query,) if expanded_query == query else (query, expanded_query)
+        query_variants_list = [query]
+        if expanded_query != query:
+            query_variants_list.append(expanded_query)
+        if self.config.query_expansion_enabled:
+            query_variants_list.extend(deterministic_query_expansions(query))
+        query_variants = tuple(dict.fromkeys(query_variants_list))
         query_terms = _fts_query_terms(query_variants)
         matched_ids = tuple(dict.fromkeys(
             (*intent.entity_ids, *(entity.entity_id for entity in matched_entities))
@@ -906,7 +941,12 @@ class RetrievalEngine:
             k=self.config.rrf_k,
         )
         deduplicated = deduplicate_candidates(fused)
-        reranked = rerank_candidates(deduplicated, query=query, intent=intent)
+        reranked = rerank_candidates(
+            deduplicated,
+            query=query,
+            intent=intent,
+            coverage_weight=self.config.rerank_coverage_weight,
+        )
         reranked = self._filter_conflicts(reranked, intent, excluded)
         selected = reranked[: self.config.max_candidates]
         stage_ms["ranking_deduplication"] = _elapsed_ms(started_rank)

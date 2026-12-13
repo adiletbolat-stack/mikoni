@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "description": "Fixed relevance judgments for baseline and future retrieval experiments. IDs refer to corpus document_id values.",
+  "queries": [
+    {
+      "query_id": "exact-tls-certificate",
+      "kind": "exact_match",
+      "query": "Project TLS certificate authority validates domain public key",
+      "relevant_document_ids": ["doc-tls-certificate"]
+    },
+    {
+      "query_id": "exact-dhcp-dora",
+      "kind": "exact_match",
+      "query": "Project DHCP Discover Offer Request Acknowledge lease",
+      "relevant_document_ids": ["doc-dhcp"]
+    },
+    {
+      "query_id": "exact-syslog-severity",
+      "kind": "exact_match",
+      "query": "Project syslog severity level emergency 0 debug 7",
+      "relevant_document_ids": ["doc-syslog"]
+    },
+    {
+      "query_id": "exact-cve-identifier",
+      "kind": "exact_match",
+      "query": "Project CVE-2024-12345 vulnerability identifier",
+      "relevant_document_ids": ["doc-cve"]
+    },
+    {
+      "query_id": "exact-arp",
+      "kind": "exact_match",
+      "query": "Project ARP resolves IPv4 address to MAC address",
+      "relevant_document_ids": ["doc-arp"]
+    },
+    {
+      "query_id": "exact-cvss",
+      "kind": "exact_match",
+      "query": "Project CVSS attack vector privileges impact severity score",
+      "relevant_document_ids": ["doc-cvss"]
+    },
+    {
+      "query_id": "exact-ssh",
+      "kind": "exact_match",
+      "query": "Project SSH remote login host key authentication",
+      "relevant_document_ids": ["doc-ssh"]
+    },
+    {
+      "query_id": "exact-routing",
+      "kind": "exact_match",
+      "query": "Project routing longest prefix next hop default route",
+      "relevant_document_ids": ["doc-routing"]
+    },
+    {
+      "query_id": "semantic-certificate-trust",
+      "kind": "semantic_match",
+      "query": "Project how does a browser decide a website's identity is trustworthy",
+      "relevant_document_ids": ["doc-tls-certificate"]
+    },
+    {
+      "query_id": "semantic-tcp-reliability",
+      "kind": "semantic_match",
+      "query": "Project which transport retries lost data and keeps bytes in order",
+      "relevant_document_ids": ["doc-tcp"]
+    },
+    {
+      "query_id": "semantic-password-defense",
+      "kind": "semantic_match",
+      "query": "Project how should account secrets be stored to slow offline guessing",
+      "relevant_document_ids": ["doc-password-storage"]
+    },
+    {
+      "query_id": "semantic-dns-expiry",
+      "kind": "semantic_match",
+      "query": "Project how long can a resolver reuse an old name lookup",
+      "relevant_document_ids": ["doc-dns-caching"]
+    },
+    {
+      "query_id": "semantic-wireless-password",
+      "kind": "semantic_match",
+      "query": "Project which Wi-Fi authentication exchange reduces captured password cracking",
+      "relevant_document_ids": ["doc-wpa3"]
+    },
+    {
+      "query_id": "semantic-flow-telemetry",
+      "kind": "semantic_match",
+      "query": "Project summarize network conversations without recording packet payloads",
+      "relevant_document_ids": ["doc-netflow"]
+    },
+    {
+      "query_id": "semantic-signature-purpose",
+      "kind": "semantic_match",
+      "query": "Project how can a recipient detect that signed content was altered",
+      "relevant_document_ids": ["doc-digital-signature"]
+    },
+    {
+      "query_id": "semantic-incident-containment",
+      "kind": "semantic_match",
+      "query": "Project what should responders do to limit damage before removing an attacker",
+      "relevant_document_ids": ["doc-incident-response"]
+    },
+    {
+      "query_id": "multi-tls-security",
+      "kind": "multi_document",
+      "query": "Project TLS protects a web connection with certificates and negotiated session encryption",
+      "relevant_document_ids": ["doc-tls-certificate", "doc-tls-handshake"]
+    },
+    {
+      "query_id": "multi-auth-ssh",
+      "kind": "multi_document",
+      "query": "Project SSH private key login and multi-factor account authentication",
+      "relevant_document_ids": ["doc-ssh", "doc-mfa"]
+    },
+    {
+      "query_id": "multi-vulnerability-priority",
+      "kind": "multi_document",
+      "query": "Project assess CVE vulnerability severity using CVSS and local exposure",
+      "relevant_document_ids": ["doc-cve", "doc-cvss"]
+    },
+    {
+      "query_id": "multi-network-diagnostics",
+      "kind": "multi_document",
+      "query": "Project diagnose network reachability with ICMP and inspect traffic flows",
+      "relevant_document_ids": ["doc-icmp", "doc-netflow"]
+    },
+    {
+      "query_id": "unanswerable-astrology",
+      "kind": "no_relevant_documents",
+      "query": "Project explain the phases of Venus and planetary conjunctions",
+      "relevant_document_ids": []
+    },
+    {
+      "query_id": "unanswerable-cooking",
+      "kind": "no_relevant_documents",
+      "query": "Project compare sourdough starters and bread fermentation",
+      "relevant_document_ids": []
+    }
+  ]
+}

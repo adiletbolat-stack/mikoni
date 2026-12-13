@@ -1,0 +1,1015 @@
+{
+  "benchmark": "advanced_rag_v2",
+  "description": "Deterministic synthetic technical knowledge corpus for Cedarline Transit Systems; development and held-out project topics are isolated.",
+  "documents": [
+    {
+      "content": "The Atlas package mirror caches approved container and library artifacts from the internal registry. It mirrors artifact versions and signatures, not live service traffic.",
+      "document_id": "dev-ambiguous-mirror-e1",
+      "path": "development/dev-ambiguous-mirror/dev-ambiguous-mirror-e1.md",
+      "role": "evidence",
+      "split": "development",
+      "title": "Atlas package registry mirror",
+      "topic_id": "dev-ambiguous-mirror"
+    },
+    {
+      "content": "The Atlas edge traffic mirror copies selected packet metadata to the observability collector for troubleshooting. It does not cache software packages or serve artifacts.",
+      "document_id": "dev-ambiguous-mirror-e2",
+      "path": "development/dev-ambiguous-mirror/dev-ambiguous-mirror-e2.md",
+      "role": "evidence",
+      "split": "development",
+      "title": "Atlas traffic mirror",
+      "topic_id": "dev-ambiguous-mirror"
+    },
+    {
+      "content": "The audit database standby may be promoted only after the primary fails health checks for two minutes and the operator confirms the replica is within the approved recovery point.",
+      "document_id": "dev-ambiguous-standby-e1",
+      "path": "development/dev-ambiguous-standby/dev-ambiguous-standby-e1.md",
+      "role": "evidence",
+      "split": "development",
+      "title": "Atlas audit standby promotion",
+      "topic_id": "dev-ambiguous-standby"
+    },
+    {
+      "content": "The standby ingest region becomes eligible after consumer lag exceeds 18,000 events for three consecutive minutes. Regional activation still requires the documented offset check.",
+      "document_id": "dev-ambiguous-standby-e2",
+      "path": "development/dev-ambiguous-standby/dev-ambiguous-standby-e2.md",
+      "role": "evidence",
+      "split": "development",
+      "title": "Atlas ingest standby activation",
+      "topic_id": "dev-ambiguous-standby"
+    },
+    {
+      "content": "FareBridge service-session tokens expire 20 minutes after issuance. The gateway refreshes them using the workload identity before expiry.",
+      "document_id": "dev-ambiguous-token-lifetime-e1",
+      "path": "development/dev-ambiguous-token-lifetime/dev-ambiguous-token-lifetime-e1.md",
+      "role": "evidence",
+      "split": "development",
+      "title": "Atlas FareBridge session token",
+      "topic_id": "dev-ambiguous-token-lifetime"
+    },
+    {
+      "content": "The read-only audit-export token is valid for 12 hours and is scoped to one export job. It is not the short-lived FareBridge session credential.",
+      "document_id": "dev-ambiguous-token-lifetime-e2",
+      "path": "development/dev-ambiguous-token-lifetime/dev-ambiguous-token-lifetime-e2.md",
+      "role": "evidence",
+      "split": "development",
+      "title": "Atlas audit export token",
+      "topic_id": "dev-ambiguous-token-lifetime"
+    },
+    {
+      "content": "The Atlas package cache mirrors signed library artifacts. The packet mirror is a separate edge diagnostic feed; neither mirror changes FareBridge credentials or routing.",
+      "document_id": "dev-decoy-cache-mirror",
+      "path": "development/hard_negatives/dev-decoy-cache-mirror.md",
+      "role": "hard_negative",
+      "split": "development",
+      "title": "Atlas cache mirror diagnostics",
+      "topic_id": "dev-decoy-cache-mirror"
+    },
+    {
+      "content": "A manual credential reset invalidates a single compromised operator password. It is different from rotating a service credential while FareBridge instances remain online.",
+      "document_id": "dev-decoy-credential-reset",
+      "path": "development/hard_negatives/dev-decoy-credential-reset.md",
+      "role": "hard_negative",
+      "split": "development",
+      "title": "Atlas manual credential reset",
+      "topic_id": "dev-decoy-credential-reset"
+    },
+    {
+      "content": "Atlas edge-router maintenance is allowed on Sundays from 02:00 to 04:00. This window is unrelated to FareBridge latency alerts, service certificate checks, or request draining.",
+      "document_id": "dev-decoy-network-window",
+      "path": "development/hard_negatives/dev-decoy-network-window.md",
+      "role": "hard_negative",
+      "split": "development",
+      "title": "Atlas network maintenance window",
+      "topic_id": "dev-decoy-network-window"
+    },
+    {
+      "content": "The nightly reconciliation batch retries at 30-minute intervals for up to six hours. This schedule does not apply to FareBridge provider requests or worker drain grace periods.",
+      "document_id": "dev-decoy-retry-batch",
+      "path": "development/hard_negatives/dev-decoy-retry-batch.md",
+      "role": "hard_negative",
+      "split": "development",
+      "title": "Atlas batch retry schedule",
+      "topic_id": "dev-decoy-retry-batch"
+    },
+    {
+      "content": "The audit standby receives database snapshots every 15 minutes. A recent snapshot alone does not authorize promotion or determine the event-ingest regional failover threshold.",
+      "document_id": "dev-decoy-standby-snapshot",
+      "path": "development/hard_negatives/dev-decoy-standby-snapshot.md",
+      "role": "hard_negative",
+      "split": "development",
+      "title": "Atlas standby snapshot schedule",
+      "topic_id": "dev-decoy-standby-snapshot"
+    },
+    {
+      "content": "Atlas audit logs redact token values and retain request identifiers for 30 days. The log record is not an authentication token and does not define token expiry.",
+      "document_id": "dev-decoy-token-log",
+      "path": "development/hard_negatives/dev-decoy-token-log.md",
+      "role": "hard_negative",
+      "split": "development",
+      "title": "Atlas token log redaction",
+      "topic_id": "dev-decoy-token-log"
+    },
+    {
+      "content": "The page fires when the five-minute rolling error rate exceeds 2 percent for three consecutive evaluations. A single short evaluation above 2 percent is not sufficient.",
+      "document_id": "dev-detail-alert-window-e1",
+      "path": "development/dev-detail-alert-window/dev-detail-alert-window-e1.md",
+      "role": "evidence",
+      "split": "development",
+      "title": "Atlas FareBridge error alert",
+      "topic_id": "dev-detail-alert-window"
+    },
+    {
+      "content": "The FareBridge error alert requires three consecutive evaluations over the 2-percent threshold in the five-minute rolling window before paging the primary responder.",
+      "document_id": "dev-detail-alert-window-e2",
+      "path": "development/dev-detail-alert-window/dev-detail-alert-window-e2.md",
+      "role": "evidence",
+      "split": "development",
+      "title": "Atlas on-call paging guide",
+      "topic_id": "dev-detail-alert-window"
+    },
+    {
+      "content": "Fare-validation decision logs are retained for 30 days, then deleted by the scheduled lifecycle job. The policy does not apply to records under an approved incident hold.",
+      "document_id": "dev-detail-retention-period-e1",
+      "path": "development/dev-detail-retention-period/dev-detail-retention-period-e1.md",
+      "role": "evidence",
+      "split": "development",
+      "title": "Atlas fare decision-log retention",
+      "topic_id": "dev-detail-retention-period"
+    },
+    {
+      "content": "The lifecycle job deletes eligible FareBridge decision logs after 30 days and records a deletion receipt. Incident-held records are excluded until the hold is released.",
+      "document_id": "dev-detail-retention-period-e2",
+      "path": "development/dev-detail-retention-period/dev-detail-retention-period-e2.md",
+      "role": "evidence",
+      "split": "development",
+      "title": "Atlas log lifecycle procedure",
+      "topic_id": "dev-detail-retention-period"
+    },
+    {
+      "content": "Transient provider failures use delays of 2, 4, and 8 seconds, with at most three retries. The profile includes jitter and never retries a validated business rejection.",
+      "document_id": "dev-detail-retry-curve-e1",
+      "path": "development/dev-detail-retry-curve/dev-detail-retry-curve-e1.md",
+      "role": "evidence",
+      "split": "development",
+      "title": "Atlas fare-provider retry profile",
+      "topic_id": "dev-detail-retry-curve"
+    },
+    {
+      "content": "The adapter retries only timeouts and selected upstream-unavailable responses. It stops after the third retry, using the configured 2-second, 4-second, and 8-second backoff sequence.",
+      "document_id": "dev-detail-retry-curve-e2",
+      "path": "development/dev-detail-retry-curve/dev-detail-retry-curve-e2.md",
+      "role": "evidence",
+      "split": "development",
+      "title": "Atlas provider adapter behavior",
+      "topic_id": "dev-detail-retry-curve"
+    },
+    {
+      "content": "Operators should not raise the three-retry cap to mask a provider outage. The final 8-second attempt is followed by a visible failure state for the fare request.",
+      "document_id": "dev-detail-retry-curve-e3",
+      "path": "development/dev-detail-retry-curve/dev-detail-retry-curve-e3.md",
+      "role": "evidence",
+      "split": "development",
+      "title": "Atlas retry operations note",
+      "topic_id": "dev-detail-retry-curve"
+    },
+    {
+      "content": "Cedarline Transit Systems Atlas gateway sets Nimbus-17 drain_after_seconds to 45. On SIGTERM it removes the instance from new-stream selection, then allows existing requests to finish for that interval.",
+      "document_id": "dev-exact-nimbus-threshold-e1",
+      "path": "development/dev-exact-nimbus-threshold/dev-exact-nimbus-threshold-e1.md",
+      "role": "evidence",
+      "split": "development",
+      "title": "Nimbus-17 request draining",
+      "topic_id": "dev-exact-nimbus-threshold"
+    },
+    {
+      "content": "The Atlas rollout controller waits for readiness removal before sending SIGTERM. Nimbus-17's grace period is 45 seconds; the separate 60-second pod termination ceiling is only a final safety limit.",
+      "document_id": "dev-exact-nimbus-threshold-e2",
+      "path": "development/dev-exact-nimbus-threshold/dev-exact-nimbus-threshold-e2.md",
+      "role": "evidence",
+      "split": "development",
+      "title": "Atlas workload termination policy",
+      "topic_id": "dev-exact-nimbus-threshold"
+    },
+    {
+      "content": "Release AT-418 confirms drain_after_seconds=45 for Nimbus-17. Operators verify that the active-stream count reaches zero before the controller completes the rollout.",
+      "document_id": "dev-exact-nimbus-threshold-e3",
+      "path": "development/dev-exact-nimbus-threshold/dev-exact-nimbus-threshold-e3.md",
+      "role": "evidence",
+      "split": "development",
+      "title": "Nimbus-17 release record",
+      "topic_id": "dev-exact-nimbus-threshold"
+    },
+    {
+      "content": "Checkpoint marker ATLAS-CP-731 records committed event offset 912044 for the northbound-fare stream. The marker is immutable after a replay begins.",
+      "document_id": "dev-exact-offset-marker-e1",
+      "path": "development/dev-exact-offset-marker/dev-exact-offset-marker-e1.md",
+      "role": "evidence",
+      "split": "development",
+      "title": "Atlas replay checkpoint register",
+      "topic_id": "dev-exact-offset-marker"
+    },
+    {
+      "content": "A replay starts from the committed cursor recorded in the checkpoint register. Received-but-uncommitted messages are intentionally read again; ATLAS-CP-731 therefore points to offset 912044.",
+      "document_id": "dev-exact-offset-marker-e2",
+      "path": "development/dev-exact-offset-marker/dev-exact-offset-marker-e2.md",
+      "role": "evidence",
+      "split": "development",
+      "title": "Atlas replay procedure",
+      "topic_id": "dev-exact-offset-marker"
+    },
+    {
+      "content": "Atlas FareBridge readiness is GET /readyz and returns HTTP 204 only after the fare-rule cache is loaded. GET /healthz is a liveness check and must not be used as the rollout readiness gate.",
+      "document_id": "dev-exact-readiness-probe-e1",
+      "path": "development/dev-exact-readiness-probe/dev-exact-readiness-probe-e1.md",
+      "role": "evidence",
+      "split": "development",
+      "title": "FareBridge health endpoints",
+      "topic_id": "dev-exact-readiness-probe"
+    },
+    {
+      "content": "Before shifting traffic, the controller polls FareBridge /readyz and requires status 204. A healthy /healthz response alone does not mean the service can process fare requests.",
+      "document_id": "dev-exact-readiness-probe-e2",
+      "path": "development/dev-exact-readiness-probe/dev-exact-readiness-probe-e2.md",
+      "role": "evidence",
+      "split": "development",
+      "title": "Atlas FareBridge rollout checklist",
+      "topic_id": "dev-exact-readiness-probe"
+    },
+    {
+      "content": "FareBridge serves the api.atlas.cedarline.test identity from the Atlas internal certificate authority. The trust bundle is distributed to clients before a replacement leaf certificate is activated.",
+      "document_id": "dev-multi-certificate-rotation-e1",
+      "path": "development/dev-multi-certificate-rotation/dev-multi-certificate-rotation-e1.md",
+      "role": "evidence",
+      "split": "development",
+      "title": "Atlas FareBridge certificate inventory",
+      "topic_id": "dev-multi-certificate-rotation"
+    },
+    {
+      "content": "Certificate rotation publishes the new trust bundle first, deploys the replacement leaf certificate to one canary instance, then rolls the remaining instances while the prior leaf remains valid.",
+      "document_id": "dev-multi-certificate-rotation-e2",
+      "path": "development/dev-multi-certificate-rotation/dev-multi-certificate-rotation-e2.md",
+      "role": "evidence",
+      "split": "development",
+      "title": "Atlas TLS certificate rollout",
+      "topic_id": "dev-multi-certificate-rotation"
+    },
+    {
+      "content": "After rotation, the probe verifies the hostname, validity interval, and complete chain to the Atlas internal trust anchor. A successful TCP connection alone does not confirm certificate validity.",
+      "document_id": "dev-multi-certificate-rotation-e3",
+      "path": "development/dev-multi-certificate-rotation/dev-multi-certificate-rotation-e3.md",
+      "role": "evidence",
+      "split": "development",
+      "title": "Atlas certificate verification checklist",
+      "topic_id": "dev-multi-certificate-rotation"
+    },
+    {
+      "content": "Atlas edge routers report the selected next hop and route age for the FareBridge service prefix. An absent route or an unexpected next hop indicates a network-path problem before application processing.",
+      "document_id": "dev-multi-network-diagnostic-e1",
+      "path": "development/dev-multi-network-diagnostic/dev-multi-network-diagnostic-e1.md",
+      "role": "evidence",
+      "split": "development",
+      "title": "Atlas route diagnostics",
+      "topic_id": "dev-multi-network-diagnostic"
+    },
+    {
+      "content": "A reachable FareBridge endpoint can still be slow. The service panel reports p95 processing duration, while the edge panel reports network route and round-trip signals.",
+      "document_id": "dev-multi-network-diagnostic-e2",
+      "path": "development/dev-multi-network-diagnostic/dev-multi-network-diagnostic-e2.md",
+      "role": "evidence",
+      "split": "development",
+      "title": "FareBridge endpoint latency",
+      "topic_id": "dev-multi-network-diagnostic"
+    },
+    {
+      "content": "Check the selected route first, then compare edge round-trip time with FareBridge p95 processing time. A valid route with elevated service duration points to the application path rather than route selection.",
+      "document_id": "dev-multi-network-diagnostic-e3",
+      "path": "development/dev-multi-network-diagnostic/dev-multi-network-diagnostic-e3.md",
+      "role": "evidence",
+      "split": "development",
+      "title": "Atlas network and service triage",
+      "topic_id": "dev-multi-network-diagnostic"
+    },
+    {
+      "content": "The Atlas audit service has a recovery point objective of 15 minutes and a recovery time objective of 90 minutes. These objectives apply to restoration of the committed ledger.",
+      "document_id": "dev-multi-restore-drill-e1",
+      "path": "development/dev-multi-restore-drill/dev-multi-restore-drill-e1.md",
+      "role": "evidence",
+      "split": "development",
+      "title": "Atlas fare audit recovery objectives",
+      "topic_id": "dev-multi-restore-drill"
+    },
+    {
+      "content": "Fare-audit backups are copied to an isolated account with separate credentials. Operators verify the backup manifest and checksum before using it for a restore.",
+      "document_id": "dev-multi-restore-drill-e2",
+      "path": "development/dev-multi-restore-drill/dev-multi-restore-drill-e2.md",
+      "role": "evidence",
+      "split": "development",
+      "title": "Atlas immutable backup procedure",
+      "topic_id": "dev-multi-restore-drill"
+    },
+    {
+      "content": "A restore drill replays a sample ledger, checks transaction totals against the signed manifest, and confirms the 15-minute RPO and 90-minute RTO before writes are reopened.",
+      "document_id": "dev-multi-restore-drill-e3",
+      "path": "development/dev-multi-restore-drill/dev-multi-restore-drill-e3.md",
+      "role": "evidence",
+      "split": "development",
+      "title": "Atlas restore drill checklist",
+      "topic_id": "dev-multi-restore-drill"
+    },
+    {
+      "content": "The controller can repin FareBridge to the previous signed fare-rule bundle. Operators stop promotion, select the last known-good bundle ID, and verify the fare calculation canary before restoring full traffic.",
+      "document_id": "dev-paraphrase-config-rollback-e1",
+      "path": "development/dev-paraphrase-config-rollback/dev-paraphrase-config-rollback-e1.md",
+      "role": "evidence",
+      "split": "development",
+      "title": "Atlas fare-rule rollback",
+      "topic_id": "dev-paraphrase-config-rollback"
+    },
+    {
+      "content": "Every production fare-rule bundle is immutable and signed. Rollback changes the active bundle reference to an earlier verified version rather than editing the failed bundle in place.",
+      "document_id": "dev-paraphrase-config-rollback-e2",
+      "path": "development/dev-paraphrase-config-rollback/dev-paraphrase-config-rollback-e2.md",
+      "role": "evidence",
+      "split": "development",
+      "title": "Atlas configuration version policy",
+      "topic_id": "dev-paraphrase-config-rollback"
+    },
+    {
+      "content": "FareBridge watches the mounted secret version and reloads credentials in place. The service does not need a process restart when the credential agent publishes a new version.",
+      "document_id": "dev-paraphrase-secret-refresh-e1",
+      "path": "development/dev-paraphrase-secret-refresh/dev-paraphrase-secret-refresh-e1.md",
+      "role": "evidence",
+      "split": "development",
+      "title": "Atlas live credential delivery",
+      "topic_id": "dev-paraphrase-secret-refresh"
+    },
+    {
+      "content": "Keep the old credential valid for a ten-minute overlap after publishing its replacement. Confirm all FareBridge instances report the new version, then revoke the old credential.",
+      "document_id": "dev-paraphrase-secret-refresh-e2",
+      "path": "development/dev-paraphrase-secret-refresh/dev-paraphrase-secret-refresh-e2.md",
+      "role": "evidence",
+      "split": "development",
+      "title": "Atlas service credential rotation",
+      "topic_id": "dev-paraphrase-secret-refresh"
+    },
+    {
+      "content": "Before replacement, the scheduler marks a worker as draining so it receives no new fare jobs. The worker finishes its active job leases and reports an empty in-flight count before exit.",
+      "document_id": "dev-paraphrase-worker-drain-e1",
+      "path": "development/dev-paraphrase-worker-drain/dev-paraphrase-worker-drain-e1.md",
+      "role": "evidence",
+      "split": "development",
+      "title": "Atlas fare worker replacement",
+      "topic_id": "dev-paraphrase-worker-drain"
+    },
+    {
+      "content": "If a draining worker exceeds its 90-second grace period, unfinished jobs return to the ready queue when their leases expire. A completed job is acknowledged and is not replayed.",
+      "document_id": "dev-paraphrase-worker-drain-e2",
+      "path": "development/dev-paraphrase-worker-drain/dev-paraphrase-worker-drain-e2.md",
+      "role": "evidence",
+      "split": "development",
+      "title": "Atlas queue lease recovery",
+      "topic_id": "dev-paraphrase-worker-drain"
+    },
+    {
+      "content": "The standby ingest region becomes eligible when consumer lag exceeds 18,000 events for three consecutive minutes. The controller does not switch regions on a single short spike.",
+      "document_id": "dev-semantic-failover-e1",
+      "path": "development/dev-semantic-failover/dev-semantic-failover-e1.md",
+      "role": "evidence",
+      "split": "development",
+      "title": "Atlas ingest regional failover",
+      "topic_id": "dev-semantic-failover"
+    },
+    {
+      "content": "For event ingestion, operators confirm lag on both regional dashboards before authorizing a move. The automated eligibility threshold is 18,000 events sustained for three minutes.",
+      "document_id": "dev-semantic-failover-e2",
+      "path": "development/dev-semantic-failover/dev-semantic-failover-e2.md",
+      "role": "evidence",
+      "split": "development",
+      "title": "Atlas regional operations policy",
+      "topic_id": "dev-semantic-failover"
+    },
+    {
+      "content": "The last Atlas failover drill held traffic in the standby region after the 18,000-event lag threshold persisted for three minutes, then verified offsets before resuming consumption.",
+      "document_id": "dev-semantic-failover-e3",
+      "path": "development/dev-semantic-failover/dev-semantic-failover-e3.md",
+      "role": "evidence",
+      "split": "development",
+      "title": "Atlas ingest failover drill",
+      "topic_id": "dev-semantic-failover"
+    },
+    {
+      "content": "The FareBridge dashboard tracks p95 request duration separately from availability. A p95 above 280 milliseconds for ten minutes signals a latency regression even when requests still return successful responses.",
+      "document_id": "dev-semantic-latency-budget-e1",
+      "path": "development/dev-semantic-latency-budget/dev-semantic-latency-budget-e1.md",
+      "role": "evidence",
+      "split": "development",
+      "title": "Atlas FareBridge latency dashboard",
+      "topic_id": "dev-semantic-latency-budget"
+    },
+    {
+      "content": "If FareBridge remains available but riders report slow fare lookups, inspect the p95 duration panel before the error-rate panel. The alert threshold is 280 milliseconds sustained for ten minutes.",
+      "document_id": "dev-semantic-latency-budget-e2",
+      "path": "development/dev-semantic-latency-budget/dev-semantic-latency-budget-e2.md",
+      "role": "evidence",
+      "split": "development",
+      "title": "Atlas latency triage guide",
+      "topic_id": "dev-semantic-latency-budget"
+    },
+    {
+      "content": "Atlas service discovery publishes a 75-second lifetime for positive name answers and 15 seconds for negative answers. A resolver may reuse a positive answer until its lifetime expires.",
+      "document_id": "dev-semantic-resolver-expiry-e1",
+      "path": "development/dev-semantic-resolver-expiry/dev-semantic-resolver-expiry-e1.md",
+      "role": "evidence",
+      "split": "development",
+      "title": "Atlas resolver cache policy",
+      "topic_id": "dev-semantic-resolver-expiry"
+    },
+    {
+      "content": "When an Atlas backend address changes, clients can continue connecting to the prior address while a resolver's cached answer remains valid. The configured positive cache lifetime is 75 seconds.",
+      "document_id": "dev-semantic-resolver-expiry-e2",
+      "path": "development/dev-semantic-resolver-expiry/dev-semantic-resolver-expiry-e2.md",
+      "role": "evidence",
+      "split": "development",
+      "title": "Atlas service address changes",
+      "topic_id": "dev-semantic-resolver-expiry"
+    },
+    {
+      "content": "The Atlas fare-card cache uses a Bloom filter to avoid unnecessary backing-store reads for keys that are definitely absent. Its configured false-positive probability is 0.6 percent.",
+      "document_id": "dev-term-bloom-filter-e1",
+      "path": "development/dev-term-bloom-filter/dev-term-bloom-filter-e1.md",
+      "role": "evidence",
+      "split": "development",
+      "title": "Atlas fare-card cache design",
+      "topic_id": "dev-term-bloom-filter"
+    },
+    {
+      "content": "A Bloom-filter negative lets FareBridge skip the cache lookup; a positive only means the key may exist and must be checked in the backing store. The filter never authorizes a fare by itself.",
+      "document_id": "dev-term-bloom-filter-e2",
+      "path": "development/dev-term-bloom-filter/dev-term-bloom-filter-e2.md",
+      "role": "evidence",
+      "split": "development",
+      "title": "Atlas fare-card lookup path",
+      "topic_id": "dev-term-bloom-filter"
+    },
+    {
+      "content": "FareBridge's monthly availability SLO is 99.95 percent of eligible rider requests. The objective is measured over a calendar month and excludes only the explicitly documented synthetic probes.",
+      "document_id": "dev-term-slo-e1",
+      "path": "development/dev-term-slo/dev-term-slo-e1.md",
+      "role": "evidence",
+      "split": "development",
+      "title": "Atlas FareBridge service-level objective",
+      "topic_id": "dev-term-slo"
+    },
+    {
+      "content": "At a 99.95 percent monthly availability target, the error budget is the remaining eligible failed-request fraction. It is not a blanket allowance for planned downtime or ignored incidents.",
+      "document_id": "dev-term-slo-e2",
+      "path": "development/dev-term-slo/dev-term-slo-e2.md",
+      "role": "evidence",
+      "split": "development",
+      "title": "Atlas reliability budget policy",
+      "topic_id": "dev-term-slo"
+    },
+    {
+      "content": "The monthly FareBridge review compares eligible failed requests with the 99.95 percent SLO, then freezes risky releases if the remaining error budget is low.",
+      "document_id": "dev-term-slo-e3",
+      "path": "development/dev-term-slo/dev-term-slo-e3.md",
+      "role": "evidence",
+      "split": "development",
+      "title": "Atlas reliability review",
+      "topic_id": "dev-term-slo"
+    },
+    {
+      "content": "The local audit database requests a WAL checkpoint after 4,096 pages or 60 seconds, whichever occurs first. The checkpoint threshold is configurable only through the reviewed database profile.",
+      "document_id": "dev-term-wal-checkpoint-e1",
+      "path": "development/dev-term-wal-checkpoint/dev-term-wal-checkpoint-e1.md",
+      "role": "evidence",
+      "split": "development",
+      "title": "Atlas fare audit database settings",
+      "topic_id": "dev-term-wal-checkpoint"
+    },
+    {
+      "content": "A WAL checkpoint copies eligible committed pages into the main audit database file and can shorten the write-ahead log. It does not discard uncommitted transactions.",
+      "document_id": "dev-term-wal-checkpoint-e2",
+      "path": "development/dev-term-wal-checkpoint/dev-term-wal-checkpoint-e2.md",
+      "role": "evidence",
+      "split": "development",
+      "title": "Atlas audit storage maintenance",
+      "topic_id": "dev-term-wal-checkpoint"
+    },
+    {
+      "content": "The harbor-api canary receives 5 percent of live traffic during a 20-minute release observation. Error rate and p95 latency determine whether the version is promoted.",
+      "document_id": "hold-ambiguous-canary-e1",
+      "path": "heldout_evaluation/hold-ambiguous-canary/hold-ambiguous-canary-e1.md",
+      "role": "evidence",
+      "split": "heldout_evaluation",
+      "title": "Meridian harbor-api canary",
+      "topic_id": "hold-ambiguous-canary"
+    },
+    {
+      "content": "The canary alarm channel monitors a designated DockSense reference sensor for missing heartbeats and calibration drift. It is not the harbor-api release pool.",
+      "document_id": "hold-ambiguous-canary-e2",
+      "path": "heldout_evaluation/hold-ambiguous-canary/hold-ambiguous-canary-e2.md",
+      "role": "evidence",
+      "split": "heldout_evaluation",
+      "title": "Meridian canary sensor alarm",
+      "topic_id": "hold-ambiguous-canary"
+    },
+    {
+      "content": "DockSense devices receive a network address lease for 8 hours and renew it when half the interval has elapsed.",
+      "document_id": "hold-ambiguous-lease-e1",
+      "path": "heldout_evaluation/hold-ambiguous-lease/hold-ambiguous-lease-e1.md",
+      "role": "evidence",
+      "split": "heldout_evaluation",
+      "title": "Meridian DockSense address lease",
+      "topic_id": "hold-ambiguous-lease"
+    },
+    {
+      "content": "Portable berth-sensor calibration kits are leased to a pier team for 14 days. The equipment lease is tracked by asset tag and is unrelated to network addressing.",
+      "document_id": "hold-ambiguous-lease-e2",
+      "path": "heldout_evaluation/hold-ambiguous-lease/hold-ambiguous-lease-e2.md",
+      "role": "evidence",
+      "split": "heldout_evaluation",
+      "title": "Meridian berth equipment lease",
+      "topic_id": "hold-ambiguous-lease"
+    },
+    {
+      "content": "Operations documents use lease for both temporary network address assignment and physical calibration-kit checkout. Requests should name the subsystem when a single duration is required.",
+      "document_id": "hold-ambiguous-lease-e3",
+      "path": "heldout_evaluation/hold-ambiguous-lease/hold-ambiguous-lease-e3.md",
+      "role": "evidence",
+      "split": "heldout_evaluation",
+      "title": "Meridian lease terminology note",
+      "topic_id": "hold-ambiguous-lease"
+    },
+    {
+      "content": "The Meridian route-reflector service mirrors selected BGP reachability updates between pier routers. It distributes control-plane routes and does not copy packet payloads.",
+      "document_id": "hold-ambiguous-mirror-e1",
+      "path": "heldout_evaluation/hold-ambiguous-mirror/hold-ambiguous-mirror-e1.md",
+      "role": "evidence",
+      "split": "heldout_evaluation",
+      "title": "Meridian route-reflector mirror",
+      "topic_id": "hold-ambiguous-mirror"
+    },
+    {
+      "content": "The harbor packet mirror copies selected traffic metadata to the diagnostic collector. It does not distribute BGP routes or change forwarding behavior.",
+      "document_id": "hold-ambiguous-mirror-e2",
+      "path": "heldout_evaluation/hold-ambiguous-mirror/hold-ambiguous-mirror-e2.md",
+      "role": "evidence",
+      "split": "heldout_evaluation",
+      "title": "Meridian packet mirror",
+      "topic_id": "hold-ambiguous-mirror"
+    },
+    {
+      "content": "The reference canary sensor reports every 60 seconds and pages after three missed heartbeats. This alert channel is distinct from the harbor-api staged release canary.",
+      "document_id": "hold-decoy-canary-alarm",
+      "path": "heldout_evaluation/hard_negatives/hold-decoy-canary-alarm.md",
+      "role": "hard_negative",
+      "split": "heldout_evaluation",
+      "title": "Meridian canary alarm channel",
+      "topic_id": "hold-decoy-canary-alarm"
+    },
+    {
+      "content": "A duplicate canary alert is suppressed for ten minutes after the first page. Alert suppression does not describe the 20-minute harbor-api release observation period.",
+      "document_id": "hold-decoy-canary-alarm-copy",
+      "path": "heldout_evaluation/hard_negatives/hold-decoy-canary-alarm-copy.md",
+      "role": "hard_negative",
+      "split": "heldout_evaluation",
+      "title": "Meridian canary alarm copy",
+      "topic_id": "hold-decoy-canary-alarm-copy"
+    },
+    {
+      "content": "The packet mirror copies selected harbor traffic metadata for diagnosis. The artifact cache mirror serves signed packages; neither controls route reflection or canary traffic allocation.",
+      "document_id": "hold-decoy-mirror-capture",
+      "path": "heldout_evaluation/hard_negatives/hold-decoy-mirror-capture.md",
+      "role": "hard_negative",
+      "split": "heldout_evaluation",
+      "title": "Meridian mirror capture limits",
+      "topic_id": "hold-decoy-mirror-capture"
+    },
+    {
+      "content": "The ledger records acknowledgements from voting replicas for audit. The log does not change the three-of-five quorum requirement or define reservation idempotency.",
+      "document_id": "hold-decoy-quorum-ack",
+      "path": "heldout_evaluation/hard_negatives/hold-decoy-quorum-ack.md",
+      "role": "hard_negative",
+      "split": "heldout_evaluation",
+      "title": "Meridian quorum acknowledgement log",
+      "topic_id": "hold-decoy-quorum-ack"
+    },
+    {
+      "content": "The pier gateway expires an inactive neighbor entry after 300 seconds. This route-adjacency timer is not a DockSense address lease or a physical equipment checkout period.",
+      "document_id": "hold-decoy-route-lease",
+      "path": "heldout_evaluation/hard_negatives/hold-decoy-route-lease.md",
+      "role": "hard_negative",
+      "split": "heldout_evaluation",
+      "title": "Meridian route lease and neighbor expiry",
+      "topic_id": "hold-decoy-route-lease"
+    },
+    {
+      "content": "The nightly export worker has a 20-minute batch deadline. That limit is unrelated to the 2.5-second harbor-api upstream timeout or the DockSense reporting interval.",
+      "document_id": "hold-decoy-timeout-batch",
+      "path": "heldout_evaluation/hard_negatives/hold-decoy-timeout-batch.md",
+      "role": "hard_negative",
+      "split": "heldout_evaluation",
+      "title": "Meridian batch export timeout",
+      "topic_id": "hold-decoy-timeout-batch"
+    },
+    {
+      "content": "The harbor-api upstream request timeout is 2.5 seconds. When that deadline expires, the gateway returns retryable status 504 if the request has not already been committed.",
+      "document_id": "hold-detail-request-timeout-e1",
+      "path": "heldout_evaluation/hold-detail-request-timeout/hold-detail-request-timeout-e1.md",
+      "role": "evidence",
+      "split": "heldout_evaluation",
+      "title": "Meridian harbor-api upstream profile",
+      "topic_id": "hold-detail-request-timeout"
+    },
+    {
+      "content": "A 504 from harbor-api means the upstream deadline expired at 2.5 seconds. The client timeout is configured separately and must not be interpreted as the server's upstream timeout.",
+      "document_id": "hold-detail-request-timeout-e2",
+      "path": "heldout_evaluation/hold-detail-request-timeout/hold-detail-request-timeout-e2.md",
+      "role": "evidence",
+      "split": "heldout_evaluation",
+      "title": "Meridian gateway error contract",
+      "topic_id": "hold-detail-request-timeout"
+    },
+    {
+      "content": "DockSense marks a sensor low-power when its estimated battery falls below 18 percent. The status is advisory and does not immediately disable the sensor.",
+      "document_id": "hold-detail-sensor-cutoff-e1",
+      "path": "heldout_evaluation/hold-detail-sensor-cutoff/hold-detail-sensor-cutoff-e1.md",
+      "role": "evidence",
+      "split": "heldout_evaluation",
+      "title": "Meridian DockSense low-power profile",
+      "topic_id": "hold-detail-sensor-cutoff"
+    },
+    {
+      "content": "After a DockSense sensor enters low-power state below 18 percent, it reports health every 10 minutes instead of every 2 minutes until serviced or recharged.",
+      "document_id": "hold-detail-sensor-cutoff-e2",
+      "path": "heldout_evaluation/hold-detail-sensor-cutoff/hold-detail-sensor-cutoff-e2.md",
+      "role": "evidence",
+      "split": "heldout_evaluation",
+      "title": "Meridian low-power reporting schedule",
+      "topic_id": "hold-detail-sensor-cutoff"
+    },
+    {
+      "content": "Service staff prioritize DockSense devices below the 18-percent threshold and confirm the 10-minute low-power heartbeat before replacing a battery.",
+      "document_id": "hold-detail-sensor-cutoff-e3",
+      "path": "heldout_evaluation/hold-detail-sensor-cutoff/hold-detail-sensor-cutoff-e3.md",
+      "role": "evidence",
+      "split": "heldout_evaluation",
+      "title": "Meridian sensor service checklist",
+      "topic_id": "hold-detail-sensor-cutoff"
+    },
+    {
+      "content": "Harbor telemetry remains in the online query tier for 180 days. The lifecycle job moves older partitions into the cold archive tier.",
+      "document_id": "hold-detail-telemetry-window-e1",
+      "path": "heldout_evaluation/hold-detail-telemetry-window/hold-detail-telemetry-window-e1.md",
+      "role": "evidence",
+      "split": "heldout_evaluation",
+      "title": "Meridian online telemetry retention",
+      "topic_id": "hold-detail-telemetry-window"
+    },
+    {
+      "content": "The 180-day online period supports operational dashboards and investigations. Cold-archive retention is seven years and does not extend interactive query availability.",
+      "document_id": "hold-detail-telemetry-window-e2",
+      "path": "heldout_evaluation/hold-detail-telemetry-window/hold-detail-telemetry-window-e2.md",
+      "role": "evidence",
+      "split": "heldout_evaluation",
+      "title": "Meridian telemetry lifecycle policy",
+      "topic_id": "hold-detail-telemetry-window"
+    },
+    {
+      "content": "PulseWatch raises the PULSE-442 condition when failed sensor batches exceed 4 per minute for five consecutive minutes. A single minute above the threshold is recorded but does not page.",
+      "document_id": "hold-exact-pulse-threshold-e1",
+      "path": "heldout_evaluation/hold-exact-pulse-threshold/hold-exact-pulse-threshold-e1.md",
+      "role": "evidence",
+      "split": "heldout_evaluation",
+      "title": "Meridian PulseWatch alert specification",
+      "topic_id": "hold-exact-pulse-threshold"
+    },
+    {
+      "content": "Incident PULSE-442 was opened after the failed-batch rate remained above 4 per minute for five consecutive minutes on the Meridian sensor gateway.",
+      "document_id": "hold-exact-pulse-threshold-e2",
+      "path": "heldout_evaluation/hold-exact-pulse-threshold/hold-exact-pulse-threshold-e2.md",
+      "role": "evidence",
+      "split": "heldout_evaluation",
+      "title": "Meridian PULSE-442 incident record",
+      "topic_id": "hold-exact-pulse-threshold"
+    },
+    {
+      "content": "Responders verify the five-minute sequence and the 4-failures-per-minute threshold before classifying a PulseWatch event as PULSE-442.",
+      "document_id": "hold-exact-pulse-threshold-e3",
+      "path": "heldout_evaluation/hold-exact-pulse-threshold/hold-exact-pulse-threshold-e3.md",
+      "role": "evidence",
+      "split": "heldout_evaluation",
+      "title": "Meridian PulseWatch response note",
+      "topic_id": "hold-exact-pulse-threshold"
+    },
+    {
+      "content": "The DockSense ingestion rack reserves exactly three powered spare nodes. The inventory labels them DS-RSV-1 through DS-RSV-3.",
+      "document_id": "hold-exact-rack-reserve-e1",
+      "path": "heldout_evaluation/hold-exact-rack-reserve/hold-exact-rack-reserve-e1.md",
+      "role": "evidence",
+      "split": "heldout_evaluation",
+      "title": "Meridian DockSense rack inventory",
+      "topic_id": "hold-exact-rack-reserve"
+    },
+    {
+      "content": "Three spare nodes are held outside the active DockSense worker pool so a failed rack node can be replaced without waiting for procurement. The rack inventory is the authoritative count.",
+      "document_id": "hold-exact-rack-reserve-e2",
+      "path": "heldout_evaluation/hold-exact-rack-reserve/hold-exact-rack-reserve-e2.md",
+      "role": "evidence",
+      "split": "heldout_evaluation",
+      "title": "Meridian DockSense capacity plan",
+      "topic_id": "hold-exact-rack-reserve"
+    },
+    {
+      "content": "Stream ID M-STREAM-208 belongs to the harbor gate occupancy counters. The source emits one occupancy snapshot per gate every 30 seconds.",
+      "document_id": "hold-exact-stream-identity-e1",
+      "path": "heldout_evaluation/hold-exact-stream-identity/hold-exact-stream-identity-e1.md",
+      "role": "evidence",
+      "split": "heldout_evaluation",
+      "title": "Meridian stream catalog",
+      "topic_id": "hold-exact-stream-identity"
+    },
+    {
+      "content": "Harbor gate events use gate_id plus sample_timestamp as the deduplication key. The transport sequence number is diagnostic and may change when a batch is replayed.",
+      "document_id": "hold-exact-stream-identity-e2",
+      "path": "heldout_evaluation/hold-exact-stream-identity/hold-exact-stream-identity-e2.md",
+      "role": "evidence",
+      "split": "heldout_evaluation",
+      "title": "Meridian event deduplication contract",
+      "topic_id": "hold-exact-stream-identity"
+    },
+    {
+      "content": "Each harbor-api policy decision records the policy identifier, decision timestamp, and source request ID. The log does not itself contain the approver's identity.",
+      "document_id": "hold-multi-audit-provenance-e1",
+      "path": "heldout_evaluation/hold-multi-audit-provenance/hold-multi-audit-provenance-e1.md",
+      "role": "evidence",
+      "split": "heldout_evaluation",
+      "title": "Meridian policy decision log",
+      "topic_id": "hold-multi-audit-provenance"
+    },
+    {
+      "content": "The change system stores the requester, required approvers, signed approval time, and the immutable policy version approved for release.",
+      "document_id": "hold-multi-audit-provenance-e2",
+      "path": "heldout_evaluation/hold-multi-audit-provenance/hold-multi-audit-provenance-e2.md",
+      "role": "evidence",
+      "split": "heldout_evaluation",
+      "title": "Meridian approval record",
+      "topic_id": "hold-multi-audit-provenance"
+    },
+    {
+      "content": "The deployment inventory maps each harbor-api instance to its active policy version and release ID, allowing an auditor to compare runtime state with the signed approval.",
+      "document_id": "hold-multi-audit-provenance-e3",
+      "path": "heldout_evaluation/hold-multi-audit-provenance/hold-multi-audit-provenance-e3.md",
+      "role": "evidence",
+      "split": "heldout_evaluation",
+      "title": "Meridian deployed version inventory",
+      "topic_id": "hold-multi-audit-provenance"
+    },
+    {
+      "content": "A production berth-allocation policy change requires approval from both the harbor operations lead and the service owner. The requester cannot approve their own change.",
+      "document_id": "hold-multi-change-approval-e1",
+      "path": "heldout_evaluation/hold-multi-change-approval/hold-multi-change-approval-e1.md",
+      "role": "evidence",
+      "split": "heldout_evaluation",
+      "title": "Meridian berth policy approval matrix",
+      "topic_id": "hold-multi-change-approval"
+    },
+    {
+      "content": "Attach a dry-run comparison, rollback reference, and affected-pier list to the change request before the two approvals are recorded.",
+      "document_id": "hold-multi-change-approval-e2",
+      "path": "heldout_evaluation/hold-multi-change-approval/hold-multi-change-approval-e2.md",
+      "role": "evidence",
+      "split": "heldout_evaluation",
+      "title": "Meridian policy change workflow",
+      "topic_id": "hold-multi-change-approval"
+    },
+    {
+      "content": "After policy publication, retain the signed policy version and a sample allocation comparison in the change record. Confirm the new version is visible to every active allocation worker.",
+      "document_id": "hold-multi-change-approval-e3",
+      "path": "heldout_evaluation/hold-multi-change-approval/hold-multi-change-approval-e3.md",
+      "role": "evidence",
+      "split": "heldout_evaluation",
+      "title": "Meridian post-change evidence",
+      "topic_id": "hold-multi-change-approval"
+    },
+    {
+      "content": "The west region is considered for takeover when east-region ingestion is unavailable for four minutes or longer. The incident commander records the trigger and declares the target region.",
+      "document_id": "hold-multi-regional-failover-e1",
+      "path": "heldout_evaluation/hold-multi-regional-failover/hold-multi-regional-failover-e1.md",
+      "role": "evidence",
+      "split": "heldout_evaluation",
+      "title": "Meridian regional failover trigger",
+      "topic_id": "hold-multi-regional-failover"
+    },
+    {
+      "content": "Before switching, compare the west replica's last committed event sequence with the east region's published watermark. The permitted lag is at most 90 seconds.",
+      "document_id": "hold-multi-regional-failover-e2",
+      "path": "heldout_evaluation/hold-multi-regional-failover/hold-multi-regional-failover-e2.md",
+      "role": "evidence",
+      "split": "heldout_evaluation",
+      "title": "Meridian telemetry replication status",
+      "topic_id": "hold-multi-regional-failover"
+    },
+    {
+      "content": "After the 90-second replication-lag check passes, redirect telemetry writers to west and verify new event IDs and dashboard freshness before closing the failover action.",
+      "document_id": "hold-multi-regional-failover-e3",
+      "path": "heldout_evaluation/hold-multi-regional-failover/hold-multi-regional-failover-e3.md",
+      "role": "evidence",
+      "split": "heldout_evaluation",
+      "title": "Meridian regional cutover checklist",
+      "topic_id": "hold-multi-regional-failover"
+    },
+    {
+      "content": "A new harbor-api version first receives 5 percent of production traffic on the canary pool. The remaining traffic stays on the previous stable version during observation.",
+      "document_id": "hold-paraphrase-canary-rollout-e1",
+      "path": "heldout_evaluation/hold-paraphrase-canary-rollout/hold-paraphrase-canary-rollout-e1.md",
+      "role": "evidence",
+      "split": "heldout_evaluation",
+      "title": "Meridian harbor-api staged rollout",
+      "topic_id": "hold-paraphrase-canary-rollout"
+    },
+    {
+      "content": "Keep the harbor-api canary at 5 percent for 20 minutes. Promote only if error rate and p95 latency remain within the release guardrails; otherwise route traffic back to the stable version.",
+      "document_id": "hold-paraphrase-canary-rollout-e2",
+      "path": "heldout_evaluation/hold-paraphrase-canary-rollout/hold-paraphrase-canary-rollout-e2.md",
+      "role": "evidence",
+      "split": "heldout_evaluation",
+      "title": "Meridian release promotion gate",
+      "topic_id": "hold-paraphrase-canary-rollout"
+    },
+    {
+      "content": "Planned DockSense firmware work is permitted from 01:00 to 03:00 local harbor time on Tuesdays. Changes outside that window require an operations director's exception.",
+      "document_id": "hold-paraphrase-maintenance-window-e1",
+      "path": "heldout_evaluation/hold-paraphrase-maintenance-window/hold-paraphrase-maintenance-window-e1.md",
+      "role": "evidence",
+      "split": "heldout_evaluation",
+      "title": "Meridian DockSense maintenance calendar",
+      "topic_id": "hold-paraphrase-maintenance-window"
+    },
+    {
+      "content": "The Tuesday 01:00-03:00 local window is reserved for planned DockSense firmware updates. Notify harbor operations 24 hours ahead and verify one pier before continuing.",
+      "document_id": "hold-paraphrase-maintenance-window-e2",
+      "path": "heldout_evaluation/hold-paraphrase-maintenance-window/hold-paraphrase-maintenance-window-e2.md",
+      "role": "evidence",
+      "split": "heldout_evaluation",
+      "title": "Meridian firmware change procedure",
+      "topic_id": "hold-paraphrase-maintenance-window"
+    },
+    {
+      "content": "The morning harbor shift begins at 05:00 local time. The approved firmware window ends by 03:00, leaving time to validate DockSense before the shift starts.",
+      "document_id": "hold-paraphrase-maintenance-window-e3",
+      "path": "heldout_evaluation/hold-paraphrase-maintenance-window/hold-paraphrase-maintenance-window-e3.md",
+      "role": "evidence",
+      "split": "heldout_evaluation",
+      "title": "Meridian harbor shift protection",
+      "topic_id": "hold-paraphrase-maintenance-window"
+    },
+    {
+      "content": "A technician requests an incident-linked elevation with a named system and reason. A duty manager approves the request, which expires after 30 minutes unless explicitly renewed.",
+      "document_id": "hold-paraphrase-temporary-access-e1",
+      "path": "heldout_evaluation/hold-paraphrase-temporary-access/hold-paraphrase-temporary-access-e1.md",
+      "role": "evidence",
+      "split": "heldout_evaluation",
+      "title": "Meridian just-in-time repair access",
+      "topic_id": "hold-paraphrase-temporary-access"
+    },
+    {
+      "content": "The identity broker removes temporary repair privileges automatically at expiry and writes the approver, scope, and end time to the access audit log.",
+      "document_id": "hold-paraphrase-temporary-access-e2",
+      "path": "heldout_evaluation/hold-paraphrase-temporary-access/hold-paraphrase-temporary-access-e2.md",
+      "role": "evidence",
+      "split": "heldout_evaluation",
+      "title": "Meridian temporary privilege lifecycle",
+      "topic_id": "hold-paraphrase-temporary-access"
+    },
+    {
+      "content": "When analytics consumption falls behind, the Meridian broker applies backpressure by reducing publisher credits as the buffer approaches 80 percent capacity. Events remain queued rather than being silently dropped.",
+      "document_id": "hold-semantic-backpressure-e1",
+      "path": "heldout_evaluation/hold-semantic-backpressure/hold-semantic-backpressure-e1.md",
+      "role": "evidence",
+      "split": "heldout_evaluation",
+      "title": "Meridian stream flow control",
+      "topic_id": "hold-semantic-backpressure"
+    },
+    {
+      "content": "At 80 percent buffer occupancy, responders check consumer health and confirm publisher credits are decreasing. They do not raise the queue limit as the first response to sustained lag.",
+      "document_id": "hold-semantic-backpressure-e2",
+      "path": "heldout_evaluation/hold-semantic-backpressure/hold-semantic-backpressure-e2.md",
+      "role": "evidence",
+      "split": "heldout_evaluation",
+      "title": "Meridian buffer saturation response",
+      "topic_id": "hold-semantic-backpressure"
+    },
+    {
+      "content": "If harbor analytics cannot keep up with incoming sensor events, use broker flow control to slow publishers and preserve queued events while the consumer recovers.",
+      "document_id": "hold-semantic-backpressure-e3",
+      "path": "heldout_evaluation/hold-semantic-backpressure/hold-semantic-backpressure-e3.md",
+      "role": "evidence",
+      "split": "heldout_evaluation",
+      "title": "Meridian analytics lag playbook",
+      "topic_id": "hold-semantic-backpressure"
+    },
+    {
+      "content": "Meridian moves harbor telemetry older than 180 days into the cold archive tier. The tier is encrypted and retained for seven years under the operations record schedule.",
+      "document_id": "hold-semantic-cold-archive-e1",
+      "path": "heldout_evaluation/hold-semantic-cold-archive/hold-semantic-cold-archive-e1.md",
+      "role": "evidence",
+      "split": "heldout_evaluation",
+      "title": "Meridian telemetry archive tiers",
+      "topic_id": "hold-semantic-cold-archive"
+    },
+    {
+      "content": "Cold-tier telemetry is not available for interactive dashboards. An approved restore request stages the selected date range back into the query tier, normally within four hours.",
+      "document_id": "hold-semantic-cold-archive-e2",
+      "path": "heldout_evaluation/hold-semantic-cold-archive/hold-semantic-cold-archive-e2.md",
+      "role": "evidence",
+      "split": "heldout_evaluation",
+      "title": "Meridian archive retrieval procedure",
+      "topic_id": "hold-semantic-cold-archive"
+    },
+    {
+      "content": "The Meridian harbor dashboard presents a TLS certificate whose subject alternative names include dashboard.meridian.cedarline.test. A browser validates the requested hostname, validity interval, and signature chain before trusting that identity.",
+      "document_id": "hold-semantic-dashboard-identity-e1",
+      "path": "heldout_evaluation/hold-semantic-dashboard-identity/hold-semantic-dashboard-identity-e1.md",
+      "role": "evidence",
+      "split": "heldout_evaluation",
+      "title": "Meridian harbor dashboard TLS identity",
+      "topic_id": "hold-semantic-dashboard-identity"
+    },
+    {
+      "content": "Managed Meridian clients trust dashboard certificates only when their chain reaches the Cedarline internal root in the current trust bundle. Expired leaves and mismatched hostnames must be rejected, even if the server responds.",
+      "document_id": "hold-semantic-dashboard-identity-e2",
+      "path": "heldout_evaluation/hold-semantic-dashboard-identity/hold-semantic-dashboard-identity-e2.md",
+      "role": "evidence",
+      "split": "heldout_evaluation",
+      "title": "Meridian client trust bundle",
+      "topic_id": "hold-semantic-dashboard-identity"
+    },
+    {
+      "content": "Meridian uses a BGP route reflector to distribute learned routes among pier routers without requiring a full mesh of peer sessions. The reflector reduces control-plane session count.",
+      "document_id": "hold-term-bgp-reflector-e1",
+      "path": "heldout_evaluation/hold-term-bgp-reflector/hold-term-bgp-reflector-e1.md",
+      "role": "evidence",
+      "split": "heldout_evaluation",
+      "title": "Meridian pier BGP design",
+      "topic_id": "hold-term-bgp-reflector"
+    },
+    {
+      "content": "A route reflector propagates BGP reachability information; it does not forward user packets or alter the selected next hop by itself. Forwarding remains a data-plane function of the routers.",
+      "document_id": "hold-term-bgp-reflector-e2",
+      "path": "heldout_evaluation/hold-term-bgp-reflector/hold-term-bgp-reflector-e2.md",
+      "role": "evidence",
+      "split": "heldout_evaluation",
+      "title": "Meridian route propagation note",
+      "topic_id": "hold-term-bgp-reflector"
+    },
+    {
+      "content": "Each berth-reservation request carries an idempotency key scoped to the caller. Reusing the key with the same payload returns the original reservation instead of creating another.",
+      "document_id": "hold-term-idempotency-key-e1",
+      "path": "heldout_evaluation/hold-term-idempotency-key/hold-term-idempotency-key-e1.md",
+      "role": "evidence",
+      "split": "heldout_evaluation",
+      "title": "Meridian reservation idempotency contract",
+      "topic_id": "hold-term-idempotency-key"
+    },
+    {
+      "content": "The reservation service retains idempotency keys and their result references for 48 hours. A reused key with a different payload is rejected for review.",
+      "document_id": "hold-term-idempotency-key-e2",
+      "path": "heldout_evaluation/hold-term-idempotency-key/hold-term-idempotency-key-e2.md",
+      "role": "evidence",
+      "split": "heldout_evaluation",
+      "title": "Meridian reservation key retention",
+      "topic_id": "hold-term-idempotency-key"
+    },
+    {
+      "content": "The berth ledger uses five voting replicas and requires a quorum of three to commit an update. A leader cannot acknowledge a write using only its local copy.",
+      "document_id": "hold-term-quorum-e1",
+      "path": "heldout_evaluation/hold-term-quorum/hold-term-quorum-e1.md",
+      "role": "evidence",
+      "split": "heldout_evaluation",
+      "title": "Meridian berth-ledger consensus profile",
+      "topic_id": "hold-term-quorum"
+    },
+    {
+      "content": "If fewer than three of the five berth-ledger voters are reachable, writes pause until quorum returns. The service continues serving the last committed read-only view.",
+      "document_id": "hold-term-quorum-e2",
+      "path": "heldout_evaluation/hold-term-quorum/hold-term-quorum-e2.md",
+      "role": "evidence",
+      "split": "heldout_evaluation",
+      "title": "Meridian quorum-loss policy",
+      "topic_id": "hold-term-quorum"
+    },
+    {
+      "content": "After quorum is restored, the elected leader reconciles committed entries before accepting new berth updates. Uncommitted proposals are not reported as successful reservations.",
+      "document_id": "hold-term-quorum-e3",
+      "path": "heldout_evaluation/hold-term-quorum/hold-term-quorum-e3.md",
+      "role": "evidence",
+      "split": "heldout_evaluation",
+      "title": "Meridian ledger recovery note",
+      "topic_id": "hold-term-quorum"
+    }
+  ],
+  "schema_version": 1
+}
